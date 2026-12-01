@@ -1,4 +1,4 @@
-= Core Java. Лекция 12: Annotations. Reflection API. Архитектура приложения. Singleton (anti)pattern
+= Core Java. Лекция 12: Annotations. Reflection API. Метапрограммирование
 Иван Пономарёв, КУРС/МФТИ
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css
@@ -30,174 +30,6 @@ ponomarev@corchestra.ru
 
 icon:twitter[size=lg] @inponomarev
 
-
-== Иногда при чтении кода начинает рябить в глазах...
-
-[source,java]
-----
-import org.json.JSONObject;
-class NaivePersonSerializer {
-  String toJSON(Person person) {
-    JSONObject result = new JSONObject();
-      result.put("firstName", person.getFirstName());
-      result.put("lastName", person.getLastName());
-      result.put("birthDate",
-        person.getBirthDate()
-        .format(DateTimeFormatter.ISO_LOCAL_DATE));
-      result.put(...)
-      result.put(...)
-      //ещё 20 полей
-      result.put(...)
-      return result.toString();
-  }
-}
-----
-
-== Возникает ощущение, что что-то не так...
-
-[source,java]
-----
-public class NaiveController {
-  private final Service service;
-  public void executeCommand(String command) {
-    switch (command) {
-      case "foo":
-        service.foo(); break;
-      case "bar":
-        service.bar(); break;
-      case ...
-      //Ещё 15 веток...
-      case "help":
-      default:
-        service.help(); break;
-    }
-  }
-}
-----
-
-== Coupling & Cohesion
-
-* Coupling: the degree of interdependence between software modules; a measure of how closely connected two routines or modules are; the strength of the relationships between modules.
-
-* Cohesion refers to the degree to which the elements inside a module belong together.
-
-* Low coupling often correlates with high cohesion, and vice versa.
-
-== Coupling vs. Cohesion
-
-[cols="50a,50a"]
-|===
-^.>|
-[graphviz]
-----
-graph bad_modularization {
-    graph [ dpi = 150 ];
-    graph [layout=fdp, splines=curved, labeljust=l];
-    node [shape=circle, fixedsize=true, width=0.41, height=0.41];
-
-    subgraph cluster_A { label="A"; 1; 2; 3; }
-    subgraph cluster_B { label="B"; 4; 5; 6; 7; }
-    subgraph cluster_C { label="C"; 8; 10; 9; }
-
-    1 -- {3 4 5};
-    3 -- {4 5};
-    4 -- {5 6};
-    5 -- 8;
-    6 -- {9 10};
-    9 -- {2 10};
-    10 -- 8;
-    8 -- {2 7};
-    2 -- 7;
-}
-
-
-----
-
-^.>|
-[graphviz]
-----
-graph good_modularization {
-    graph [ dpi = 150 ];
-    graph [layout=fdp, splines=curved, labeljust=l];
-    node [shape=circle, fixedsize=true, width=0.41, height=0.41];
-
-    subgraph cluster_A { label="A"; 1; 3; 4; 5; }
-    subgraph cluster_B { label="B"; 6; 10; 9; }
-    subgraph cluster_C { label="C"; 8; 7; 2; }
-
-    1 -- {3 4 8 };
-    1 -- 8 [style=invis];
-    3 -- {4 5 10 };
-    4 -- {5 };
-    5 -- 8 [style=invis];
-    6 -- {9 10};
-    9 -- {2 10};
-    8 -- {2 7};
-    2 -- 7;
-}
-----
-
-^.|
-
-Плохая модуляризация: +
-low cohesion, high coupling.
-
-^.|
-
-Хорошая модуляризация: +
-high cohesion, low coupling.
-
-|===
-
-
-
-
-== Вопросы
-
-* За счёт чего в приведённых примерах high coupling + low cohesion?
-* Чем это опасно для проекта?
-
-== Как бы мы хотели решить эту проблему?
-
-[source,java]
-----
-//Помечаем то, что хотим сериализовывать, не сериализуем по умолчанию.
-//Вариант: наоборот, помечать то, что сериализовывать не хотим.
-public class Person {
-    @Published
-    private final String firstName;
-    @Published
-    private final String lastName;
-    @Published
-    private final LocalDate birthDate;
-    //...сколько угодно ещё полей
-}
-
-//Как вариант...
-JsonSerializer<Person> ser = new JsonSerializer<>(Person.class);
-JSONObject json = ser.serialize(p);
-----
-
-== Контроллер
-[source,java]
-----
-public class Controller {
-  private final Service service;
-
-  @Command("foo")
-  void doSomething() { service.foo(); }
-
-  @Command("bar")
-  void bar() { service.bar(); }
-  
-  //ещё 15 команд
-
-  @Command() //дефолтная
-  void help() { service.help(); }
-}
-
-new CommandDispatcher(new Controller(srv)).executeCommand("foo");
-----
 
 == Аннотации
 
@@ -232,14 +64,15 @@ public @interface BugReport {
 * Подобно тому, как `enum`-классы -- это специальный вид классов, annotation-интерфейсы -- это специальный вид интерфейсов.
 * Наследуются от `java.lang.annotation.Annotation`.
 * Нельзя расширять наследованием, нельзя параметризовать через generics.
-* Методы не могут иметь параметров.
+* «Методы» не могут иметь параметров.
 
 == Допустимые типы методов аннотации (JLS 9.6.1)
 
 * Примитивы (`int`, `short`, `long`, `byte`, `char`, `double`, `float`, `boolean`),
 * enum-ы,
 * `String`,
-* `Class` (с возможным ограничителем параметра, вроде `Class<? extends MyClass>`),
+* `Class` (с возможным ограничителем параметра, +
+вроде `Class<? extends MyClass>`),
 * другие аннотации,
 * массивы из вышеперечисленного (но не массивы массивов).
 
@@ -336,115 +169,170 @@ public @interface ActionListenerFor {
 WARNING: Значение аннотации не может быть установлено в `null`. Не допускатся `null` даже в `default`-значениях. 
 
 
-== Массивы и другие аннотации
+== Где в коде Java можно поставить аннотацию?
+
+Практически везде!
 
 [source,java]
 ----
-//Массивы задаются в фигурных скобках
-@BugReport(..., reportedBy = {"Harry", "Carl"})
+@A class Cache<@A T extends @A Object> {
+  @A List<@A T> entries = new @A ArrayList<>();
 
-//То же самое, что {"Harry"}
-@BugReport(..., reportedBy = "Harry")
+  String @A [] labels;
+  @A Cache() {}
 
-//Конструирование вложенных аннотаций
-@BugReport(..., ref = @Reference(id = "12345"))
-
-//...Как видим, используя разрешённые типы,
-//можно задать сколь угодно сложную структуру данных
-----
-
-WARNING: Значение аннотации не может быть установлено в `null`. Не допускатся `null` даже в `default`-значениях. 
-
-== Где можно использовать аннотации
-
-* В декларациях
-* При использовании типов
-
-== Использование аннотаций в декларациях
-
-* Packages
-* Classes (включая `enum`)
-* Interfaces (включая annotation interfaces)
-* Methods
-* Constructors
-* Instance fields (включая константы `enum`)
-* Local variables' declarations
-* Parameter variables' declarations
-* Type parameters
-
-== Примеры использования аннотаций в декларациях
-
-[source,java]
-----
-@Entity
-public class User {
-
-  @Caption("user")
-  public User getUser(@Param("id") String userId) {
-  
-    @SuppressWarnings("unchecked")
-    List<User> users = ....
+  @A T first(@A Cache<T> this, @A int index)
+      throws @A IndexOutOfBoundsException {
+    @A T value = entries.get(index);
+    return (@A T) value;
   }
 }
-
-
-class Cache<@Immutable V> {
- ...
-}
 ----
 
+Ещё можно аннотировать пакет, модуль и компонент записи.
 
-== Аннотирование пакетов -- в package-info.java
+== Что именно аннотируется?
 
 [source,java]
 ----
-//package-info.java
-@GPL(version="3")
+@Deprecated //<1>
+@NonNull //<2> 
+  List<@NonNull //<3> 
+     String> names() { ... }
+----
+<1> Объявление метода:  «метод `names()` устарел.»
+<2> Тип результата: «`names()` возвращает ненулевую ссылку, даже если список пуст.»
+<3> Типу элемента: «каждая строка в списке отлична от `null`.»
+
+== Что именно аннотируется? Три варианта
+
+[source,java]
+----
+@A String name;
+----
+
+* Аннотированный объект зависит от того, как объявлена аннотация `@A`:
+** `@Target(FIELD)` -- к объявлению поля `name`
+** `@Target(TYPE_USE)` -- к типу `String` у этого поля
+** `@Target({FIELD, TYPE_USE})` -- и к объявлению поля, и к его типу
+
+
+[source,java]
+----
+List<@A String> names;
+----
+
+* нет объявления справа от `String`, только использование типа. Аннотация с одним лишь `FIELD` даст ошибку компиляции.
+
+== Аннотация пакета живёт в package-info.java
+
+[source,java]
+----
+// edu/phystech/corejava/package-info.java
+@NullMarked
 package edu.phystech.corejava;
-import org.gnu.GPL;
+
+import org.jspecify.annotations.NullMarked;
 ----
 
-== Аннотирование использования типов
+* Аннотация стоит перед `package`. Импорт можно написать ниже.
+* `@NullMarked` задаёт для всего кода данного пакета правило JSpecify: всё считать non-nullable по умолчанию, использовать `@Nullable` если нужен nullable-тип.
+
+== JSpecify: где именно допустим null?
+
+Если текущий пакет `@NullMarked`:
 
 [source,java]
 ----
-//аннотированный параметр, утверждает, что userId -- не `null`
-User getUser(@NonNull String userId) { ... }
+import org.jspecify.annotations.Nullable;
 
-//Аннотированные использования типа: каждая строчка не `null`
-List<@NonNull String> list = ...
-Comparator.<@NonNull String>reverseOrder()
-class Warning extends @Localized Message { ... }
-
-List<@Localized ? extends Message> = ...
-
-(@Localized String) text
-
-if (text instanceof @Localized String) ...
-
-//и т. д., список примеров не полный. 
-// Аннотации могут быть почти везде!
+@Nullable List<String> findAliases();
+List<@Nullable String> readColumn();
 ----
 
+* `findAliases()` может вернуть `null`. Если список получен, можно вызывать `length()` у каждой строки.
+* Результат `readColumn()` можно сразу перебирать. Перед вызовом `length()` у очередного элемента нужно проверить его на `null`.
+* Эти контракты проверяет анализатор с поддержкой JSpecify (например, Error Prone + NullAway).
 
-== Java8+: аннотирование использования типа в `this`
+== Какого свойства списка требует add()?
 
 [source,java]
 ----
-public class Foo {
-  //аннотируется использование типа!
-  void baz(@ReadOnly Foo this){
-    ...
-  }
+List<String> a = new ArrayList<>(List.of("A"));
+List<String> b = Arrays.asList("A");
+List<String> c = List.of("A");
+----
 
-  class Bar {
-    //аннотируется использование типа!
-    public Bar(@ReadOnly Foo Foo.this) {
-      ...
-    }
-  }
+[cols="2,1,1"]
+|===
+|Список | `set(0, "B")` | `add("B")`
+| `a`: обычный `ArrayList` | icon:check[] | icon:check[]
+| `b`: список фиксированного размера | icon:check[] | `UOE` footnote:uoe[`java.lang.UnsupportedOperationException`]
+| `c`: немодифицируемый список | `UOE` footnote:uoe[] | `UOE` footnote:uoe[]
+|===
+
+Во всех трёх случаях обычный `javac` разрешит оба вызова, исключения произойдут во время выполнения.
+
+== Какие вызовы отклонит Modifiability Checker?
+
+[source,java]
+----
+@Modifiable List<String> a = new ArrayList<>(List.of("A"));
+@Replaceable @Ungrowable List<String> b = Arrays.asList("A");
+@Unmodifiable List<String> c = List.of("A");
+
+a.set(0, "B");   a.add("B");   // оба вызова разрешены
+
+b.set(0, "B");                 // OK
+b.add("B");                    // ошибка: @Ungrowable
+
+c.set(0, "B");                 // ошибка: замена запрещена
+c.add("B");                    // ошибка: добавление запрещено
+----
+
+Ошибки появятся при компиляции с включённым Modifiability Checker.
+
+
+== Checker Framework: ошибка в месте вызова
+
+[source,java]
+----
+import org.checkerframework.checker.modifiability.qual.Growable;
+
+static void append(@Growable List<String> xs) {
+  xs.add("B");
+}
+
+static void demo() {
+  append(new ArrayList<>());     // OK
+  append(List.of("A"));          // ошибка анализатора
 }
 ----
+
+Modifiability Checker проверяет контракт с обеих сторон. В теле `append` аннотация параметра разрешает вызов `add`. При вызове `append` анализатор проверяет, поддерживает ли переданный список добавление элементов.
+
+== Как аннотировать тип `this`?
+
+С Java 8 получатель можно записать явно, +
+чтобы на его тип поставить аннотацию:
+
+[source,java]
+----
+interface ResettableList<E> extends List<E> {
+    default void reset(@Modifiable ResettableList<E> this, E x) {
+        clear();
+        add(x);
+    } }
+
+static void demo(@Modifiable   ResettableList<String> buffer,
+                 @Unmodifiable ResettableList<String> snapshot) {
+    buffer.reset("B");      // OK
+    snapshot.reset("B");  } // ошибка Modifiability Checker
+----
+
+* Аннотация на `this` задаёт требование к списку слева от точки. 
+* Для `buffer` требование выполнено, для `snapshot` — нет.
+
 
 == Знакомые стандартные (встроенные в язык) аннотации 
 
@@ -803,10 +691,137 @@ AccessibleObject <|-- Executable
 * Частые задачи (например, получить все -- публичные и приватные, собственные и унаследованные элементы) не имеют готовых методов.
 * Можно пользоваться готовыми библиотеками, например, Reflections (https://github.com/ronmamo/reflections).
 
-== Класс с аннотированными полями
+
+== Иногда при чтении кода начинает рябить в глазах...
 
 [source,java]
 ----
+import org.json.JSONObject;
+class NaivePersonSerializer {
+  String toJSON(Person person) {
+    JSONObject result = new JSONObject();
+      result.put("firstName", person.getFirstName());
+      result.put("lastName", person.getLastName());
+      result.put("birthDate",
+        person.getBirthDate()
+        .format(DateTimeFormatter.ISO_LOCAL_DATE));
+      result.put(...)
+      result.put(...)
+      //ещё 20 полей
+      result.put(...)
+      return result.toString();
+  }
+}
+----
+
+== Возникает ощущение, что что-то не так...
+
+[source,java]
+----
+public class NaiveController {
+  private final Service service;
+  public void executeCommand(String command) {
+    switch (command) {
+      case "foo":
+        service.foo(); break;
+      case "bar":
+        service.bar(); break;
+      case ...
+      //Ещё 15 веток...
+      case "help":
+      default:
+        service.help(); break;
+    }
+  }
+}
+----
+
+== Coupling & Cohesion
+
+* Coupling: the degree of interdependence between software modules; a measure of how closely connected two routines or modules are; the strength of the relationships between modules.
+
+* Cohesion refers to the degree to which the elements inside a module belong together.
+
+* Low coupling often correlates with high cohesion, and vice versa.
+
+== Coupling vs. Cohesion
+
+[cols="50a,50a"]
+|===
+^.>|
+[graphviz]
+----
+graph bad_modularization {
+    graph [ dpi = 150 ];
+    graph [layout=fdp, splines=curved, labeljust=l];
+    node [shape=circle, fixedsize=true, width=0.41, height=0.41];
+
+    subgraph cluster_A { label="A"; 1; 2; 3; }
+    subgraph cluster_B { label="B"; 4; 5; 6; 7; }
+    subgraph cluster_C { label="C"; 8; 10; 9; }
+
+    1 -- {3 4 5};
+    3 -- {4 5};
+    4 -- {5 6};
+    5 -- 8;
+    6 -- {9 10};
+    9 -- {2 10};
+    10 -- 8;
+    8 -- {2 7};
+    2 -- 7;
+}
+
+
+----
+
+^.>|
+[graphviz]
+----
+graph good_modularization {
+    graph [ dpi = 150 ];
+    graph [layout=fdp, splines=curved, labeljust=l];
+    node [shape=circle, fixedsize=true, width=0.41, height=0.41];
+
+    subgraph cluster_A { label="A"; 1; 3; 4; 5; }
+    subgraph cluster_B { label="B"; 6; 10; 9; }
+    subgraph cluster_C { label="C"; 8; 7; 2; }
+
+    1 -- {3 4 8 };
+    1 -- 8 [style=invis];
+    3 -- {4 5 10 };
+    4 -- {5 };
+    5 -- 8 [style=invis];
+    6 -- {9 10};
+    9 -- {2 10};
+    8 -- {2 7};
+    2 -- 7;
+}
+----
+
+^.|
+
+Плохая модуляризация: +
+low cohesion, high coupling.
+
+^.|
+
+Хорошая модуляризация: +
+high cohesion, low coupling.
+
+|===
+
+
+== Вопросы
+
+* За счёт чего в приведённых примерах high coupling + low cohesion?
+* Чем это опасно для проекта?
+
+== Как бы мы хотели решить эту проблему?
+
+[source,java]
+----
+//Помечаем то, что хотим сериализовывать, не сериализуем по умолчанию.
+//Вариант: наоборот, помечать то, что сериализовывать не хотим.
 public class Person {
     @Published
     private final String firstName;
@@ -814,9 +829,12 @@ public class Person {
     private final String lastName;
     @Published
     private final LocalDate birthDate;
-    ...
+    //...сколько угодно ещё полей
 }
 
+//Как вариант...
+JsonSerializer<Person> ser = new JsonSerializer<>(Person.class);
+JSONObject json = ser.serialize(p);
 ----
 
 == JsonSerializer: определение полей, помеченных @Published
