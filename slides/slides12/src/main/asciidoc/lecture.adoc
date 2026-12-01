@@ -837,7 +837,7 @@ JsonSerializer<Person> ser = new JsonSerializer<>(Person.class);
 JSONObject json = ser.serialize(p);
 ----
 
-== JsonSerializer: определение полей, помеченных @Published
+== Рефлексия+JsonSerializer: определение полей, помеченных @Published
 
 [source,java]
 ----
@@ -852,7 +852,7 @@ public class JsonSerializer<T> {
 }
 ----
 
-== JsonSerializer: сериализация объекта
+== Рефлексия+JsonSerializer: сериализация объекта
 
 [source,java]
 ----
@@ -874,228 +874,240 @@ public JSONObject serialize(T o) {
 }
 ----
 
-== Пример с Controller
+== Рефлексия: цена вопроса
+
+* Метаданные разбираются заново при каждом запуске, `Field.get` и `setAccessible` -- медленнее прямого вызова и ломают инкапсуляцию.
+* Ошибка (например, нет поля или геттера) обнаруживается только в runtime.
+* Плохо дружит с AOT-компиляцией (GraalVM native image).
+* Но ведь `NaivePersonSerializer` -- чисто механический код. Нельзя ли его *сгенерировать*?
+* Есть ещё два варианта: аnnotation processing и генерация байт-кода.
+
+== Annotation Processing: что это
+
+* Плагины к `javac` (пакеты `javax.annotation.processing`, `javax.lang.model`), есть с Java 6+.
+* Цикл работы `javac`:
+** разобрать исходники, найти аннотации;
+** вызвать процессоры, которые на эти аннотации подписаны;
+** процессоры могут создавать новые файлы (`.java`, ресурсы);
+** новые файлы разбираются, и начинается следующий раунд, пока файлы не перестанут появляться.
+* Процессор не может менять уже существующий код -- только добавлять новый. (Lombok делает это, но через недокументированные внутренности `javac`.)
+* Так работают Lombok, MapStruct, Dagger, AutoValue, Micronaut, JPA static metamodel...
+
+== Annotation Processing: как javac находит процессор
+
+* Через `ServiceLoader`: файл `META-INF/services/javax.annotation.processing.Processor` со списком классов, лежащий в classpath.
+* Процессор должен быть *уже скомпилирован* к моменту компиляции кода, который он обрабатывает -- поэтому это всегда отдельный модуль/библиотека.
+* Файл регистрации нам тоже генерирует процессор -- `@AutoService`.
+
+[source,xml]
+----
+<!-- app/pom.xml: процессор нужен только javac, в runtime он не нужен -->
+<dependency>
+    <groupId>edu.mipt</groupId>
+    <artifactId>serializer-processor</artifactId>
+    <version>${project.version}</version>
+    <scope>provided</scope>
+</dependency>
+----
+
+== Annotation Processing: точка входа
 
 [source,java]
 ----
-public class Controller {
-    private final Service service;
-
-    @Command("foo")
-    void doSomething() {
-        service.foo();
-    }
-    @Command("bar")
-    void bar() {
-        service.bar();
-    }
-    @Command()
-    void help() {
-        service.help();
-    }
-}
+@AutoService(Processor.class) // -> META-INF/services/j.a.p.Processor
+@SupportedAnnotationTypes("edu.phystech.jdbcdemo.serialization.Published")
+public class PublishedSerializerProcessor extends AbstractProcessor {
+  // Вызывается javac на каждом раунде компиляции.
+  // annotations -- какие из «наших» аннотаций встретились в этом раунде
+  @Override
+  public boolean process(Set<? extends TypeElement> annotations,
+                         RoundEnvironment roundEnv) {
+    if (annotations.isEmpty()) return false;
+    // ... найти классы, сгенерировать код ...
+    return true; // аннотация «поглощена», другим процессорам не передаётся
+  } }
 ----
 
-== CommandDispatcher
+* Модуль процессора не зависит от основного кода: аннотация `@Published` названа строкой, а не `Published.class`.
+* `ProcessingEnvironment processingEnv` даёт доступ к `Filer` (запись файлов), `Messager` (вывод сообщений), `Elements` и `Types` (утилиты).
+
+== Annotation Processing: какие классы обрабатывать?
 
 [source,java]
 ----
-public class CommandDispatcher {
-    private final Object controller;
-    private final Map<String, Method> methodHashMap = 
-                                        new HashMap<>();
-    private Method defaultMethod;
+TypeElement published = processingEnv.getElementUtils()
+                                     .getTypeElement(PUBLISHED);
+// Аннотация стоит на полях, а сериализатор нужен для класса-владельца
+Set<TypeElement> owners = new LinkedHashSet<>();
+for (Element field : roundEnv.getElementsAnnotatedWith(published)) {
+  owners.add((TypeElement) field.getEnclosingElement()); }
+for (TypeElement owner : owners) {
+  generateSerializer(owner, published); }
 ----
 
-== CommandDispatcher: инициализация
+* Никаких `Class` и `Field`: классы ещё не скомпилированы! Вместо этого -- модель исходного кода (`javax.lang.model`):
+** `TypeElement` -- класс/интерфейс, `VariableElement` -- поле/параметр, `ExecutableElement` -- метод;
+** `TypeMirror` -- тип (`field.asType()`), `AnnotationMirror` -- аннотация.
+* `ElementFilter.fieldsIn(owner.getEnclosedElements())` -- поля в порядке объявления (в отличие от `getDeclaredFields()`).
 
-[source,java]
-----
-public CommandDispatcher(Object controller) {
-  Objects.requireNonNull(controller);
-  this.controller = controller;
-  for (Method method : ReflectionUtils
-           .getAllMethods(controller.getClass())) {
-    Command command = method.getAnnotation(Command.class);
-    if (command != null) {
-       //Извлекаем параметр из аннотации
-        String commandId = command.value();
-        if (commandId.isEmpty()) {
-            defaultMethod = method;
-        } else {
-            methodHashMap.put(commandId, method);
-        }
-    }
-  }
-}
-----
+== JavaPoet
 
-== CommandDispatcher: выполнение команды
+* Библиотека для генерации Java-кода, есть и KotlinPoet.
+* Builder-ы для всего: `JavaFile`, `TypeSpec`, `MethodSpec`, `FieldSpec`, `ParameterSpec`, `AnnotationSpec`, `CodeBlock`; автоматом -- импорты и форматирование.
 
-[source,java]
-----
-public void executeCommand(String command) 
-  throws InvocationTargetException, IllegalAccessException {
-    Method method = methodHashMap
-      .getOrDefault(command, defaultMethod);
-    if (method != null){
-        method.invoke(controller);
-    }
-}
-----
-
-
-== Наш учебный пример про доклады и спикеров
-
-[plantuml, objects, png]
-----
-@startuml
-skinparam dpi 180 
-object ConnectionPool
-object JdbcTemplate
-object ConferenceDao
-object SpeakerDao
-object TalkDao
-object Controller
-
-JdbcTemplate -->ConnectionPool
-SpeakerDao --> JdbcTemplate
-TalkDao --> JdbcTemplate
-ConferenceDao --> JdbcTemplate
-Controller --> SpeakerDao
-Controller --> TalkDao
-Controller --> ConferenceDao
-@enduml
-----   
-
-[%notitle]
-== Wiring
-
-
-//https://i.pinimg.com/originals/ce/9b/0d/ce9b0d180e893a8c2dedf239919b9721.jpg
-image::wiring.jpg[]
-
-
-== Реальная «слоистая» архитектура серверного приложения
-
-[plantuml, layers, png]
-----
-@startuml
-skinparam dpi 180 
-object Controller1
-object Controller2
-
-object Service1
-object Service2
-object Service3
-
-object Dao1
-object Dao2
-object Dao3
-
-Controller1 --> Service1
-Controller1 --> Service2
-Controller2 --> Service2
-Controller2 --> Service1
-Controller2 --> Service3
-note on link
-  «соединение
-  проводами»,
-  aka "wiring"
-end note
-
-Service1 --> Dao1
-Service2 --> Dao1
-Service3 --> Dao2
-Service3 --> Dao3
-Service1 --> Dao2
-
-@enduml
-----    
-
-[%notitle]
-== Coupling & Cohesion
-
-
-//https://i.redd.it/yb17mu4cdn8z.jpg
-image::wiring-coupling.jpg[{image-50-width}]
-
-
-== Попытка №1, наивная. «Пусть объекты сами создают себе то, что им надо»
-
-[source,java]
-----
-public class DataSource {
-  private ConnectionPool pool = new ConnectionPool(....); 
-    //взятые откуда-то параметры подключения к БД ^^^^^^  
-  ...
-}                             
-
-public class SpeakerDao {
-  private DataSource ds = new DataSource(); 
-  ...
-}                             
-
-public class TalkDao {
-  private DataSource ds = ??? 
-    //нам нужен один ConnectionPool на всех...
-    //не получается :-(
-  ...
-}
-----
-
-== Попытка №2. Выложим ссылку на единичный объект в статическое поле
-
-[source,java]
-----
-public class ConnectionPool {
-  private final static ConnectionPool instance = 
-                                  new ConnectionPool(...);
-  public static ConnectionPool getInstance() {
-    return instance;
-  }
-  //конструктор сделаем приватным, чтобы ни у кого не было соблазна
-  //создать объект явно
-  private ConnectionPool(...){
-  
-  }
-}
-----
-
-== Попытка №2. (продолжение)
-
-[source,java]
-----
-public class DataSource {
-  private final static DataSource instance = ...
-  public DataSource getInstance() {
-    return instance;
-  }
-  
-  private ConnectionPool pool = ConnectionPool.getInstance();
-  
-  private DataSource() {
-    ...
-  }
-}                             
-----
-
-== Мы только что изобрели дизайн-паттерн «Одиночка»!
-
-[cols="30a,70a"]
+[cols="60a,40a"]
 |===
-|image::gof.jpg[]
 |
+[source,java]
+----
+MethodSpec main = MethodSpec
+  .methodBuilder("main")
+  .addModifiers(PUBLIC, STATIC)
+  .addParameter(String[].class,"args")
+  .addStatement("$T.out.println($S)", 
+     System.class, "Hello!").build();
+TypeSpec helloWorld = TypeSpec
+  .classBuilder("HelloWorld")
+  .addModifiers(PUBLIC, FINAL)
+  .addMethod(main).build();
+JavaFile.builder("com.example", 
+  helloWorld).build().writeTo(out);
+----
+|
+[source,java]
+----
+package com.example;
+public final class HelloWorld {
+  public static void main(
+               String[] args) { 
+    System.out.println("Hello!"); }
+}
+----
 
-* *Erich Gamma et al.*, Design Patterns: Elements of Reusable Object-Oriented Software
-* Книга 1994 года
-* Классическая книга по дизайну ПО...
-* ...но местами уже устаревшая.
 |===
 
-== Singleton Pattern
+== Annotation Processing: генерируем метод `serialize`
 
-* Прямое создание невозможно (инксапсулировано в приватном конструкторе).
-* Доступ к единственному экземпляру только через статический метод `getInstance()` (или `final`-переменную `INSTANCE`).
-* Ведёт к проблемам архитектурного плана.
-* В современном программировании вытеснен DI (dependency injection), о котором речь впереди.
+[source,java]
+----
+MethodSpec.Builder serialize = MethodSpec.methodBuilder("serialize")
+  .addAnnotation(Override.class)
+  .addModifiers(Modifier.PUBLIC)
+  .returns(JSON_OBJECT)  // ClassName.get("org.json", "JSONObject")
+  .addParameter(ownerName, "object")        // ClassName.get(owner)
+  .addStatement("$T result = new $T()", JSON_OBJECT, JSON_OBJECT);
+----
+
+== Annotation Processing: генерируем метод `serialize`
+
+[source,java]
+----
+for (VariableElement field : ElementFilter.fieldsIn(
+                               owner.getEnclosedElements())) {
+  if (!isPublished(field)) continue;
+  String name = field.getSimpleName().toString();
+  String getter = getterName(field);
+  if (LOCAL_DATE.equals(field.asType().toString())) {
+    serialize.addStatement(
+        "result.put($S, object.$N().format($T.ISO_LOCAL_DATE))",
+                    name, getter, DateTimeFormatter.class);
+  } else {
+    serialize.addStatement("result.put($S, object.$N())", 
+                                                  name, getter);
+  }}
+serialize.addStatement("return result");
+----
+
+== Annotation Processing: собираем класс и записываем файл
+
+[source,java]
+----
+TypeSpec serializerClass = TypeSpec
+  .classBuilder(owner.getSimpleName() + "JsonSerializer") 
+  .addModifiers(Modifier.PUBLIC, Modifier.FINAL)
+  .addAnnotation(AnnotationSpec.builder(GENERATED)
+    .addMember("value", "$S", getClass().getName()).build())
+  .addSuperinterface(ParameterizedTypeName.get(SERIALIZER, ownerName))
+  .addMethod(serialize.build())
+  .build();
+JavaFile.builder(ownerName.packageName(), serializerClass)
+  .build()
+  .writeTo(processingEnv.getFiler());  // -> target/generated-sources/...
+----
+
+* `Filer` -- единственный правильный способ создать файл: `javac` сам подхватит его в следующем раунде, IDE покажет его как исходник.
+* Ошибки сообщаем через `Messager`: `printMessage(Kind.ERROR, "...", element)` -- и компиляция упадёт с указанием на нужную строку.
+
+== Annotation Processing: результат
+
+[source,java]
+----
+// target/generated-sources/annotations/.../PersonJsonSerializer.java
+@Generated("edu.phystech.jdbcdemo.processor.PublishedSerializerProcessor")
+public final class PersonJsonSerializer implements Serializer<Person> {
+  @Override
+  public JSONObject serialize(Person object) {
+    JSONObject result = new JSONObject();
+    result.put("firstName", object.getFirstName());
+    result.put("lastName", object.getLastName());
+    result.put("birthDate", object.getBirthDate().format(
+                           DateTimeFormatter.ISO_LOCAL_DATE));
+    return result; }}
+----
+
+[source,java]
+----
+// Вызываем как обычный класс, хотя в src/ его нет
+Serializer<Person> serializer = new PersonJsonSerializer();
+JSONObject json = serializer.serialize(person);
+----
+
+* Это в точности наш `NaivePersonSerializer`, только написанный не руками.
+* Рефлексия в runtime не вызывается; если что-то не сошлось -- ошибка компиляции, а не runtime.
+
+== Генерация байткода в runtime
+
+* Третий путь: не писать исходник, а сразу собрать `.class` в памяти и загрузить в JVM.
+* Рефлексия используется *один раз*, при генерации; дальше -- обычные вызовы методов, которые JIT умеет инлайнить.
+* Так устроены: Mockito и ByteBuddy, прокси Hibernate, Spring AOP (CGLIB), Jackson Blackbird, лямбды (`LambdaMetafactory`), `java.lang.reflect.Proxy`...
+
+== Генерация байткода в runtime
+
+* Инструменты:
+** ASM (https://asm.ow2.io[]) -- низкоуровневый стандарт де-факто, его копия живёт внутри JDK (`jdk.internal.org.objectweb.asm`);
+** ByteBuddy -- высокоуровневая обёртка, CGLIB и Javassist -- старые альтернативы;
+** JDK 24+: Class-File API (JEP 484) -- то же самое штатными средствами.
+* Чтобы вызвать сгенерированный класс, он должен реализовать известный нам интерфейс -- `Serializer<T>`.
+
+== ASM: точка входа
+
+[source,java]
+----
+public static <T> Serializer<T> generate(Class<T> serializedClass) {
+  byte[] bytecode = generateBytecode(serializedClass);   // ASM
+  // Загружаем байты в JVM как hidden class (JDK 15+):
+  // его нельзя найти по имени, можно определять сколько угодно раз
+  Class<?> generated = MethodHandles.lookup()
+      .defineHiddenClass(bytecode, true)
+      .lookupClass();
+  return (Serializer<T>) generated.getDeclaredConstructor().newInstance();
+}
+
+// Пользуемся так же, как и остальными сериализаторами:
+Serializer<Person> serializer = AsmSerializerGenerator.generate(Person.class);
+JSONObject json = serializer.serialize(person);
+----
+
+* Класс существует только в памяти: нет исходника, нет `.class` на диске (в тесте мы сохраняем его сами, чтобы дизассемблировать).
+
+== Три подхода к одной задаче
+
+[cols="22a,26a,26a,26a"]
+|===
+||**Рефлексия**|**Annotation processing**|**Байткод в runtime**
+|Когда работает|при каждом вызове|при компиляции|один раз при старте
+|Что видим в IDE|только наш код|сгенерированный `.java`|ничего
+|Ошибки в метаданных|runtime|compile time|runtime (при генерации)
+|Скорость вызова|медленно|быстро|генерация+быстро
+|Примеры|Jackson, JUnit, Spring Core|Lombok, MapStruct, Dagger|Mockito, Hibernate, Spring AOP
+|===

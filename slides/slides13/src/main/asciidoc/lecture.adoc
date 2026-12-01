@@ -31,26 +31,12 @@ ponomarev@corchestra.ru
 
 icon:twitter[size=lg] @inponomarev
 
-== Проблемы GoF-cинглетона
-
-Как автоматически тестировать компоненты, которые жёстко связаны со своими зависимостями через статические поля/методы?
-
-[.fragment]
--- Да никак!
-
-== Проблемы GoF-cинглетона
-
-* Увеличивает Coupling
-* Нарушает Single Responsibility Principle
-* Невозможно нормально тестировать
-
-
-== Наш учебный пример про доклады и спикеров
+== Наш пример про доклады и спикеров
 
 [plantuml, objects, png]
 ----
 @startuml
-skinparam dpi 180 
+skinparam dpi 180
 object ConnectionPool
 object JdbcTemplate
 object ConferenceDao
@@ -68,13 +54,158 @@ Controller --> ConferenceDao
 @enduml
 ----
 
+[%notitle]
+== Wiring
+
+
+//https://i.pinimg.com/originals/ce/9b/0d/ce9b0d180e893a8c2dedf239919b9721.jpg
+image::wiring.jpg[]
+
+
+== Реальная «слоистая» архитектура серверного приложения
+
+[plantuml, layers, png]
+----
+@startuml
+skinparam dpi 180
+object Controller1
+object Controller2
+
+object Service1
+object Service2
+object Service3
+
+object Dao1
+object Dao2
+object Dao3
+
+Controller1 --> Service1
+Controller1 --> Service2
+Controller2 --> Service2
+Controller2 --> Service1
+Controller2 --> Service3
+note on link
+  «соединение
+  проводами»,
+  aka "wiring"
+end note
+
+Service1 --> Dao1
+Service2 --> Dao1
+Service3 --> Dao2
+Service3 --> Dao3
+Service1 --> Dao2
+
+@enduml
+----
+
+[%notitle]
+== Coupling & Cohesion
+
+
+//https://i.redd.it/yb17mu4cdn8z.jpg
+image::wiring-coupling.jpg[{image-50-width}]
+
+
+== Попытка №1, наивная. «Пусть объекты сами создают себе то, что им надо»
+
+[source,java]
+----
+public class DataSource {
+  private ConnectionPool pool = new ConnectionPool(....);
+    //взятые откуда-то параметры подключения к БД ^^^^^^
+  ...
+}
+
+public class SpeakerDao {
+  private DataSource ds = new DataSource();
+  ...
+}
+
+public class TalkDao {
+  private DataSource ds = ???
+    //нам нужен один ConnectionPool на всех...
+    //не получается :-(
+  ...
+}
+----
+
+== Попытка №2. Выложим ссылку на единичный объект в статическое поле
+
+[source,java]
+----
+public class ConnectionPool {
+  private final static ConnectionPool instance =
+                                  new ConnectionPool(...);
+  public static ConnectionPool getInstance() {
+    return instance;
+  }
+  //конструктор сделаем приватным, чтобы ни у кого не было соблазна
+  //создать объект явно
+  private ConnectionPool(...){
+
+  }
+}
+----
+
+== Попытка №2. (продолжение)
+
+[source,java]
+----
+public class DataSource {
+  private final static DataSource instance = ...
+  public DataSource getInstance() {
+    return instance;
+  }
+
+  private ConnectionPool pool = ConnectionPool.getInstance();
+
+  private DataSource() {
+    ...
+  }
+}
+----
+
+== Мы только что изобрели дизайн-паттерн «Одиночка»!
+
+[cols="30a,70a"]
+|===
+|image::gof.jpg[]
+|
+
+* *Erich Gamma et al.*, Design Patterns: Elements of Reusable Object-Oriented Software
+* Книга 1994 года
+* Классическая книга по дизайну ПО...
+* ...но местами уже устаревшая.
+|===
+
+== Singleton Pattern
+
+* Прямое создание невозможно (инксапсулировано в приватном конструкторе).
+* Доступ к единственному экземпляру только через статический метод `getInstance()` (или `final`-переменную `INSTANCE`).
+* Ведёт к проблемам архитектурного плана.
+* В современном программировании вытеснен DI (dependency injection), о котором речь впереди.
+
+== Проблемы GoF-cинглетона
+
+Как автоматически тестировать компоненты, которые жёстко связаны со своими зависимостями через статические поля/методы?
+
+[.fragment]
+-- Да никак!
+
+== Проблемы GoF-cинглетона
+
+* Увеличивает Coupling
+* Нарушает Single Responsibility Principle
+* Невозможно нормально тестировать
+
 == Фабрика
 
 [source,java]
 ----
 // вынесли весь "wiring" из классов в фабричный метод
 public static Controller makeController() {
-  DataSource dataSource = 
+  DataSource dataSource =
                 new DataSource(ConnectionPool.getInstance());
   ConferenceDao conferenceDao = new ConferenceDao(dataSource);
   SpeakerDao speakerDao = new SpeakerDao(dataSource);
@@ -158,7 +289,7 @@ Injector -> Client: inject(ServiceAImpl, ServiceBImpl)
 [plantuml, robotlecturer, png]
 ----
 @startuml
-skinparam dpi 150 
+skinparam dpi 150
 object RobotLecturer
 object Lecture
 object Speaker
@@ -168,7 +299,7 @@ RobotLecturer --> Lecture
 RobotLecturer --> Speaker
 RobotLecturer --> SlideShow
 @enduml
-----    
+----
 
 [source,java]
 ----
@@ -199,9 +330,9 @@ public void lecture() {
 }
 
 //Main-метод
-public static void main(String[] args) 
+public static void main(String[] args)
                   throws ReflectiveOperationException {
-    RobotLecturer lecturer = 
+    RobotLecturer lecturer =
         new ObjectFactory().createObject(RobotLecturer.class);
     lecturer.lecture();
 }
@@ -212,11 +343,11 @@ public static void main(String[] args)
 [source,java]
 ----
 @RequiredArgsConstructor
-public class InjectByTypeAnnotationObjectConfigurator 
+public class InjectByTypeAnnotationObjectConfigurator
                              implements ObjectConfigurator {
   //передадим сюда через конструктор ObjectFactory
   private final ObjectFactory factory;
-  
+
   @Override
   public void configure(Object t) throws ... {
     for (Field field : t.getClass().getDeclaredFields()) {
@@ -236,11 +367,11 @@ public class InjectByTypeAnnotationObjectConfigurator
 ----
 public class ObjectFactory {
   //Правда, тут напрашивается DI?
-  private final Reflections scanner = 
+  private final Reflections scanner =
                           new Reflections("edu.phystech");
-  private final List<ObjectConfigurator> configurators = 
+  private final List<ObjectConfigurator> configurators =
                           new ArrayList<>();
-  
+
   public <T> T createObject(Class<? extends T> type) throws ... {
     //Находим реализацию запрошенного типа
     type = resolveImpl(type);
@@ -270,11 +401,11 @@ public class ObjectFactory {
 ----
 private <T> Class<? extends T> resolveImpl(Class<? extends T> type){
   if (type.isInterface()) {
-    Set<Class<? extends T>> classes = 
+    Set<Class<? extends T>> classes =
                          scanner.getSubTypesOf((Class<T>) type);
     if (classes.size() != 1) {
       throw new RuntimeException(
-         "0 or more than one implementation found for type " 
+         "0 or more than one implementation found for type "
          + type + " please update your config");
     }
     type = classes.iterator().next();
@@ -289,7 +420,7 @@ private <T> Class<? extends T> resolveImpl(Class<? extends T> type){
 [plantuml, robotlecturer, png]
 ----
 @startuml
-skinparam dpi 150 
+skinparam dpi 150
 object RobotLecturer
 object Lecture
 object Speaker
@@ -330,9 +461,9 @@ public void lecture() {
 }
 
 //Main-метод
-public static void main(String[] args) 
+public static void main(String[] args)
                   throws ReflectiveOperationException {
-    RobotLecturer lecturer = 
+    RobotLecturer lecturer =
         new ObjectFactory().createObject(RobotLecturer.class);
     lecturer.lecture();
 }
@@ -343,11 +474,11 @@ public static void main(String[] args)
 [source,java]
 ----
 @RequiredArgsConstructor
-public class InjectByTypeAnnotationObjectConfigurator 
+public class InjectByTypeAnnotationObjectConfigurator
                              implements ObjectConfigurator {
   //передадим сюда через конструктор ObjectFactory
   private final ObjectFactory factory;
-  
+
   @Override
   public void configure(Object t) throws ... {
     for (Field field : t.getClass().getDeclaredFields()) {
@@ -367,11 +498,11 @@ public class InjectByTypeAnnotationObjectConfigurator
 ----
 public class ObjectFactory {
   //Правда, тут напрашивается DI?
-  private final Reflections scanner = 
+  private final Reflections scanner =
                           new Reflections("edu.phystech");
-  private final List<ObjectConfigurator> configurators = 
+  private final List<ObjectConfigurator> configurators =
                           new ArrayList<>();
-  
+
   public <T> T createObject(Class<? extends T> type) throws ... {
     //Находим реализацию запрошенного типа
     type = resolveImpl(type);
@@ -401,11 +532,11 @@ public class ObjectFactory {
 ----
 private <T> Class<? extends T> resolveImpl(Class<? extends T> type){
   if (type.isInterface()) {
-    Set<Class<? extends T>> classes = 
+    Set<Class<? extends T>> classes =
                          scanner.getSubTypesOf((Class<T>) type);
     if (classes.size() != 1) {
       throw new RuntimeException(
-         "0 or more than one implementation found for type " 
+         "0 or more than one implementation found for type "
          + type + " please update your config");
     }
     type = classes.iterator().next();
@@ -451,7 +582,7 @@ public @interface InjectRandomInt {
 == InjectRandomIntObjectConfigurator
 [source,java]
 ----
-public class InjectRandomIntObjectConfigurator 
+public class InjectRandomIntObjectConfigurator
                                  implements ObjectConfigurator {
   @Override
   public void configure(Object t) throws IllegalAccessException {
@@ -482,11 +613,11 @@ node[shape=box];
 Создание -> конфигуратор1;
 subgraph cluster_R {
 label = "Конфигурация";
-  
+
     конфигуратор3 -> конфигуратор2 -> конфигуратор1 [dir="back"];
 {rank=same конфигуратор1 конфигуратор2 конфигуратор3}
 
-} 
+}
 
 }
 ----
@@ -552,11 +683,11 @@ node[shape=box];
 Создание -> конфигуратор1;
 subgraph cluster_R {
 label = "Конфигурация";
-  
+
     конфигуратор3 -> конфигуратор2 -> конфигуратор1 [dir="back"];
 {rank=same конфигуратор1 конфигуратор2 конфигуратор3}
 
-} 
+}
 
 конфигуратор3 -> postConstruct
 
@@ -587,22 +718,22 @@ digraph G {
   graph [ dpi = 150 ];
   compound=true;
   rankdir="LR";
-  
+
   splines="line";
-  
+
   caller [shape="rectangle", style=rounded];
   caller -> inv[lhead=cluster0;label="       "];
   caller -> inv[arrowhead=none];
-  
-  
+
+
   subgraph cluster0 {
-    
+
     inv[style=invis,shape=point];
     target[shape="rectangle", style="rounded";]
-    
+
     label="proxy";
     style="dashed,rounded";
-    
+
     inv -> target[style=dashed;];
   }
 }
@@ -612,7 +743,7 @@ digraph G {
 
 [source,java]
 ----
-public class BenchmarkProxyConfigurator 
+public class BenchmarkProxyConfigurator
                                      implements ProxyConfigurator {
   @Override
   public <T> T wrapWithPoxy(T t, Class<? extends T> type) {
@@ -621,7 +752,7 @@ public class BenchmarkProxyConfigurator
              method.isAnnotationPresent(Benchmark.class)).isEmpty();
     if (isProxyNeeded) {
       return (T) Proxy.newProxyInstance(type.getClassLoader(),
-          type.getInterfaces(), 
+          type.getInterfaces(),
           (proxy, method, args) -> {
             Method classMethod = type.getMethod(method.getName(),
                                 method.getParameterTypes());
@@ -636,7 +767,7 @@ public class BenchmarkProxyConfigurator
 
 [source,java]
 ----
-private Object invoke(Object t, Class type, Method method, 
+private Object invoke(Object t, Class type, Method method,
             Object[] args, Method classMethod) throws ... {
   if (classMethod.isAnnotationPresent(Benchmark.class)
         || type.isAnnotationPresent(Benchmark.class)) {
@@ -664,21 +795,21 @@ node[shape=box];
 Создание -> конфигуратор1;
 subgraph cluster_R {
 label = "Конфигурация";
-  
+
     конфигуратор3 -> конфигуратор2 -> конфигуратор1 [dir="back"];
 {rank=same конфигуратор1 конфигуратор2 конфигуратор3}
 
-} 
+}
 
 конфигуратор3 -> postConstruct
 
 subgraph cluster_S {
 label = "Проксирование";
-  
+
     проксиконфигуратор2 -> проксиконфигуратор1  [dir="back"];
 {rank=same проксиконфигуратор2 проксиконфигуратор1}
 
-} 
+}
 
 postConstruct -> проксиконфигуратор1
 }
@@ -702,7 +833,7 @@ postConstruct -> проксиконфигуратор1
 
 image::springframework.png[{image-80-width}]
 
-_"Perhaps one of the hardest parts of explaining Spring is classifying exactly what it is"_ -- Pro Spring 5, 5th ed., p. 1 
+_"Perhaps one of the hardest parts of explaining Spring is classifying exactly what it is"_ -- Pro Spring 5, 5th ed., p. 1
 
 == Spring Framework
 
@@ -734,7 +865,7 @@ public class Main {
 @ComponentScan("edu.phystech.robotlecturer")
 public class Main {
   public static void main(String[] args) {
-    ApplicationContext ctx = 
+    ApplicationContext ctx =
       new AnnotationConfigApplicationContext(Main.class);
     RobotLecturer lecturer = ctx.getBean(RobotLecturer.class);
     lecturer.lecture();
@@ -744,10 +875,10 @@ public class Main {
 
 == Spring Beans
 
-* В нашем примере -- 
-** `RobotLecturer`, 
-** `FirstLecture`, 
-** `SpeakerImpl`, 
+* В нашем примере --
+** `RobotLecturer`,
+** `FirstLecture`,
+** `SpeakerImpl`,
 ** `SlideShowImpl`.
 * _Spring beans_ -- это переиспользуемые программные компоненты.
 * Годится любой класс, как наш, так и из сторонней библиотеки.
@@ -758,7 +889,7 @@ public class Main {
 ** Annotation-based
 ** XML-based
 ** Groovy-based
-* Мы будем рассматривать только annotation-based, как наиболее употребимую в настоящее время и практичную. 
+* Мы будем рассматривать только annotation-based, как наиболее употребимую в настоящее время и практичную.
 * В огромном количестве тьюториалов (и проектов) ещё встречается XML-конфигурация.
 
 == Как определять бины
@@ -768,7 +899,7 @@ public class Main {
 *** @Service
 *** @Controller
 *** @Repository
-* Фабричные методы 
+* Фабричные методы
 ** @Configuration -> @Bean
 
 == Classpath scanning
@@ -782,12 +913,12 @@ public class Main {
 
 * `String[] basePackages` -- базовые пакеты для сканирования в поисках аннотированных компонент.
 * `Class<?>[] basePackageClasses` -- как типобезопасная альтернатива, можно указать классы. Пакеты каждого из указанных классов будут просканированы.
-* Плюсы: удобно. 
+* Плюсы: удобно.
 * Минусы: классы должны быть проаннторированы как `@Component`, `@Service` и т. п., что не всегда возможно для сторонних библиотек.
 
 == `@Configuration` class
 
-* Класс конфигурации должен быть либо явно указан через конструктор `AnnotationConfigApplicationContext`, либо доступен через сканирование пакетов (тогда нужно аннотировать класс как `@Configuration`). 
+* Класс конфигурации должен быть либо явно указан через конструктор `AnnotationConfigApplicationContext`, либо доступен через сканирование пакетов (тогда нужно аннотировать класс как `@Configuration`).
 
 * Чтобы прописывать в классе бины, надо пользоваться `@Bean`.
 
@@ -802,10 +933,10 @@ public class AppConfig{
   @Scope(BeanDefinition.SCOPE_PROTOTYPE)
   public Color randomColor(){
     ThreadLocalRandom random = ThreadLocalRandom.current();
-    return new Color(random.nextInt(256), 
+    return new Color(random.nextInt(256),
                 random.nextInt(256), random.nextInt(256));
   }
-  
+
   ...
 }
 ----
@@ -853,8 +984,8 @@ public class RobotLecturer {
     private final SlideShow slideShow;
 ----
 
-* Внешне может быть незаметен (особенно с Lombok). 
-* Хорош для создания иммутабельных объектов. 
+* Внешне может быть незаметен (особенно с Lombok).
+* Хорош для создания иммутабельных объектов.
 * Много параметров конструктора? -- А точно столько надо?
 
 
@@ -887,7 +1018,7 @@ public class RobotLecturer {
     private SlideShow slideShow;
 ----
 
-* Не плодит в классе сеттеры и конструкторы, но в целом сильно связывает код и считается не очень удачной практикой. 
+* Не плодит в классе сеттеры и конструкторы, но в целом сильно связывает код и считается не очень удачной практикой.
 * Хотя, в классах тестов -- это ровно то, что нужно.
 
 
@@ -907,7 +1038,7 @@ public class Foo {
     private Bar bar;
 
     public  void bar(){
-        //заинжектированный экземпляр bar всегда один и тот же 
+        //заинжектированный экземпляр bar всегда один и тот же
     }
 }
 ----
@@ -923,7 +1054,7 @@ public abstract class Foo {
 
     public  void bar(){
         Bar b = getBar();
-        //теперь в b будет всякий раз новое (ну или одно и то же, 
+        //теперь в b будет всякий раз новое (ну или одно и то же,
         //если убрать SCOPE_PROTOTYPE, хотя где тогда смысл?)
     }
 }

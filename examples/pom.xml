@@ -22,7 +22,7 @@
         <module>helloworld</module>
         <module>jdbc-example</module>
         <module>di-example</module>
-        <module>reflection-example</module>
+        <module>metaprogramming-example</module>
         <module>spring-example</module>
         <module>springboot-example</module>
         <module>springjdbc-example</module>

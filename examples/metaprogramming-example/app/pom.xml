@@ -4,15 +4,17 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>edu.mipt</groupId>
-    <artifactId>reflection-example</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <parent>
+        <groupId>edu.mipt</groupId>
+        <artifactId>metaprogramming-example</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>app</artifactId>
 
     <properties>
-        <junit.version>6.1.3</junit.version>
-        <junit.platform.version>1.3.1</junit.platform.version>
-        <maven.surefire.plugin.version>3.6.1</maven.surefire.plugin.version>
         <mockito.version>5.24.0</mockito.version>
+        <asm.version>9.9.1</asm.version>
     </properties>
 
     <build>
@@ -29,20 +31,6 @@
                     </archive>
                 </configuration>
             </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.16.0</version>
-                <configuration>
-                    <release>21</release>
-                    <encoding>utf-8</encoding>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>${maven.surefire.plugin.version}</version>
-            </plugin>
         </plugins>
     </build>
     <dependencies>
@@ -56,13 +44,19 @@
             <artifactId>reflections</artifactId>
             <version>0.10.2</version>
         </dependency>
-
-        <!-- TEST DEPENDENCIES-->
+        <!-- annotation processor generating <Name>JsonSerializer for classes with @Published fields;
+             javac discovers it on the classpath via META-INF/services, same as Lombok -->
         <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <version>${junit.version}</version>
-            <scope>test</scope>
+            <groupId>edu.mipt</groupId>
+            <artifactId>serializer-processor</artifactId>
+            <version>${project.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- run-time bytecode generation -->
+        <dependency>
+            <groupId>org.ow2.asm</groupId>
+            <artifactId>asm</artifactId>
+            <version>${asm.version}</version>
         </dependency>
         <dependency>
             <groupId>org.json</groupId>
@@ -74,10 +68,24 @@
             <artifactId>jackson-databind</artifactId>
             <version>2.23.0</version>
         </dependency>
+
+        <!-- TEST DEPENDENCIES-->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.datatype</groupId>
             <artifactId>jackson-datatype-jsr310</artifactId>
             <version>2.23.0</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- bytecode disassembler / verifier, used in AsmPersonSerializerTest only -->
+        <dependency>
+            <groupId>org.ow2.asm</groupId>
+            <artifactId>asm-util</artifactId>
+            <version>${asm.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -86,6 +94,5 @@
             <version>${mockito.version}</version>
             <scope>test</scope>
         </dependency>
-
     </dependencies>
 </project>
