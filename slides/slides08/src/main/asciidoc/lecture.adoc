@@ -475,7 +475,7 @@ Collections.sort(people,
  (p1, p2) ->
    p1.getLastName()
    .compareTo(
-     p2.getLastName());
+     p2.getLastName())
 );
 ----
 |
@@ -485,7 +485,6 @@ Collections.sort(people,
 Collections.sort(people,
   Comparator.comparing
    (Person::getLastName));
-);
 ----
 |===
 
