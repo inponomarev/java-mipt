@@ -13,7 +13,7 @@
     <artifactId>app</artifactId>
 
     <properties>
-        <mockito.version>5.24.0</mockito.version>
+        <mockito.version>5.25.0</mockito.version>
         <asm.version>9.9.1</asm.version>
     </properties>
 
