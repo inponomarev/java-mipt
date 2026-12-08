@@ -1,4 +1,4 @@
-= Core Java. Лекция 13: Dependency Injection. Принцип работы DI-контейнера. Принцип работы DI-контейнера (окончание). Spring Framework (Spring DI, Spring AOP)
+= Core Java. Лекция 13: От Singleton к Dependency Injection.+++<br/>+++ Принцип работы DI-контейнера.+++<br/>+++Spring Framework (Spring DI, Spring AOP)
 Иван Пономарёв, КУРС/МФТИ
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css
@@ -183,23 +183,15 @@ public class DataSource {
 
 * Прямое создание невозможно (инксапсулировано в приватном конструкторе).
 * Доступ к единственному экземпляру только через статический метод `getInstance()` (или `final`-переменную `INSTANCE`).
-* Ведёт к проблемам архитектурного плана.
-* В современном программировании вытеснен DI (dependency injection), о котором речь впереди.
+* По сути, это -- глобальная переменная, защищённая от прямого изменения.
 
 == Проблемы GoF-cинглетона
 
-Как автоматически тестировать компоненты, которые жёстко связаны со своими зависимостями через статические поля/методы?
+* Тестирование затруднено: синглетон нелегко подменить моком/тестовым двойником!
+* Увеличивает Coupling и нарушает Single Responsibility Principle: все клиенты должны «знать», где именно определён синглетон
+* В современном программировании синглетон вытеснен DI (dependency injection).
 
-[.fragment]
--- Да никак!
-
-== Проблемы GoF-cинглетона
-
-* Увеличивает Coupling
-* Нарушает Single Responsibility Principle
-* Невозможно нормально тестировать
-
-== Фабрика
+== Паттерн «Фабрика»
 
 [source,java]
 ----
@@ -214,7 +206,7 @@ public static Controller makeController() {
 }
 ----
 
-== Фабрика
+== Паттерн «Фабрика»
 
 * Мы отвязались от «wiring» и можем создавать компоненты по отдельности, что позволяет тестировать.
 * Однако в фабричном методе много повторяющихся действий, фабрика должна «знать» про все компоненты.
@@ -222,35 +214,7 @@ public static Controller makeController() {
 
 == Dependency Injection
 
-[plantuml, di-class, png]
-----
-@startuml
-skinparam dpi 180
-hide footbox
-
-class Injector
-interface ServiceA
-interface ServiceB
-class ServiceAImpl
-class ServiceBImpl
-class Client
-
-Client --> ServiceA
-Client --> ServiceB
-
-ServiceA <|.. ServiceAImpl
-ServiceB <|.. ServiceBImpl
-
-Injector .> Client: <<create>>\n<<inject>>
-Injector ..> ServiceAImpl: <<create>>
-Injector ..> ServiceBImpl: <<create>>
-
-@enduml
-----
-
-
-
-== Dependency Injection
+Та же фабрика, но действующая автоматически!
 
 [plantuml, di-seq, png]
 ----
@@ -274,11 +238,41 @@ Injector -> Client: inject(ServiceAImpl, ServiceBImpl)
 
 == DI Frameworks
 
-* Google Guice
-* JBoss Seam Framework
-* PicoContainer
-* *Spring*
+[cols="50a,30a,20"]
+|===
 
+|*Spring Framework* +
+https://spring.io/projects/spring-framework[spring.io/projects/spring-framework]
+|Most popular
+|runtime
+
+|*Google Guice* +
+https://github.com/google/guice[github.com/google/guice]
+|Lightweight, standalone
+|runtime 
+
+|*Jakarta CDI* +
+https://jakarta.ee/specifications/cdi[jakarta.ee/specifications/cdi]
+|Jakarta EE standard. 
+|
+2+|
+* Weld https://weld.cdi-spec.org[weld.cdi-spec.org]  | runtime
+2+|
+* Apache OpenWebBeans https://openwebbeans.apache.org[openwebbeans.apache.org]
+ | runtime
+2+|
+* Quarkus ArC (CDI Lite): https://quarkus.io/extensions/io.quarkus/quarkus-arc[quarkus.io/extensions/io.quarkus/quarkus-arc]
+ | compile-time
+
+
+|*Dagger* https://dagger.dev[dagger.dev]
+|Java & Android
+|compile-time
+
+|*Micronaut* https://micronaut.io[micronaut.io]
+|
+|compile-time
+|===
 == Построим свой DI-фреймворк «на коленке»
 
 * Пример на базе тренинга Евгения Борисова «Spring Ripper»
