@@ -408,137 +408,6 @@ private <T> Class<? extends T> resolveImpl(Class<? extends T> type){
 }
 ----
 
-
-== Лектор-робот
-
-[plantuml, robotlecturer, png]
-----
-@startuml
-skinparam dpi 150
-object RobotLecturer
-object Lecture
-object Speaker
-object SlideShow
-
-RobotLecturer --> Lecture
-RobotLecturer --> Speaker
-RobotLecturer --> SlideShow
-@enduml
-----
-
-[source,java]
-----
-public class RobotLecturer {
-    //«магическим» образом пусть тут появится то, что нужно!
-    @InjectByType
-    private Lecture lecture;
-    @InjectByType
-    private Speaker speaker;
-    @InjectByType
-    private SlideShow slideShow;
-    ...
-}
-----
-
-== Режим лектора
-
-[source,java]
-----
-//Читать лекции просто
-public void lecture() {
-    lecture.getSlides().forEach(
-        slide -> {
-            slideShow.show(slide.getText());
-            speaker.speak(slide.getComment());
-        }
-    );
-}
-
-//Main-метод
-public static void main(String[] args)
-                  throws ReflectiveOperationException {
-    RobotLecturer lecturer =
-        new ObjectFactory().createObject(RobotLecturer.class);
-    lecturer.lecture();
-}
-----
-
-== Конфигуратор объекта
-
-[source,java]
-----
-@RequiredArgsConstructor
-public class InjectByTypeAnnotationObjectConfigurator
-                             implements ObjectConfigurator {
-  //передадим сюда через конструктор ObjectFactory
-  private final ObjectFactory factory;
-
-  @Override
-  public void configure(Object t) throws ... {
-    for (Field field : t.getClass().getDeclaredFields()) {
-      if (field.isAnnotationPresent(InjectByType.class)) {
-        field.setAccessible(true);
-        //Мы же умеем по типу создавать объект?
-        field.set(t, factory.createObject(field.getType()));
-      }
-    }
-  }
-}
-----
-
-== Как создаётся и конфигурируется объект
-
-[source,java]
-----
-public class ObjectFactory {
-  //Правда, тут напрашивается DI?
-  private final Reflections scanner =
-                          new Reflections("edu.phystech");
-  private final List<ObjectConfigurator> configurators =
-                          new ArrayList<>();
-
-  public <T> T createObject(Class<? extends T> type) throws ... {
-    //Находим реализацию запрошенного типа
-    type = resolveImpl(type);
-    //Создаём объект (с помощью конструктора по умолчанию, TODO)
-    T t = type.newInstance();
-    //Конфигурируем
-    configure(t);
-    ....
-  }
-----
-
-== Метод configure очень прост
-
-[source,java]
-
-----
-  private <T> void configure(T t) throws ... {
-    for (ObjectConfigurator configurator : configurators) {
-      configurator.configure(t);
-    }
-  }
-----
-
-== Как находится подходящая имплементация
-
-[source,java]
-----
-private <T> Class<? extends T> resolveImpl(Class<? extends T> type){
-  if (type.isInterface()) {
-    Set<Class<? extends T>> classes =
-                         scanner.getSubTypesOf((Class<T>) type);
-    if (classes.size() != 1) {
-      throw new RuntimeException(
-         "0 or more than one implementation found for type "
-         + type + " please update your config");
-    }
-    type = classes.iterator().next();
-  }
-  return type;
-}
-----
-
 == Ищем конфигураторы автоматически!
 
 [source,java]
@@ -598,18 +467,18 @@ public class InjectRandomIntObjectConfigurator
 
 == Итак, первые шаги:
 
-[graphviz,"init1.png"]
+[graphviz]
 ----
 digraph G {
 graph [ dpi = 180 ];
 rankdir="LR";
 node[shape=box];
-Создание -> конфигуратор1;
+Creation -> configurator1;
 subgraph cluster_R {
-label = "Конфигурация";
+label = "Configuration";
 
-    конфигуратор3 -> конфигуратор2 -> конфигуратор1 [dir="back"];
-{rank=same конфигуратор1 конфигуратор2 конфигуратор3}
+    configurator3 -> configurator2 -> configurator1 [dir="back"];
+{rank=same configurator1 configurator2 configurator3}
 
 }
 
@@ -668,22 +537,22 @@ private <T> void invokeInitMethods(Class<? extends T> type, T t)
 
 == Последовательность действий
 
-[graphviz,"init2.png"]
+[graphviz]
 ----
 digraph G {
 graph [ dpi = 180 ];
 rankdir="LR";
 node[shape=box];
-Создание -> конфигуратор1;
+Creation -> configurator1;
 subgraph cluster_R {
-label = "Конфигурация";
+label = "Configuration";
 
-    конфигуратор3 -> конфигуратор2 -> конфигуратор1 [dir="back"];
-{rank=same конфигуратор1 конфигуратор2 конфигуратор3}
+    configurator3 -> configurator2 -> configurator1 [dir="back"];
+{rank=same configurator1 configurator2 configurator3}
 
 }
 
-конфигуратор3 -> postConstruct
+configurator3 -> postConstruct
 
 }
 ----
@@ -780,32 +649,32 @@ private Object invoke(Object t, Class type, Method method,
 == {zsp}Последовательность действий (окончательная картина){zsp}
 
 
-[graphviz,"init3.png"]
+[graphviz]
 ----
 digraph G {
 graph [ dpi = 180 ];
 rankdir="LR";
 node[shape=box];
-Создание -> конфигуратор1;
+Creation -> configurator1;
 subgraph cluster_R {
-label = "Конфигурация";
+label = "Configuration";
 
-    конфигуратор3 -> конфигуратор2 -> конфигуратор1 [dir="back"];
-{rank=same конфигуратор1 конфигуратор2 конфигуратор3}
+    configurator3 -> configurator2 -> configurator1 [dir="back"];
+{rank=same configurator1 configurator2 configurator3}
 
 }
 
-конфигуратор3 -> postConstruct
+configurator3 -> postConstruct
 
 subgraph cluster_S {
-label = "Проксирование";
+label = "Proxying";
 
-    проксиконфигуратор2 -> проксиконфигуратор1  [dir="back"];
-{rank=same проксиконфигуратор2 проксиконфигуратор1}
+    proxyConfigurator2 -> proxyConfigurator1  [dir="back"];
+{rank=same proxyConfigurator2 proxyConfigurator1}
 
 }
 
-postConstruct -> проксиконфигуратор1
+postConstruct -> proxyConfigurator1
 }
 ----
 
