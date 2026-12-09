@@ -38,8 +38,6 @@ jobs:
           pdflatex --version | head -1
           epstopdf --version
           pdftocairo -v
-      - name: Set up translate toolkit
-        run: pipx install translate-toolkit
       - name: Allow script execution
         run: sudo chmod +x generate-en.sh
       - name: Generate English adocs

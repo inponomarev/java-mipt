@@ -15,6 +15,7 @@ public class RobotLecturer implements Lecturer{
     @InjectRandomInt(min = 1, max = 3)
     private int repeat;
 
+
     public void lecture() {
         lecture.getSlides().forEach(
                 slide -> {
@@ -23,6 +24,8 @@ public class RobotLecturer implements Lecturer{
                 }
         );
     }
+
+
 
     @PostConstruct
     public void init() {

@@ -13,7 +13,7 @@ class PersonSerializerTest {
     @Test
     void personIsSerialized(){
         Person p = new Person("Ivan", "Ivanov", LocalDate.of(1997, 11, 2));
-        JSONObject json = new JsonSerializer<>(Person.class).serialize(p);
+        JSONObject json = new JsonSerializer<Person>(Person.class).serialize(p);
         assertEquals("Ivan", json.get("firstName"));
         assertEquals("Ivanov", json.get("lastName"));
         assertEquals("1997-11-02", json.get("birthDate"));
