@@ -43,3 +43,4 @@ slides/slides*/src/main/asciidoc/*.pdf
 *.po~
 *.log
 lecture-en.adoc
+lecture.pot

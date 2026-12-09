@@ -1,8 +1,9 @@
+#. extracted from lecture.adoc
 msgid ""
 msgstr ""
 "Project-Id-Version: slides 09\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-02-20 21:26+0300\n"
+"POT-Creation-Date: 2026-12-09 20:04+0100\n"
 "PO-Revision-Date: 2024-02-01 16:16+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -40,7 +41,7 @@ msgid ""
 ":revealjs_height: 900"
 msgstr ""
 "= Core Java. Lecture #9: Streams API, Optionals\n"
-"Ivan Ponomarev, Synthesized.io/MIPT\n"
+"Ivan Ponomarev, KURS/MIPT\n"
 ":revealjs_theme: black\n"
 ":revealjs_customtheme: white_course.css\n"
 ":revealjs_slideNumber:\n"
@@ -187,7 +188,7 @@ msgid ""
 "|[source,java]\n"
 "----\n"
 "Stream<SquashedBlock> filteredStream =\n"
-"  squashedStream.filter(block ‑> \n"
+"  squashedStream.filter(block ‑>\n"
 "         block.getColor() != YELLOW);\n"
 "----\n"
 "|==="
@@ -196,7 +197,7 @@ msgstr ""
 "|[source,java]\n"
 "----\n"
 "Stream<SquashedBlock> filteredStream =\n"
-"  squashedStream.filter(block ‑> \n"
+"  squashedStream.filter(block ‑>\n"
 "         block.getColor() != YELLOW);\n"
 "----\n"
 "|==="
@@ -255,7 +256,7 @@ msgid ""
 "----\n"
 "blocks.stream()\n"
 "      .map(Block::squash)\n"
-"      .filter(block ‑> \n"
+"      .filter(block ‑>\n"
 "         block.getColor() != YELLOW)\n"
 "      .forEach(System.out::println);\n"
 "----\n"
@@ -268,7 +269,7 @@ msgstr ""
 "----\n"
 "blocks.stream()\n"
 "      .map(Block::squash)\n"
-"      .filter(block ‑> \n"
+"      .filter(block ‑>\n"
 "         block.getColor() != YELLOW)\n"
 "      .forEach(System.out::println);\n"
 "----\n"
@@ -327,15 +328,15 @@ msgid ""
 " if (transactionsForCurrency == null) {\n"
 "  transactionsForCurrency = new ArrayList<>();\n"
 "    transactionsByCurrencies.put(currency,\n"
-"           transactionsForCurrency); \n"
+"           transactionsForCurrency);\n"
 " }\n"
 " transactionsForCurrency.add(transaction);\n"
 "}\n"
 "----\n"
-"| \n"
+"|\n"
 "[source,java]\n"
 "----\n"
-"Map<Currency, \n"
+"Map<Currency,\n"
 " List<Transaction>>\n"
 " transactionsByCurr =\n"
 "   transactions\n"
@@ -355,15 +356,15 @@ msgstr ""
 " if (transactionsForCurrency == null) {\n"
 "  transactionsForCurrency = new ArrayList<>();\n"
 "    transactionsByCurrencies.put(currency,\n"
-"           transactionsForCurrency); \n"
+"           transactionsForCurrency);\n"
 " }\n"
 " transactionsForCurrency.add(transaction);\n"
 "}\n"
 "----\n"
-"| \n"
+"|\n"
 "[source,java]\n"
 "----\n"
-"Map<Currency, \n"
+"Map<Currency,\n"
 " List<Transaction>>\n"
 " transactionsByCurr =\n"
 "   transactions\n"
@@ -380,31 +381,33 @@ msgstr ""
 msgid "== Три категории методов Stream API"
 msgstr "== Three categories of Stream API methods"
 
-#: lecture.adoc:168
+#: lecture.adoc:169
 msgid ""
 "[source,java]\n"
 "----\n"
+"List<String> names =\n"
 "//Создание стрима\n"
-"List<String> names = menu.stream()"
+"  menu.stream()"
 msgstr ""
 "[source,java]\n"
 "----\n"
-"//Create a stream\n"
-"List<String> names = menu.stream()"
+"List<String> names =\n"
+"//Creating a stream\n"
+"  menu.stream()"
 
-#: lecture.adoc:173
+#: lecture.adoc:174
 msgid ""
 "//Промежуточные операции\n"
-"  .filter(d -> d.getCalories() > 300\n"
+"  .filter(d -> d.getCalories() > 300)\n"
 "  .map(Dish::getName)\n"
 "  .limit(3)"
 msgstr ""
 "//Intermediate operations\n"
-"  .filter(d -> d.getCalories() > 300\n"
+"  .filter(d -> d.getCalories() > 300)\n"
 "  .map(Dish::getName)\n"
 "  .limit(3)"
 
-#: lecture.adoc:177
+#: lecture.adoc:178
 msgid ""
 "//Терминальная операция\n"
 "  .collect(Collectors.toList());\n"
@@ -414,11 +417,11 @@ msgstr ""
 "  .collect(Collectors.toList());\n"
 "----"
 
-#: lecture.adoc:179
+#: lecture.adoc:180
 msgid "== Создание стрима"
 msgstr "== Creating a stream"
 
-#: lecture.adoc:184
+#: lecture.adoc:185
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -430,10 +433,10 @@ msgstr ""
 "//Empty stream\n"
 "Stream<Foo> stream0 = Stream.empty();"
 
-#: lecture.adoc:194
+#: lecture.adoc:195
 msgid ""
 "//Перечислением элементов\n"
-"Stream<String> stream1 = \n"
+"Stream<String> stream1 =\n"
 "         Stream.of(\"gently\", \"down\", \"the\", \"stream\");\n"
 "//Из массива\n"
 "Stream<String> stream2 =\n"
@@ -442,8 +445,8 @@ msgid ""
 "List<String> strings = ...\n"
 "Stream<String> stream3 = strings.stream();"
 msgstr ""
-"//Enumerating elements\n"
-"Stream<String> stream1 = \n"
+"//By enumerating elements\n"
+"Stream<String> stream1 =\n"
 "         Stream.of(\"gently\", \"down\", \"the\", \"stream\");\n"
 "//From an array\n"
 "Stream<String> stream2 =\n"
@@ -452,7 +455,7 @@ msgstr ""
 "List<String> strings = ...\n"
 "Stream<String> stream3 = strings.stream();"
 
-#: lecture.adoc:199
+#: lecture.adoc:200
 msgid ""
 "//Из API\n"
 "Path path = Paths.get(...);\n"
@@ -464,11 +467,11 @@ msgstr ""
 "Stream<Path> stream4 = Files.list(path);\n"
 "----"
 
-#: lecture.adoc:201
+#: lecture.adoc:202
 msgid "== Конкатенация стримов"
 msgstr "== Concatenation of streams"
 
-#: lecture.adoc:208
+#: lecture.adoc:209
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -484,11 +487,11 @@ msgstr ""
 "Stream<Foo> s = Stream.concat(s1, s2);\n"
 "----"
 
-#: lecture.adoc:210
+#: lecture.adoc:211
 msgid "== Порождение стримов (generate)"
 msgstr "== Generating streams"
 
-#: lecture.adoc:217
+#: lecture.adoc:218
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -504,8 +507,8 @@ msgstr ""
 "    Stream.generate(Math::random);\n"
 "----"
 
-#: lecture.adoc:221
-msgctxt "lecture.adoc:221"
+#: lecture.adoc:222
+msgctxt "lecture.adoc:222"
 msgid ""
 "[.fragment]\n"
 "[source,java]\n"
@@ -515,7 +518,7 @@ msgstr ""
 "[source,java]\n"
 "----"
 
-#: lecture.adoc:226
+#: lecture.adoc:227
 msgid ""
 "          //ХОТЯ ЛУЧШЕ\n"
 "          DoubleStream doubles =\n"
@@ -527,11 +530,11 @@ msgstr ""
 "            ThreadLocalRandom.current().doubles()\n"
 "----"
 
-#: lecture.adoc:228
+#: lecture.adoc:229
 msgid "== Порождение стримов (iterate)"
 msgstr "== Producing stream elements with `iterate`"
 
-#: lecture.adoc:235
+#: lecture.adoc:236
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -547,8 +550,8 @@ msgstr ""
 "    Stream.iterate(0, x -> x + 1);\n"
 "----"
 
-#: lecture.adoc:239
-msgctxt "lecture.adoc:239"
+#: lecture.adoc:240
+msgctxt "lecture.adoc:240"
 msgid ""
 "[.fragment]\n"
 "[source,java]\n"
@@ -558,7 +561,7 @@ msgstr ""
 "[source,java]\n"
 "----"
 
-#: lecture.adoc:243
+#: lecture.adoc:244
 msgid ""
 "          //ХОТЯ ЛУЧШЕ\n"
 "          IntStream range = IntStream.range(0, 1000);\n"
@@ -568,27 +571,27 @@ msgstr ""
 "          IntStream range = IntStream.range(0, 1000);\n"
 "----"
 
-#: lecture.adoc:252
+#: lecture.adoc:253
 msgid ""
 "== Что будет в этом стриме?\n"
 "[source,java]\n"
 "----\n"
-"    Stream.iterate(new int[]{0, 1}, \n"
+"    Stream.iterate(new int[]{0, 1},\n"
 "                   t -> new int[]{t[1], t[0] + t[1]})\n"
 "    .mapToInt(t -> t[0]);\n"
 "----"
 msgstr ""
-"== What is the contents of this stream?\n"
+"== What will this stream contain?\n"
 "[source,java]\n"
 "----\n"
-"    Stream.iterate(new int[]{0, 1}, \n"
+"    Stream.iterate(new int[]{0, 1},\n"
 "                   t -> new int[]{t[1], t[0] + t[1]})\n"
 "    .mapToInt(t -> t[0]);\n"
 "----"
 
-#: lecture.adoc:263
+#: lecture.adoc:264
 msgid ""
-"== Spliterator: самый общий способ создания стрима\n"
+"== `Spliterator`: самый общий способ создания стрима\n"
 "[source,java]\n"
 "----\n"
 "public interface Spliterator<T> {\n"
@@ -599,18 +602,18 @@ msgid ""
 "}\n"
 "----"
 msgstr ""
-"== Spliterator: the most common way to create a stream\n"
+"== `Spliterator`: the most general way to create a stream\n"
 "[source,java]\n"
 "----\n"
 "public interface Spliterator<T> {\n"
-"  boolean tryAdvance(Consumer <? super T> action);\n"
+"  boolean tryAdvance(Consumer<? super T> action);\n"
 "  Spliterator<T> trySplit();\n"
 "  long estimateSize();\n"
 "  int characteristics();\n"
 "}\n"
 "----"
 
-#: lecture.adoc:268
+#: lecture.adoc:269
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -622,146 +625,38 @@ msgstr ""
 "StreamSupport.stream(Spliterator<T> spliterator, boolean parallel)\n"
 "----"
 
-#: lecture.adoc:280
-msgid ""
-"== Ветвление сплитераторов\n"
-"[graphviz]\n"
-"----\n"
-"digraph G {\n"
-"graph [ dpi = 150 ];\n"
-"node[shape=\"box\"]\n"
-"try[shape=\"none\"; label=\"trySplit()\"]\n"
-"Spliterator1 -> try ;\n"
-"try -> Spliterator2;\n"
-"}\n"
-"----"
-msgstr ""
-"== Spliterator branching\n"
-"[graphviz]\n"
-"----\n"
-"digraph G {\n"
-"graph [ dpi = 150 ];\n"
-"node[shape=\"box\"]\n"
-"try[shape=\"none\"; label=\"trySplit()\"]\n"
-"Spliterator1 -> try ;\n"
-"try -> Spliterator2;\n"
-"}\n"
-"----"
-
-#: lecture.adoc:289
-msgid ""
-"== Ветвление сплитераторов\n"
-"[graphviz]\n"
-"----\n"
-"digraph G {\n"
-"graph [ dpi = 150 ];\n"
-"node[shape=\"box\"]\n"
-"try[shape=\"none\"; label=\"trySplit()\"]\n"
-"try2[shape=\"none\"; label=\"trySplit()\"]"
-msgstr ""
-"== Spliterator branching\n"
-"[graphviz]\n"
-"----\n"
-"digraph G {\n"
-"graph [ dpi = 150 ];\n"
-"node[shape=\"box\"]\n"
-"try[shape=\"none\"; label=\"trySplit()\"]\n"
-"try2[shape=\"none\"; label=\"trySplit()\"]"
-
-#: lecture.adoc:295
-msgid ""
-"Spliterator1 -> Spliterator2 ;\n"
-"Spliterator1 -> try2 -> Spliterator3;\n"
-"Spliterator2 -> try -> Spliterator4;\n"
-"}\n"
-"----"
-msgstr ""
-"Spliterator1 -> Spliterator2 ;\n"
-"Spliterator1 -> try2 -> Spliterator3;\n"
-"Spliterator2 -> try -> Spliterator4;\n"
-"}\n"
-"----"
-
-#: lecture.adoc:297
-msgid "== Характеристики сплитератора"
-msgstr "== Spliterator properties"
-
-#: lecture.adoc:312
-msgid ""
-"[cols=\"15a,85a\"]\n"
-"|===\n"
-"|`ORDERED` |Elements have a defined order (for example, a `List`), so the "
-"`Spliterator` enforces this\n"
-"order when traversing and partitioning them.\n"
-"|`DISTINCT`| For each pair of elements `x` and `y`, `x.equals(y)` returns "
-"`false`.\n"
-"|`SORTED`| The traversed elements follow a predefined sort order.\n"
-"|`SIZED`| This `Spliterator` has been created from a source with a known "
-"size, so the value returned by `estimatedSize()` is precise.\n"
-"|`NONNULL`| It’s guaranteed that the traversed elements won’t be null.\n"
-"|`IMMUTABLE`| The source of this `Spliterator` can’t be modified. This "
-"implies that no elements can be\n"
-"added, removed, or modified during their traversal.\n"
-"|`CONCURRENT`| The source of this `Spliterator` may be safely concurrently "
-"modified by other threads\n"
-"without any synchronization.\n"
-"|`SUBSIZED`| Both this `Spliterator` and all further `Spliterators` "
-"resulting from its split are `SIZED`.\n"
-"|==="
-msgstr ""
-"[cols=\"15a,85a\"]\n"
-"|===\n"
-"|`ORDERED` |Elements have a defined order (for example, a `List`), so the "
-"`Spliterator` enforces this\n"
-"order when traversing and partitioning them.\n"
-"|`DISTINCT`| For each pair of elements `x` and `y`, `x.equals(y)` returns "
-"`false`.\n"
-"|`SORTED`| The traversed elements follow a predefined sort order.\n"
-"|`SIZED`| This `Spliterator` has been created from a source with a known "
-"size, so the value returned by `estimatedSize()` is precise.\n"
-"|`NONNULL`| It’s guaranteed that the traversed elements won’t be null.\n"
-"|`IMMUTABLE`| The source of this `Spliterator` can’t be modified. This "
-"implies that no elements can be\n"
-"added, removed, or modified during their traversal.\n"
-"|`CONCURRENT`| The source of this `Spliterator` may be safely concurrently "
-"modified by other threads\n"
-"without any synchronization.\n"
-"|`SUBSIZED`| Both this `Spliterator` and all further `Spliterators` "
-"resulting from its split are `SIZED`.\n"
-"|==="
-
-#: lecture.adoc:315
+#: lecture.adoc:273
 msgid ""
 "== Промежуточные итоги\n"
 "* Есть много стандартных способов порождения стримов, для простых случаев не "
-"надо \"изобретать велосипед\""
+"надо «изобретать велосипед»"
 msgstr ""
-"== Intermediate conclusions\n"
-"* There are many standard ways to generate streams, for simple cases you do "
-"not need to \"reinvent the wheel\""
+"== Interim summary\n"
+"* There are many standard ways to generate streams; for simple cases, you "
+"don't need to \"reinvent the wheel\""
 
-#: lecture.adoc:318
+#: lecture.adoc:276
 msgid "* Скорей всего, вам не понадобится самому реализовывать `Spliterator`."
 msgstr "* Most likely, you will not need to implement `Spliterator` yourself."
 
-#: lecture.adoc:323
+#: lecture.adoc:281
 msgid ""
-"* Быстродействия ради, есть \"примитивные стримы\" (три типа):\n"
+"* Быстродействия ради, есть «примитивные стримы» (три типа):\n"
 "** `IntStream` (эффективнее, чем `Stream<Integer>`)\n"
 "** `LongStream` (эффективнее, чем `Stream<Long>`)\n"
 "** `DoubleStream` (эффективнее, чем `Stream<Double>`)"
 msgstr ""
 "* For the sake of performance, there are \"primitive streams\" (three "
 "types):\n"
-"** `IntStream` (more efficient than`<Integer>Stream`)\n"
-"** `LongStream` (more efficient than`<Long>Stream`)\n"
-"** `DoubleStream` (more efficient than`<Double>Stream`)"
+"** `IntStream` (more efficient than `Stream<Integer>`)\n"
+"** `LongStream` (more efficient than `Stream<Long>`)\n"
+"** `DoubleStream` (more efficient than `Stream<Double>`)"
 
-#: lecture.adoc:325
+#: lecture.adoc:283
 msgid "== Преобразования стримов в стримы: получение «головы» и «хвоста»"
 msgstr "== Convert streams to streams: getting \"head\" and \"tail\""
 
-#: lecture.adoc:329
+#: lecture.adoc:287
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -771,7 +666,7 @@ msgstr ""
 "----\n"
 "//Stream interface methods"
 
-#: lecture.adoc:333
+#: lecture.adoc:291
 msgid ""
 "//голова\n"
 "Stream<T> limit(long maxSize)\n"
@@ -781,7 +676,7 @@ msgstr ""
 "Stream<T> limit(long maxSize)\n"
 "Stream<T> takeWhile(Predicate<? super T> predicate)"
 
-#: lecture.adoc:338
+#: lecture.adoc:296
 msgid ""
 "//хвост\n"
 "Stream<T> skip(long n)\n"
@@ -793,11 +688,11 @@ msgstr ""
 "Stream<T> dropWhile(Predicate<? super T> predicate)\n"
 "----"
 
-#: lecture.adoc:340
-msgid "== filter "
-msgstr "== filter "
+#: lecture.adoc:298
+msgid "== `filter`"
+msgstr "== `filter`"
 
-#: lecture.adoc:351
+#: lecture.adoc:309
 msgid ""
 "[cols=\"^40a,60a\"]\n"
 "|===\n"
@@ -821,16 +716,16 @@ msgstr ""
 "----\n"
 "|==="
 
-#: lecture.adoc:369
+#: lecture.adoc:327
 msgid ""
-"== map \n"
+"== `map`\n"
 "[cols=\"^40a,60a\"]\n"
 "|===\n"
 "|\n"
 "image::map.svg[]\n"
 "|[source,java]\n"
 "----\n"
-"<R> Stream<R> map(Function<? super T, \n"
+"<R> Stream<R> map(Function<? super T,\n"
 "                           ? extends R> mapper);\n"
 "IntStream mapToInt(\n"
 "             ToIntFunction<? super T> mapper);\n"
@@ -841,14 +736,14 @@ msgid ""
 "----\n"
 "|==="
 msgstr ""
-"== map \n"
+"== `map`\n"
 "[cols=\"^40a,60a\"]\n"
 "|===\n"
 "|\n"
 "image::map.svg[]\n"
 "|[source,java]\n"
 "----\n"
-"<R> Stream<R> map(Function<? super T, \n"
+"<R> Stream<R> map(Function<? super T,\n"
 "                           ? extends R> mapper);\n"
 "IntStream mapToInt(\n"
 "             ToIntFunction<? super T> mapper);\n"
@@ -859,63 +754,69 @@ msgstr ""
 "----\n"
 "|==="
 
-#: lecture.adoc:371
-msgid "== flatMap"
-msgstr "== flatMap"
+#: lecture.adoc:329
+msgid "== `flatMap`"
+msgstr "== `flatMap`"
 
-#: lecture.adoc:380
+#: lecture.adoc:344
 msgid ""
-"[source,java]\n"
+"[cols=\"^40a,60a\"]\n"
+"|===\n"
+"|\n"
+"image::flatmap.svg[]\n"
+"|[source,java]\n"
 "----\n"
+"/*А также flatMapToDouble, flatMapToInt, flatMapToLong*/\n"
 "Path path = ...\n"
 "Pattern separator = Pattern.compile(\"\\\\s\");\n"
-"try(Stream<String> lines = Files.lines(path, StandardCharsets.UTF_8)) {\n"
-"    //НЕ ТО, что нам надо!\n"
-"    //Stream<Stream<String>> streamStream = \n"
-"    //                  lines.map(separator::splitAsStream);"
+"try(Stream<String> lines = Files.lines(path,\n"
+"                             StandardCharsets.UTF_8)) {\n"
+"  //НЕ ТО, что нам надо!\n"
+"  //Stream<Stream<String>> streamStream =\n"
+"  //               lines.map(separator::splitAsStream);"
 msgstr ""
-"[source,java]\n"
+"[cols=\"^40a,60a\"]\n"
+"|===\n"
+"|\n"
+"image::flatmap.svg[]\n"
+"|[source,java]\n"
 "----\n"
+"/*Also flatMapToDouble, flatMapToInt, flatMapToLong*/\n"
 "Path path = ...\n"
 "Pattern separator = Pattern.compile(\"\\\\s\");\n"
-"try(Stream<String> lines = Files.lines(path, StandardCharsets.UTF_8)) {\n"
-"    //NOT what we need!\n"
-"    //Stream<Stream<String>> streamStream = \n"
-"    //                  lines.map(separator::splitAsStream);"
+"try(Stream<String> lines = Files.lines(path,\n"
+"                             StandardCharsets.UTF_8)) {\n"
+"  //NOT what we need!\n"
+"  //Stream<Stream<String>> streamStream =\n"
+"  //               lines.map(separator::splitAsStream);"
 
-#: lecture.adoc:385
+#: lecture.adoc:352
 msgid ""
-"    //ТО, что нам надо!\n"
-"    Stream<String> words = lines.flatMap(separator::splitAsStream);\n"
-"    words.forEach(System.out::println);\n"
-"}"
+"  //ТО, что нам надо!\n"
+"  Stream<String> words =\n"
+"               lines.flatMap(separator::splitAsStream);\n"
+"  words.forEach(System.out::println);\n"
+"}\n"
+"----\n"
+"|==="
 msgstr ""
-"    //Just what we need!\n"
-"    Stream<String> words = lines.flatMap(separator::splitAsStream);\n"
-"    words.forEach(System.out::println);\n"
-"}"
+"  //Just what we need!\n"
+"  Stream<String> words =\n"
+"               lines.flatMap(separator::splitAsStream);\n"
+"  words.forEach(System.out::println);\n"
+"}\n"
+"----\n"
+"|==="
 
-#: lecture.adoc:392
-msgid ""
-"/*А также:\n"
-"  flatMapToDouble\n"
-"  flatMapToInt\n"
-"  flatMapToLong\n"
-"  */\n"
-"----"
-msgstr ""
-"/*And also:\n"
-"  flatMapToDouble\n"
-"  flatMapToInt\n"
-"  flatMapToLong\n"
-"  */\n"
-"----"
+#: lecture.adoc:354
+msgid "* `filter` и `map` -- это частные случаи `flatMap`!"
+msgstr "* `filter` and `map` are special cases of `flatMap`!"
 
-#: lecture.adoc:395
-msgid "== distinct"
-msgstr "== distinct"
+#: lecture.adoc:357
+msgid "== `distinct`"
+msgstr "== `distinct`"
 
-#: lecture.adoc:399
+#: lecture.adoc:361
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -925,7 +826,7 @@ msgstr ""
 "----\n"
 "//Internal Set"
 
-#: lecture.adoc:403
+#: lecture.adoc:365
 msgid ""
 "Stream.of(1, 5, 8, 7, 8, 5, 9, 9)\n"
 "    .distinct()\n"
@@ -935,7 +836,7 @@ msgstr ""
 "    .distinct()\n"
 "    .forEach(System.out::println);"
 
-#: lecture.adoc:406
+#: lecture.adoc:368
 msgid ""
 "//Выведет 1, 5, 8, 7, 9\n"
 "----"
@@ -943,7 +844,7 @@ msgstr ""
 "//Outputs 1, 5, 8, 7, 9\n"
 "----"
 
-#: lecture.adoc:414
+#: lecture.adoc:376
 msgid ""
 "== Что произойдёт при выполнении такого кода?\n"
 "[source,java]\n"
@@ -961,7 +862,7 @@ msgstr ""
 "  .forEach(System.out::println);\n"
 "----"
 
-#: lecture.adoc:417
+#: lecture.adoc:379
 msgid ""
 "[.fragment]\n"
 "Программа зависнет, когда исчерпаются все значения от 1 до 10. Можно "
@@ -971,11 +872,11 @@ msgstr ""
 "The program will hang when all values from 1 to 10 are exhausted. You can "
 "fix it, for example, by specifying `limit(9)` after `distinct`."
 
-#: lecture.adoc:420
-msgid "== sorted"
-msgstr "== sorted"
+#: lecture.adoc:382
+msgid "== `sorted`"
+msgstr "== `sorted`"
 
-#: lecture.adoc:424
+#: lecture.adoc:386
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -985,7 +886,7 @@ msgstr ""
 "----\n"
 "//Internal sorted list"
 
-#: lecture.adoc:428
+#: lecture.adoc:390
 msgid ""
 "Stream.of(1, 5, 8, 7, 8, 5, 9, 9)\n"
 "    .sorted()\n"
@@ -995,11 +896,11 @@ msgstr ""
 "    .sorted()\n"
 "    .forEach(System.out::println);"
 
-#: lecture.adoc:430
+#: lecture.adoc:392
 msgid "//Выведет 1, 5, 5, 7, 8, 8, 9, 9"
 msgstr "//Outputs 1, 5, 5, 7, 8, 8, 9, 9"
 
-#: lecture.adoc:433
+#: lecture.adoc:395
 msgid ""
 "//Не имеет смысла для бесконечных стримов\n"
 "----"
@@ -1007,25 +908,39 @@ msgstr ""
 "//Doesn't make sense for infinite streams\n"
 "----"
 
-#: lecture.adoc:435
-msgid "== peek -- отладочный метод"
-msgstr "== peek -- debug method"
+#: lecture.adoc:397
+msgid "== `peek` -- отладочный метод"
+msgstr "== `peek` -- a debugging method"
 
-#: lecture.adoc:440
+#: lecture.adoc:403
+msgid ""
+"[cols=\"^40a,60a\"]\n"
+"|===\n"
+"|\n"
+"image::peek.svg[]\n"
+"|"
+msgstr ""
+"[cols=\"^40a,60a\"]\n"
+"|===\n"
+"|\n"
+"image::peek.svg[]\n"
+"|"
+
+#: lecture.adoc:408
 msgid ""
 "* Не меняет исходный стрим.\n"
-"* Предназначен для «подглядывания» за промежуточным состоянием элементов. \n"
+"* Предназначен для «подглядывания» за промежуточным состоянием элементов.\n"
 "* В качестве аргумента часто используется `System.out::println`.\n"
 "* При параллельных вычислениях может быть вызван в произвольном порядке в "
 "произвольном потоке выполнения."
 msgstr ""
 "* Does not change the original stream.\n"
-"* Designed to \"peek\" at the intermediate state of elements. \n"
+"* Designed for \"peeking\" at the intermediate state of elements.\n"
 "* `System.out::println` is often used as an argument.\n"
-"* In parallel computations, it can be called in any order on in an arbitrary "
+"* In parallel computations, it can be called in any order in an arbitrary "
 "thread."
 
-#: lecture.adoc:443
+#: lecture.adoc:411
 msgid ""
 "[source,java]\n"
 "Stream<T> peek(Consumer<? super T> action);"
@@ -1033,11 +948,184 @@ msgstr ""
 "[source,java]\n"
 "Stream<T> peek(Consumer<? super T> action);"
 
-#: lecture.adoc:445
+#: lecture.adoc:413
+msgctxt "lecture.adoc:413"
+msgid "|==="
+msgstr "|==="
+
+#: lecture.adoc:415
+msgid "== `Gatherers` (Java 22+): Фиксированное окно"
+msgstr "== `Gatherers` (Java 22+): Fixed window"
+
+#: lecture.adoc:422
+msgid ""
+"[cols=\"^40a,60a\"]\n"
+"|===\n"
+"|\n"
+"image::windowfixed.svg[]\n"
+"|\n"
+"`flatMap` наоборот"
+msgstr ""
+"[cols=\"^40a,60a\"]\n"
+"|===\n"
+"|\n"
+"image::windowfixed.svg[]\n"
+"|\n"
+"The reverse of `flatMap`"
+
+#: lecture.adoc:426
+msgid ""
+"[source,java]\n"
+"----\n"
+"Stream<List<Integer>> fixed ="
+msgstr ""
+"[source,java]\n"
+"----\n"
+"Stream<List<Integer>> fixed ="
+
+#: lecture.adoc:428
+msgid "        Stream.of(1, 2, 3, 4, 5, 6, 7, 8, 9)"
+msgstr "        Stream.of(1, 2, 3, 4, 5, 6, 7, 8, 9)"
+
+#: lecture.adoc:430
+msgid "                .gather(Gatherers.windowFixed(3));"
+msgstr "                .gather(Gatherers.windowFixed(3));"
+
+#: lecture.adoc:433
+msgid ""
+"println(fixed.toList());\n"
+"----"
+msgstr ""
+"println(fixed.toList());\n"
+"----"
+
+#: lecture.adoc:439
+msgid ""
+"[source]\n"
+"----\n"
+"[[1, 2, 3], [4, 5, 6], [7, 8, 9]]\n"
+"----\n"
+"|==="
+msgstr ""
+"[source]\n"
+"----\n"
+"[[1, 2, 3], [4, 5, 6], [7, 8, 9]]\n"
+"----\n"
+"|==="
+
+#: lecture.adoc:441
+msgid "== `Gatherers`: Скользящее окно"
+msgstr "== `Gatherers`: Sliding window"
+
+#: lecture.adoc:448
+msgid ""
+"[cols=\"^40a,60a\"]\n"
+"|===\n"
+"|\n"
+"image::windowsliding.svg[]\n"
+"|"
+msgstr ""
+"[cols=\"^40a,60a\"]\n"
+"|===\n"
+"|\n"
+"image::windowsliding.svg[]\n"
+"|"
+
+#: lecture.adoc:450
+msgid "Отлично подходит для расчёта moving average:"
+msgstr "Great for computing a moving average:"
+
+#: lecture.adoc:454
+msgid ""
+"[source,java]\n"
+"----\n"
+"Stream<List<Integer>> sliding ="
+msgstr ""
+"[source,java]\n"
+"----\n"
+"Stream<List<Integer>> sliding ="
+
+#: lecture.adoc:456
+msgid "        Stream.of(1, 2, 3, 4, 5, 6)"
+msgstr "        Stream.of(1, 2, 3, 4, 5, 6)"
+
+#: lecture.adoc:458
+msgid "                .gather(Gatherers.windowSliding(3));"
+msgstr "                .gather(Gatherers.windowSliding(3));"
+
+#: lecture.adoc:461
+msgid ""
+"println(sliding.toList());\n"
+"----"
+msgstr ""
+"println(sliding.toList());\n"
+"----"
+
+#: lecture.adoc:467
+msgid ""
+"[source]\n"
+"----\n"
+"[[1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5, 6]]\n"
+"----\n"
+"|==="
+msgstr ""
+"[source]\n"
+"----\n"
+"[[1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5, 6]]\n"
+"----\n"
+"|==="
+
+#: lecture.adoc:469
+msgid "== `Gatherers`: `scan`"
+msgstr "== `Gatherers`: `scan`"
+
+#: lecture.adoc:471
+msgid "Подсчёт накопленного (нарастающего) итога"
+msgstr "Computing a cumulative (running) total"
+
+#: lecture.adoc:483
+msgid ""
+"[source,java]\n"
+"----\n"
+"Stream<Integer> sum =\n"
+"    Stream.of(3, 5, -2, 7)\n"
+"        .gather(Gatherers.scan(\n"
+"            //initial value supplier\n"
+"            () -> 0,\n"
+"            //scanner function to apply to each element\n"
+"            Integer::sum));\n"
+"println(sum.toList());\n"
+"----"
+msgstr ""
+"[source,java]\n"
+"----\n"
+"Stream<Integer> sum =\n"
+"    Stream.of(3, 5, -2, 7)\n"
+"        .gather(Gatherers.scan(\n"
+"            //initial value supplier\n"
+"            () -> 0,\n"
+"            //scanner function to apply to each element\n"
+"            Integer::sum));\n"
+"println(sum.toList());\n"
+"----"
+
+#: lecture.adoc:488
+msgid ""
+"[source]\n"
+"----\n"
+"[3, 8, 6, 13]\n"
+"----"
+msgstr ""
+"[source]\n"
+"----\n"
+"[3, 8, 6, 13]\n"
+"----"
+
+#: lecture.adoc:490
 msgid "== Терминальные операции"
 msgstr "== Terminal operations"
 
-#: lecture.adoc:452
+#: lecture.adoc:497
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -1053,7 +1141,7 @@ msgstr ""
 "//Present any element\n"
 "Optional<T> findAny();"
 
-#: lecture.adoc:460
+#: lecture.adoc:505
 msgid ""
 "//Проверь, удовлетворяет ли условию...\n"
 "//...какой-то\n"
@@ -1071,7 +1159,7 @@ msgstr ""
 "//...no element\n"
 "boolean noneMatch(Predicate<? super T> predicate);"
 
-#: lecture.adoc:463
+#: lecture.adoc:508
 msgid ""
 "//КОРОТКИЕ ЗАМЫКАНИЯ!\n"
 "----"
@@ -1079,11 +1167,11 @@ msgstr ""
 "//SHORT CIRCUITING!\n"
 "----"
 
-#: lecture.adoc:465
-msgid "== forEach"
-msgstr "== forEach"
+#: lecture.adoc:510
+msgid "== `forEach`"
+msgstr "== `forEach`"
 
-#: lecture.adoc:470
+#: lecture.adoc:515
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -1095,7 +1183,7 @@ msgstr ""
 "void forEach(Consumer<? super T> action);\n"
 "----"
 
-#: lecture.adoc:473
+#: lecture.adoc:518
 msgid ""
 "* В случае параллельного выполнения нет гарантий последовательности\n"
 "* Нет гарантий относительно того, в каком потоке будет выполнена лямбда"
@@ -1103,11 +1191,52 @@ msgstr ""
 "* In the case of parallel execution, there are no guarantees of consistency\n"
 "* There is no guarantee as to which thread the lambda will be executed on"
 
-#: lecture.adoc:475
-msgid "== reduce (with identity)"
-msgstr "== reduce (with identity)"
+#: lecture.adoc:520
+msgid "== `toList` (Java16+)"
+msgstr "== `toList` (Java16+)"
 
-#: lecture.adoc:483
+#: lecture.adoc:525
+msgid ""
+"[source,java]\n"
+"----\n"
+"List<T> toList()\n"
+"----"
+msgstr ""
+"[source,java]\n"
+"----\n"
+"List<T> toList()\n"
+"----"
+
+#: lecture.adoc:531
+msgid ""
+"[source,java]\n"
+"----\n"
+"Stream<Foo> myStream = ...\n"
+"List<Foo> list = myStream.toList();\n"
+"----"
+msgstr ""
+"[source,java]\n"
+"----\n"
+"Stream<Foo> myStream = ...\n"
+"List<Foo> list = myStream.toList();\n"
+"----"
+
+#: lecture.adoc:535
+msgid ""
+"* Материализует поток в список.\n"
+"* Возвращаемый список -- неизменяемый.\n"
+"* Доступно с версии 16 вместо `.collect(Collectors.toList())`."
+msgstr ""
+"* Materializes the stream into a list.\n"
+"* The returned list is unmodifiable.\n"
+"* Available since version 16 as a replacement for `.collect(Collectors."
+"toList())`."
+
+#: lecture.adoc:537
+msgid "== `reduce` (with identity)"
+msgstr "== `reduce` (with identity)"
+
+#: lecture.adoc:545
 msgid ""
 "[cols=\"40a,60a\"]\n"
 "|===\n"
@@ -1125,7 +1254,7 @@ msgstr ""
 "digraph G {\n"
 "  graph [ dpi = 140 ];"
 
-#: lecture.adoc:494
+#: lecture.adoc:556
 msgid ""
 "  \"4\"[shape=\"square\"];\n"
 "  \"5\"[shape=\"square\"];\n"
@@ -1149,7 +1278,7 @@ msgstr ""
 "  \"4\" -> \"p1\";\n"
 "  \"0\" -> \"p1\";"
 
-#: lecture.adoc:505
+#: lecture.adoc:567
 msgid ""
 "  \"p1\" -> \"s1\";\n"
 "  \"5\" -> \"p2\";\n"
@@ -1173,7 +1302,7 @@ msgstr ""
 "  \"s3\"->\"p4\";\n"
 "  \"p4\"->\"s4\";"
 
-#: lecture.adoc:511
+#: lecture.adoc:573
 msgid ""
 "  \"0\"[shape=\"square\"];\n"
 "  \"s1\"[shape=\"square\";label=\"4\"];\n"
@@ -1187,12 +1316,12 @@ msgstr ""
 "  \"s3\"[shape=\"square\";label=\"12\"];\n"
 "  \"s4\"[shape=\"square\";label=\"21\"];"
 
-#: lecture.adoc:513
-msgctxt "lecture.adoc:513"
+#: lecture.adoc:575
+msgctxt "lecture.adoc:575"
 msgid "  \"0\"->\"4\"->\"5\"->\"3\"->\"9\"[style=\"invis\"]"
 msgstr "  \"0\"->\"4\"->\"5\"->\"3\"->\"9\"[style=\"invis\"]"
 
-#: lecture.adoc:522
+#: lecture.adoc:584
 msgid ""
 "  {rank = same; \"4\"; \"5\"; \"3\"; \"9\";}\n"
 "  {rank = same; \"0\"; \"p1\";}\n"
@@ -1201,7 +1330,7 @@ msgid ""
 "  {rank = same; \"s3\"; \"p4\";}\n"
 "}\n"
 "----\n"
-"| "
+"|"
 msgstr ""
 "  {rank = same; \"4\"; \"5\"; \"3\"; \"9\";}\n"
 "  {rank = same; \"0\"; \"p1\";}\n"
@@ -1210,36 +1339,39 @@ msgstr ""
 "  {rank = same; \"s3\"; \"p4\";}\n"
 "}\n"
 "----\n"
-"| "
+"|"
 
-#: lecture.adoc:532
+#: lecture.adoc:588
 msgid ""
 "* Ассоциативная функция + \"identity value\"\n"
 "* Промежуточные результаты -- immutable values\n"
-"* Вопрос: назовите примеры ассоциативных операций в математике?\n"
-"[source,java]\n"
-"----\n"
-"T reduce(T identity, \n"
-"  BinaryOperator<T> accumulator);\n"
-"----\n"
-"|==="
+"* Вопрос: назовите примеры ассоциативных операций в математике?"
 msgstr ""
 "* Associative function + \"identity value\"\n"
 "* Intermediate results are immutable values\n"
-"* Question: What are some examples of associative operations in "
-"mathematics?\n"
+"* Question: what are some examples of associative operations in mathematics?"
+
+#: lecture.adoc:595
+msgid ""
 "[source,java]\n"
 "----\n"
-"T reduce(T identity, \n"
+"T reduce(T identity,\n"
+"  BinaryOperator<T> accumulator);\n"
+"----\n"
+"|==="
+msgstr ""
+"[source,java]\n"
+"----\n"
+"T reduce(T identity,\n"
 "  BinaryOperator<T> accumulator);\n"
 "----\n"
 "|==="
 
-#: lecture.adoc:534
+#: lecture.adoc:597
 msgid "== Parallel reduce"
 msgstr "== Parallel reduce"
 
-#: lecture.adoc:551
+#: lecture.adoc:614
 msgid ""
 "[graphviz]\n"
 "----\n"
@@ -1275,7 +1407,7 @@ msgstr ""
 "  \"0\" -> \"p1\";\n"
 "  \"0\" -> \"p3\";"
 
-#: lecture.adoc:564
+#: lecture.adoc:627
 msgid ""
 "  \"p1\" -> \"s1\";\n"
 "  \"5\" -> \"p2\";\n"
@@ -1303,11 +1435,11 @@ msgstr ""
 "  \"p5\"->\"s4\"[dir=back];\n"
 "  \"s2\"->\"p5\";"
 
-#: lecture.adoc:566
+#: lecture.adoc:629
 msgid "  \"p5\"->\"s5\";"
 msgstr "  \"p5\"->\"s5\";"
 
-#: lecture.adoc:574
+#: lecture.adoc:637
 msgid ""
 "  \"0\"[shape=\"square\"];\n"
 "  \"s1\"[shape=\"square\";label=\"4\"];\n"
@@ -1323,12 +1455,12 @@ msgstr ""
 "  \"s4\"[shape=\"square\";label=\"12\"];\n"
 "  \"s5\"[shape=\"square\";label=\"21\"];"
 
-#: lecture.adoc:577
-msgctxt "lecture.adoc:577"
+#: lecture.adoc:640
+msgctxt "lecture.adoc:640"
 msgid "  \"0\"->\"4\"->\"5\"->\"3\"->\"9\"[style=\"invis\"]"
 msgstr "  \"0\"->\"4\"->\"5\"->\"3\"->\"9\"[style=\"invis\"]"
 
-#: lecture.adoc:586
+#: lecture.adoc:649
 msgid ""
 "  {rank = same; \"4\"; \"5\"; \"3\"; \"9\";}\n"
 "  {rank = same; \"0\"; \"p1\"; \"p3\"}\n"
@@ -1348,9 +1480,9 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:599
+#: lecture.adoc:662
 msgid ""
-"== reduce без identity\n"
+"== `reduce` без identity\n"
 "[cols=\"40a,60a\"]\n"
 "|===\n"
 "|\n"
@@ -1363,7 +1495,7 @@ msgid ""
 "  \"3\"[shape=\"square\"];\n"
 "  \"9\"[shape=\"square\"];"
 msgstr ""
-"== reduce without identity\n"
+"== `reduce` without identity\n"
 "[cols=\"40a,60a\"]\n"
 "|===\n"
 "|\n"
@@ -1376,7 +1508,7 @@ msgstr ""
 "  \"3\"[shape=\"square\"];\n"
 "  \"9\"[shape=\"square\"];"
 
-#: lecture.adoc:613
+#: lecture.adoc:676
 msgid ""
 "  \"p2\"[label=\"max\"; shape=\"circle\"];\n"
 "  \"p3\"[label=\"max\"; shape=\"circle\"];\n"
@@ -1406,7 +1538,7 @@ msgstr ""
 "  \"s3\"->\"p4\";\n"
 "  \"p4\"->\"s4\";"
 
-#: lecture.adoc:618
+#: lecture.adoc:681
 msgid ""
 "  \"s1\"[shape=\"square\";label=\"4\"];\n"
 "  \"s2\"[shape=\"square\";label=\"5\"];\n"
@@ -1418,11 +1550,11 @@ msgstr ""
 "  \"s3\"[shape=\"square\";label=\"5\"];\n"
 "  \"s4\"[shape=\"square\";label=\"9\"];"
 
-#: lecture.adoc:621
+#: lecture.adoc:684
 msgid "  \"4\"->\"5\"->\"3\"->\"9\"[style=\"invis\"]"
 msgstr "  \"4\"->\"5\"->\"3\"->\"9\"[style=\"invis\"]"
 
-#: lecture.adoc:629
+#: lecture.adoc:692
 msgid ""
 "  {rank = same; \"4\"; \"5\"; \"3\"; \"9\";}\n"
 "  {rank = same; \"s1\"; \"p2\";}\n"
@@ -1442,7 +1574,7 @@ msgstr ""
 "| * identity is not required, but the result may be empty (if the stream "
 "itself is empty)"
 
-#: lecture.adoc:634
+#: lecture.adoc:697
 msgid ""
 "[source,java]\n"
 "Optional<T> reduce(\n"
@@ -1454,11 +1586,11 @@ msgstr ""
 "  BinaryOperator<T> accumulator);\n"
 "|==="
 
-#: lecture.adoc:636
+#: lecture.adoc:699
 msgid "== Готовые редьюсы"
 msgstr "== Ready-made 'reduce' operations"
 
-#: lecture.adoc:644
+#: lecture.adoc:707
 msgid ""
 "* Доступный во всех стримах:\n"
 "** `count` -- в общем случае требует пересчёта всех элементов!\n"
@@ -1476,11 +1608,11 @@ msgstr ""
 "** `average`\n"
 "** `summaryStatistics` -- count, sum, min and max in a single method."
 
-#: lecture.adoc:646
-msgid "== collect: самый гибкий метод сборки результатов"
-msgstr "== collect: the most flexible method of assembling the results"
+#: lecture.adoc:709
+msgid "== `collect`: самый гибкий метод сборки результатов"
+msgstr "== `collect`: the most flexible way to assemble the results"
 
-#: lecture.adoc:652
+#: lecture.adoc:715
 msgid ""
 "* Типовые параметры:\n"
 "** `T` -- тип элементов стрима\n"
@@ -1498,7 +1630,7 @@ msgstr ""
 "* Unlike `reduce`, which works with immutable objects, it mutates the "
 "accumulator."
 
-#: lecture.adoc:655
+#: lecture.adoc:718
 msgid ""
 "[source,java]\n"
 "<R, A> R collect(Collector<? super T, A, R> collector);"
@@ -1506,11 +1638,11 @@ msgstr ""
 "[source,java]\n"
 "<R, A> R collect(Collector<? super T, A, R> collector);"
 
-#: lecture.adoc:657
-msgid "== Интерфейс Collector<T, A, R>"
+#: lecture.adoc:720
+msgid "== Интерфейс `Collector<T, A, R>`"
 msgstr "== `Collector<T, A, R>` interface"
 
-#: lecture.adoc:661
+#: lecture.adoc:724
 msgid ""
 "* `T` -- тип элементов стрима\n"
 "* `A` -- тип аккумулятора, промежуточной структуры данных, в которой всё "
@@ -1522,7 +1654,7 @@ msgstr ""
 "everything is collected\n"
 "* `R` -- result type"
 
-#: lecture.adoc:671
+#: lecture.adoc:734
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -1544,7 +1676,7 @@ msgstr ""
 "  Set<Characteristics> characteristics();\n"
 "}"
 
-#: lecture.adoc:676
+#: lecture.adoc:739
 msgid ""
 "//например:\n"
 "class ToListCollector<T> implements\n"
@@ -1556,86 +1688,52 @@ msgstr ""
 "   Collector<T, List<T>, List<T>>\n"
 "----"
 
-#: lecture.adoc:678
-msgid "== Характеристики коллектора"
-msgstr "== Collector properties"
-
-#: lecture.adoc:686
+#: lecture.adoc:743
 msgid ""
-"[cols=\"20a,80a\"]\n"
-"|===\n"
-"|*Characteristic* | *Meaning*\n"
-"|`CONCURRENT`| Indicates that this collector is_concurrent_, meaning that "
-"the result container can support the accumulator function being called "
-"concurrently with the same result container from multiple threads.\n"
-"|`UNORDERED`| Indicates that the collection operation does not commit to "
-"preserving the encounter order of input elements.  (This might be true if "
-"the result container has no intrinsic order, such as a `Set`.)\n"
-"|`IDENTITY_FINISH`| Indicates that the finisher function is the identity "
-"function and can be elided.  If set, it must be the case that an unchecked "
-"cast from A to R will succeed.\n"
-"|==="
+"== Интерфейс `Collector<T, A, R>`\n"
+"* Сделать собственный коллектор (как и собственный сплитератор) непросто,\n"
+"* Но и не нужно: есть много готовых и их можно комбинировать!"
 msgstr ""
-"[cols=\"20a,80a\"]\n"
-"|===\n"
-"|*Characteristic* | *Meaning*\n"
-"|`CONCURRENT`| Indicates that this collector is_concurrent_, meaning that "
-"the result container can support the accumulator function being called "
-"concurrently with the same result container from multiple threads.\n"
-"|`UNORDERED`| Indicates that the collection operation does not commit to "
-"preserving the encounter order of input elements.  (This might be true if "
-"the result container has no intrinsic order, such as a `Set`.)\n"
-"|`IDENTITY_FINISH`| Indicates that the finisher function is the identity "
-"function and can be elided.  If set, it must be the case that an unchecked "
-"cast from A to R will succeed.\n"
-"|==="
-
-#: lecture.adoc:690
-msgid ""
-"== Промежуточные выводы\n"
-"* Сделать свой коллектор непросто,\n"
-"* Но сила коллекторов в том, что есть много готовых и их можно комбинировать!"
-msgstr ""
-"== Intermediate conclusions\n"
-"* Making your own collector is not easy,\n"
-"* But good news is that there are many ready-made ones and they can be "
+"== `Collector<T, A, R>` interface\n"
+"* Making your own collector (like your own spliterator) is not easy,\n"
+"* But there's no need to: there are many ready-made ones, and they can be "
 "combined!"
 
-#: lecture.adoc:692
+#: lecture.adoc:745
 msgid "== Наиболее употребимые коллекторы"
 msgstr "== Most used collectors"
 
-#: lecture.adoc:700
+#: lecture.adoc:753
 msgid ""
 "[source,java]\n"
 "----\n"
 "//java.util.stream.Collectors\n"
-"Collector<T, ?, List<T>> toList()\n"
+"Collector<T, ?, List<T>> toList() // << use stream.toList() instead!\n"
 "Collector<T, ?, Set<T>> toSet()\n"
-"Collector<T, ?, C extends Collection<T>> \n"
+"Collector<T, ?, C extends Collection<T>>\n"
 "  toCollection(Supplier<C> collectionFactory)"
 msgstr ""
 "[source,java]\n"
 "----\n"
 "//java.util.stream.Collectors\n"
-"Collector<T, ?, List<T>> toList()\n"
+"Collector<T, ?, List<T>> toList() // << use stream.toList() instead!\n"
 "Collector<T, ?, Set<T>> toSet()\n"
-"Collector<T, ?, C extends Collection<T>> \n"
+"Collector<T, ?, C extends Collection<T>>\n"
 "  toCollection(Supplier<C> collectionFactory)"
 
-#: lecture.adoc:705
+#: lecture.adoc:758
 msgid ""
-"//Пример применения\n"
+"//Usage example\n"
 "Stream<Foo> myStream = ...\n"
-"List<Foo> list = myStream.collect(Collectors.toList());\n"
+"Set<Foo> set = myStream.collect(Collectors.toSet());\n"
 "----"
 msgstr ""
 "//Usage example\n"
 "Stream<Foo> myStream = ...\n"
-"List<Foo> list = myStream.collect(Collectors.toList());\n"
+"Set<Foo> set = myStream.collect(Collectors.toSet());\n"
 "----"
 
-#: lecture.adoc:712
+#: lecture.adoc:765
 msgid ""
 "== Собирание в мапы\n"
 "[source,java]\n"
@@ -1651,9 +1749,9 @@ msgstr ""
 "  Function<? super T, ? extends K> keyMapper,\n"
 "  Function<? super T, ? extends U> valueMapper)"
 
-#: lecture.adoc:718
+#: lecture.adoc:771
 msgid ""
-"//Пример применения\n"
+"//Usage example\n"
 "Stream<Person> people = ...\n"
 "Map<Integer, Person> idToPerson = people.collect(\n"
 "  Collectors.toMap(Person::getId, p->p);\n"
@@ -1665,15 +1763,15 @@ msgstr ""
 "  Collectors.toMap(Person::getId, p->p);\n"
 "----"
 
-#: lecture.adoc:720
+#: lecture.adoc:773
 msgid "* Также можно указать `mergeFunction` и `mapSupplier`."
 msgstr "* You can also specify `mergeFunction` and `mapSupplier`."
 
-#: lecture.adoc:723
+#: lecture.adoc:776
 msgid "== Вариации на тему сборки в коллекции"
 msgstr "== Variations on the theme of the collecting"
 
-#: lecture.adoc:726
+#: lecture.adoc:779
 msgid ""
 "* с помощью `toUnmodifiable(List|Set|Map)` можно сразу получить неизменяемую "
 "коллекцию\n"
@@ -1682,11 +1780,11 @@ msgstr ""
 "* `toUnmodifiable(List| Set| Map)` yields an immutable collection\n"
 "* `toConcurrentMap` yields a thread-safe map."
 
-#: lecture.adoc:728
+#: lecture.adoc:781
 msgid "== Строка с разделителями"
 msgstr "== Delimited string"
 
-#: lecture.adoc:732
+#: lecture.adoc:785
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -1696,7 +1794,7 @@ msgstr ""
 "----\n"
 "static Collector<CharSequence, ?, String> joining()"
 
-#: lecture.adoc:735
+#: lecture.adoc:788
 msgid ""
 "//Пример использования\n"
 "menuStream.map(Dish::getName).collect(Collectors.joining(\", \");"
@@ -1704,7 +1802,7 @@ msgstr ""
 "//Usage example\n"
 "menuStream.map(Dish::getName).collect(Collectors.joining(\", \");"
 
-#: lecture.adoc:740
+#: lecture.adoc:793
 msgid ""
 "//Не забываем про то, что это же можно сделать и без стримов:\n"
 "static String join(CharSequence delimiter,\n"
@@ -1716,11 +1814,11 @@ msgstr ""
 "            Iterable<? extends CharSequence> elements)\n"
 "----"
 
-#: lecture.adoc:742
+#: lecture.adoc:795
 msgid "== Группировки"
 msgstr "== Groupings"
 
-#: lecture.adoc:748
+#: lecture.adoc:801
 msgid ""
 "[graphviz]\n"
 "----\n"
@@ -1734,12 +1832,12 @@ msgstr ""
 "graph [ dpi = 150 ];\n"
 "node[shape=\"record\"]"
 
-#: lecture.adoc:750
-msgctxt "lecture.adoc:750"
+#: lecture.adoc:803
+msgctxt "lecture.adoc:803"
 msgid "map[label=\"<f0>FISH|<f1>MEAT|<f2>OTHER\"];"
 msgstr "map[label=\"<f0>FISH|<f1>MEAT|<f2>OTHER\"];"
 
-#: lecture.adoc:757
+#: lecture.adoc:810
 msgid ""
 "flist[label=\"{salmon|prawns}\"];\n"
 "mlist[label=\"{pork|beef|chicken}\"];\n"
@@ -1754,169 +1852,104 @@ msgstr ""
 "map:f0->flist;\n"
 "map:f1->mlist;\n"
 "map:f2->olist;"
-
-#: lecture.adoc:765
-msgid ""
-"}\n"
-"----\n"
-"[source,java]\n"
-"----\n"
-"Map<Dish.Type, List<Dish>> dishesByType =\n"
-"  menu.stream().collect(Collectors.groupingBy(Dish::getType));\n"
-"----"
-msgstr ""
-"}\n"
-"----\n"
-"[source,java]\n"
-"----\n"
-"Map<Dish.Type, List<Dish>> dishesByType =\n"
-"  menu.stream().collect(Collectors.groupingBy(Dish::getType));\n"
-"----"
-
-#: lecture.adoc:772
-msgid ""
-"== Downstream Collectors\n"
-"[graphviz]\n"
-"----\n"
-"digraph G {\n"
-"graph [ dpi = 150 ];\n"
-"node[shape=\"record\"]"
-msgstr ""
-"== Downstream Collectors\n"
-"[graphviz]\n"
-"----\n"
-"digraph G {\n"
-"graph [ dpi = 150 ];\n"
-"node[shape=\"record\"]"
-
-#: lecture.adoc:774
-msgctxt "lecture.adoc:774"
-msgid "map[label=\"<f0>FISH|<f1>MEAT|<f2>OTHER\"];"
-msgstr "map[label=\"<f0>FISH|<f1>MEAT|<f2>OTHER\"];"
-
-#: lecture.adoc:776
-msgid "fmap[label=\"<f0>NORMAL|<f1>DIET\"];"
-msgstr "fmap[label=\"<f0>NORMAL|<f1>DIET\"];"
-
-#: lecture.adoc:778
-msgid "mmap[label=\"<f0>FAT|<f1>NORMAL|<f2>DIET\"];"
-msgstr "mmap[label=\"<f0>FAT|<f1>NORMAL|<f2>DIET\"];"
-
-#: lecture.adoc:780
-msgid "omap[label=\"<f0>NORMAL|<f1>DIET\"];"
-msgstr "omap[label=\"<f0>NORMAL|<f1>DIET\"];"
-
-#: lecture.adoc:783
-msgid ""
-"olist1[label=\"{pizza|french fries}\"];\n"
-"olist2[label=\"{fruit|rice}\"];"
-msgstr ""
-"olist1[label=\"{pizza|french fries}\"];\n"
-"olist2[label=\"{fruit|rice}\"];"
-
-#: lecture.adoc:787
-msgid ""
-"map:f0->fmap;\n"
-"map:f1->mmap;\n"
-"map:f2->omap;"
-msgstr ""
-"map:f0->fmap;\n"
-"map:f1->mmap;\n"
-"map:f2->omap;"
-
-#: lecture.adoc:790
-msgid ""
-"fmap:f0->salmon;\n"
-"fmap:f1->prawns;"
-msgstr ""
-"fmap:f0->salmon;\n"
-"fmap:f1->prawns;"
-
-#: lecture.adoc:794
-msgid ""
-"mmap:f0->pork;\n"
-"mmap:f1->beef;\n"
-"mmap:f2->chicken;"
-msgstr ""
-"mmap:f0->pork;\n"
-"mmap:f1->beef;\n"
-"mmap:f2->chicken;"
-
-#: lecture.adoc:797
-msgid ""
-"omap:f0->olist1;\n"
-"omap:f1->olist2;"
-msgstr ""
-"omap:f0->olist1;\n"
-"omap:f1->olist2;"
-
-#: lecture.adoc:800
-msgctxt "lecture.adoc:800"
-msgid ""
-"}\n"
-"----"
-msgstr ""
-"}\n"
-"----"
-
-#: lecture.adoc:809
-msgid ""
-"[source,java]\n"
-"----\n"
-"Map<Dish.Type, Map<Dish.CaloricLevel, List<Dish>>>\n"
-"  dishesByTypeAndCaloricLevel =\n"
-"    menu.stream().collect(Collectors\n"
-"      .groupingBy(Dish::getType,\n"
-"         Collectors.groupingBy(Dish::getCaloricLevel)));\n"
-"----"
-msgstr ""
-"[source,java]\n"
-"----\n"
-"Map<Dish.Type, Map<Dish.CaloricLevel, List<Dish>>>\n"
-"  dishesByTypeAndCaloricLevel =\n"
-"    menu.stream().collect(Collectors\n"
-"      .groupingBy(Dish::getType,\n"
-"         Collectors.groupingBy(Dish::getCaloricLevel)));\n"
-"----"
-
-#: lecture.adoc:811
-msgid "== Но мы можем не только группировать в цепочке!"
-msgstr "== But we can perform other operations as well!"
-
-#: lecture.adoc:816
-msgid ""
-"[graphviz]\n"
-"----\n"
-"digraph G {\n"
-"graph [ dpi = 150 ];"
-msgstr ""
-"[graphviz]\n"
-"----\n"
-"digraph G {\n"
-"graph [ dpi = 150 ];"
 
 #: lecture.adoc:818
-msgid "map[shape=\"record\";label=\"<f0>FISH|<f1>MEAT|<f2>OTHER\"];"
-msgstr "map[shape=\"record\";label=\"<f0>FISH|<f1>MEAT|<f2>OTHER\"];"
+msgid ""
+"}\n"
+"----\n"
+"[source,java]\n"
+"----\n"
+"Map<Dish.Type, List<Dish>> dishesByType =\n"
+"  menu.stream().collect(Collectors.groupingBy(Dish::getType));\n"
+"----"
+msgstr ""
+"}\n"
+"----\n"
+"[source,java]\n"
+"----\n"
+"Map<Dish.Type, List<Dish>> dishesByType =\n"
+"  menu.stream().collect(Collectors.groupingBy(Dish::getType));\n"
+"----"
 
 #: lecture.adoc:825
 msgid ""
-"flist[label=\"2\"];\n"
-"mlist[label=\"3\"];\n"
-"olist[label=\"4\"];\n"
-"map:f0->flist;\n"
-"map:f1->mlist;\n"
-"map:f2->olist;"
+"== Downstream Collectors\n"
+"[graphviz]\n"
+"----\n"
+"digraph G {\n"
+"graph [ dpi = 150 ];\n"
+"node[shape=\"record\"]"
 msgstr ""
-"flist[label=\"2\"];\n"
-"mlist[label=\"3\"];\n"
-"olist[label=\"4\"];\n"
-"map:f0->flist;\n"
-"map:f1->mlist;\n"
-"map:f2->olist;"
+"== Downstream Collectors\n"
+"[graphviz]\n"
+"----\n"
+"digraph G {\n"
+"graph [ dpi = 150 ];\n"
+"node[shape=\"record\"]"
 
-#: lecture.adoc:828
-msgctxt "lecture.adoc:828"
+#: lecture.adoc:827
+msgctxt "lecture.adoc:827"
+msgid "map[label=\"<f0>FISH|<f1>MEAT|<f2>OTHER\"];"
+msgstr "map[label=\"<f0>FISH|<f1>MEAT|<f2>OTHER\"];"
+
+#: lecture.adoc:829
+msgid "fmap[label=\"<f0>NORMAL|<f1>DIET\"];"
+msgstr "fmap[label=\"<f0>NORMAL|<f1>DIET\"];"
+
+#: lecture.adoc:831
+msgid "mmap[label=\"<f0>FAT|<f1>NORMAL|<f2>DIET\"];"
+msgstr "mmap[label=\"<f0>FAT|<f1>NORMAL|<f2>DIET\"];"
+
+#: lecture.adoc:833
+msgid "omap[label=\"<f0>NORMAL|<f1>DIET\"];"
+msgstr "omap[label=\"<f0>NORMAL|<f1>DIET\"];"
+
+#: lecture.adoc:836
+msgid ""
+"olist1[label=\"{pizza|french fries}\"];\n"
+"olist2[label=\"{fruit|rice}\"];"
+msgstr ""
+"olist1[label=\"{pizza|french fries}\"];\n"
+"olist2[label=\"{fruit|rice}\"];"
+
+#: lecture.adoc:840
+msgid ""
+"map:f0->fmap;\n"
+"map:f1->mmap;\n"
+"map:f2->omap;"
+msgstr ""
+"map:f0->fmap;\n"
+"map:f1->mmap;\n"
+"map:f2->omap;"
+
+#: lecture.adoc:843
+msgid ""
+"fmap:f0->salmon;\n"
+"fmap:f1->prawns;"
+msgstr ""
+"fmap:f0->salmon;\n"
+"fmap:f1->prawns;"
+
+#: lecture.adoc:847
+msgid ""
+"mmap:f0->pork;\n"
+"mmap:f1->beef;\n"
+"mmap:f2->chicken;"
+msgstr ""
+"mmap:f0->pork;\n"
+"mmap:f1->beef;\n"
+"mmap:f2->chicken;"
+
+#: lecture.adoc:850
+msgid ""
+"omap:f0->olist1;\n"
+"omap:f1->olist2;"
+msgstr ""
+"omap:f0->olist1;\n"
+"omap:f1->olist2;"
+
+#: lecture.adoc:853
+msgctxt "lecture.adoc:853"
 msgid ""
 "}\n"
 "----"
@@ -1924,7 +1957,72 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:835
+#: lecture.adoc:862
+msgid ""
+"[source,java]\n"
+"----\n"
+"Map<Dish.Type, Map<Dish.CaloricLevel, List<Dish>>>\n"
+"  dishesByTypeAndCaloricLevel =\n"
+"    menu.stream().collect(Collectors\n"
+"      .groupingBy(Dish::getType,\n"
+"         Collectors.groupingBy(Dish::getCaloricLevel)));\n"
+"----"
+msgstr ""
+"[source,java]\n"
+"----\n"
+"Map<Dish.Type, Map<Dish.CaloricLevel, List<Dish>>>\n"
+"  dishesByTypeAndCaloricLevel =\n"
+"    menu.stream().collect(Collectors\n"
+"      .groupingBy(Dish::getType,\n"
+"         Collectors.groupingBy(Dish::getCaloricLevel)));\n"
+"----"
+
+#: lecture.adoc:864
+msgid "== Но мы можем не только группировать в цепочке!"
+msgstr "== But we can perform other operations as well!"
+
+#: lecture.adoc:869
+msgid ""
+"[graphviz]\n"
+"----\n"
+"digraph G {\n"
+"graph [ dpi = 150 ];"
+msgstr ""
+"[graphviz]\n"
+"----\n"
+"digraph G {\n"
+"graph [ dpi = 150 ];"
+
+#: lecture.adoc:871
+msgid "map[shape=\"record\";label=\"<f0>FISH|<f1>MEAT|<f2>OTHER\"];"
+msgstr "map[shape=\"record\";label=\"<f0>FISH|<f1>MEAT|<f2>OTHER\"];"
+
+#: lecture.adoc:878
+msgid ""
+"flist[label=\"2\"];\n"
+"mlist[label=\"3\"];\n"
+"olist[label=\"4\"];\n"
+"map:f0->flist;\n"
+"map:f1->mlist;\n"
+"map:f2->olist;"
+msgstr ""
+"flist[label=\"2\"];\n"
+"mlist[label=\"3\"];\n"
+"olist[label=\"4\"];\n"
+"map:f0->flist;\n"
+"map:f1->mlist;\n"
+"map:f2->olist;"
+
+#: lecture.adoc:881
+msgctxt "lecture.adoc:881"
+msgid ""
+"}\n"
+"----"
+msgstr ""
+"}\n"
+"----"
+
+#: lecture.adoc:888
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -1940,23 +2038,23 @@ msgstr ""
 "    .groupingBy(Dish::getType, Collectors.counting()));\n"
 "----"
 
-#: lecture.adoc:837
+#: lecture.adoc:890
 msgid "== Набор downstream collectors"
 msgstr "== Downstream collectors set"
 
-#: lecture.adoc:842
+#: lecture.adoc:895
 msgid ""
 "[source,java]\n"
 "----\n"
 "/*Всё это уже есть в стримах, но нам надо применить это\n"
-"к \"разветвлённому\" стриму.*/ "
+"к \"разветвлённому\" стриму.*/"
 msgstr ""
 "[source,java]\n"
 "----\n"
-"/*All this is already present in the Stream API, but we need to apply it\n"
-"to the \"branched\" stream.*/ "
+"/*All this is already present in streams, but we need to apply it\n"
+"to a \"branched\" stream.*/"
 
-#: lecture.adoc:852
+#: lecture.adoc:905
 msgid ""
 "/*\"Терминальные\"*/\n"
 "counting()\n"
@@ -1976,7 +2074,7 @@ msgstr ""
 "minBy(Comparator<? super T> comparator)\n"
 "----"
 
-#: lecture.adoc:861
+#: lecture.adoc:914
 msgid ""
 "== Downstream collectors--продолжение\n"
 "[source,java]\n"
@@ -1984,65 +2082,69 @@ msgid ""
 "/*С возможностью продолжить цепочку*/\n"
 "filtering(Predicate<? super T> predicate, downstream)\n"
 "mapping(Function<? super T, ? extends U> mapper, downstream)\n"
-"flatMapping(Function<? super T, \n"
+"flatMapping(Function<? super T,\n"
 "  ? extends Stream<? extends U>> mapper, downstream)"
 msgstr ""
-"== Downstream collectors continued\n"
+"== Downstream collectors--continued\n"
 "[source,java]\n"
 "----\n"
-"/*Giving an opportunity to continue the chain*/\n"
+"/*With the option to continue the chain*/\n"
 "filtering(Predicate<? super T> predicate, downstream)\n"
 "mapping(Function<? super T, ? extends U> mapper, downstream)\n"
-"flatMapping(Function<? super T, \n"
+"flatMapping(Function<? super T,\n"
 "  ? extends Stream<? extends U>> mapper, downstream)"
 
-#: lecture.adoc:866
+#: lecture.adoc:919
 msgid ""
 "/*Адаптор*/\n"
-"collectingAndThen(Collector<T,A,R> downstream, \n"
+"collectingAndThen(Collector<T,A,R> downstream,\n"
 "  Function<R,RR> finisher)\n"
 "----"
 msgstr ""
 "/*Adaptor*/\n"
-"collectingAndThen(Collector<T,A,R> downstream, \n"
+"collectingAndThen(Collector<T,A,R> downstream,\n"
 "  Function<R,RR> finisher)\n"
 "----"
 
-#: lecture.adoc:868
-msgid "== Когда может быть нужен collectingAndThen?"
+#: lecture.adoc:921
+msgid "== Когда может быть нужен `collectingAndThen`?"
 msgstr "== When might `collectingAndThen` be needed?"
 
-#: lecture.adoc:880
+#: lecture.adoc:935
 msgid ""
 "[source,java]\n"
 "----\n"
-"Map<Dish.Type, Dish> mostCaloricByType = \n"
+"Map<Dish.Type, Dish> mostCaloricByType =\n"
 "  menu.stream()\n"
 "     .collect(Collectors.groupingBy(Dish::getType,\n"
 "       collectingAndThen( //<-----АДАПТОР\n"
 "         Collectors.maxBy(Comparator\n"
 "                   .comparingInt(Dish::getCalories),\n"
 "         //maxBy возвращает Optional\n"
-"       Optional::get)));\n"
+"         Optional::get)));\n"
+"         //без collectingAndThen было бы\n"
+"         // Map<Dish.Type, Optional<Dish>>\n"
 "----"
 msgstr ""
 "[source,java]\n"
 "----\n"
-"Map<Dish.Type, Dish> mostCaloricByType = \n"
+"Map<Dish.Type, Dish> mostCaloricByType =\n"
 "  menu.stream()\n"
 "     .collect(Collectors.groupingBy(Dish::getType,\n"
 "       collectingAndThen( //<-----ADAPTOR\n"
 "         Collectors.maxBy(Comparator\n"
 "                   .comparingInt(Dish::getCalories),\n"
 "         //maxBy returns Optional\n"
-"       Optional::get)));\n"
+"         Optional::get)));\n"
+"         //without collectingAndThen it would be\n"
+"         // Map<Dish.Type, Optional<Dish>>\n"
 "----"
 
-#: lecture.adoc:882
+#: lecture.adoc:937
 msgid "== Параллельные стримы"
 msgstr "== Parallel streams"
 
-#: lecture.adoc:886
+#: lecture.adoc:941
 msgid ""
 "* Метод `.parallel()` включает параллелизацию обработки.\n"
 "* `parallel` можно вызвать в любом месте цепочки вызовов.\n"
@@ -2053,33 +2155,67 @@ msgstr ""
 "* It should be used with caution, understanding the limitations and "
 "applicability."
 
-#: lecture.adoc:888
-msgid "== Optional: Контейнер, который содержит объект. Или не содержит."
-msgstr "== Optional: The container that contains an object. Or it doesn't."
+#: lecture.adoc:943
+msgid "== `Optional`: Контейнер, который содержит объект. Или не содержит."
+msgstr "== `Optional`: A container that contains an object. Or doesn't."
 
-#: lecture.adoc:890
-msgid "* Цитата из книги Java 8 in Action:"
-msgstr "* Quote from 'Java 8 in Action':"
-
-#: lecture.adoc:892
+#: lecture.adoc:945
 msgid ""
-"* \"Tony Hoare, one of the giants of computer science, said in a "
-"presentation at QCon London 2009: _I call it my billion-dollar mistake. It "
-"was the invention of the null reference in 1965.... I couldn’t resist the "
-"temptation to put in a null reference, simply because it was so easy to "
-"implement._\""
+"* Цитата из книги Java 8 in Action: \"Tony Hoare, one of the giants of "
+"computer science, said in a presentation at QCon London 2009: _I call it my "
+"billion-dollar mistake. It was the invention of the null reference in "
+"1965.... I couldn’t resist the temptation to put in a null reference, simply "
+"because it was so easy to implement._\""
 msgstr ""
-"* \"Tony Hoare, one of the giants of computer science, said in a "
-"presentation at QCon London 2009: _I call it my billion-dollar mistake. It "
-"was the invention of the null reference in 1965.... I couldn’t resist the "
-"temptation to put in a null reference, simply because it was so easy to "
-"implement._\""
+"* A quote from the book Java 8 in Action: \"Tony Hoare, one of the giants of "
+"computer science, said in a presentation at QCon London 2009: _I call it my "
+"billion-dollar mistake. It was the invention of the null reference in "
+"1965.... I couldn’t resist the temptation to put in a null reference, simply "
+"because it was so easy to implement._\""
 
-#: lecture.adoc:895
-msgid "== Optional<T> -- как стрим из 0 или 1 элемента"
-msgstr "== Optional<T> is like a stream of 0 or 1 element"
+#: lecture.adoc:963
+msgid ""
+"[cols=\"50a,50a\"]\n"
+"|===\n"
+"|\n"
+"[source,java]\n"
+"----\n"
+"Optional.empty();\n"
+"----\n"
+"|\n"
+"[source,java]\n"
+"----\n"
+"Optional.of(cat);\n"
+"----\n"
+"|\n"
+"image::empty-box.svg[]\n"
+"|\n"
+"image::box-with-cat.svg[]\n"
+"|==="
+msgstr ""
+"[cols=\"50a,50a\"]\n"
+"|===\n"
+"|\n"
+"[source,java]\n"
+"----\n"
+"Optional.empty();\n"
+"----\n"
+"|\n"
+"[source,java]\n"
+"----\n"
+"Optional.of(cat);\n"
+"----\n"
+"|\n"
+"image::empty-box.svg[]\n"
+"|\n"
+"image::box-with-cat.svg[]\n"
+"|==="
 
-#: lecture.adoc:902
+#: lecture.adoc:966
+msgid "== `Optional<T>` -- как стрим из 0 или 1 элемента"
+msgstr "== `Optional<T>` -- like a stream of 0 or 1 element"
+
+#: lecture.adoc:973
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -2095,7 +2231,7 @@ msgstr ""
 "Optional.of(x); //NPE if x == null\n"
 "Optional.ofNullable(x); //empty or containing x"
 
-#: lecture.adoc:909
+#: lecture.adoc:980
 msgid ""
 "//Расчехление\n"
 "o.get();\n"
@@ -2111,39 +2247,39 @@ msgstr ""
 "o.orElseThrow(()->new IllegalStateException());\n"
 "----"
 
-#: lecture.adoc:916
+#: lecture.adoc:987
 msgid ""
-"== Optional.map \n"
+"== `Optional.map`\n"
 "[source,java]\n"
 "----\n"
 "Optional<Insurance> optInsurance = Optional.ofNullable(insurance);\n"
 "Optional<String> name = optInsurance.map(Insurance::getName);\n"
 "----"
 msgstr ""
-"== Optional.map \n"
+"== `Optional.map`\n"
 "[source,java]\n"
 "----\n"
 "Optional<Insurance> optInsurance = Optional.ofNullable(insurance);\n"
 "Optional<String> name = optInsurance.map(Insurance::getName);\n"
 "----"
 
-#: lecture.adoc:921
+#: lecture.adoc:992
 msgid ""
-"== Optional.flatMap\n"
+"== `Optional.flatMap`\n"
 "[source,java]\n"
 "----\n"
 "Optional<Person> person = ..."
 msgstr ""
-"== Optional.flatMap\n"
+"== `Optional.flatMap`\n"
 "[source,java]\n"
 "----\n"
 "Optional<Person> person = ..."
 
-#: lecture.adoc:923
+#: lecture.adoc:994
 msgid "//person.map(Person::getCar) вернёт Optional<Optional<Car>>!!"
 msgstr "//person.map(Person::getCar) returns Optional<Optional<Car>>!!"
 
-#: lecture.adoc:929
+#: lecture.adoc:1000
 msgid ""
 "String insuranceName = person.flatMap(Person::getCar)\n"
 "                             .flatMap(Car::getInsurance)\n"
@@ -2157,11 +2293,11 @@ msgstr ""
 "                             .orElse(\"Unknown\");\n"
 "----"
 
-#: lecture.adoc:931
-msgid "== Optional.filter"
-msgstr "== Optional.filter"
+#: lecture.adoc:1002
+msgid "== `Optional.filter`"
+msgstr "== `Optional.filter`"
 
-#: lecture.adoc:939
+#: lecture.adoc:1010
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -2179,20 +2315,20 @@ msgstr ""
 "                             .map(Insurance::getName)\n"
 "                             .orElse(\"Unknown\");"
 
-#: lecture.adoc:941
+#: lecture.adoc:1012
 msgid "----"
 msgstr "----"
 
-#: lecture.adoc:943
-msgctxt "lecture.adoc:943"
-msgid "== Правила использования Optional"
-msgstr "== Rules of using Optional"
+#: lecture.adoc:1014
+msgctxt "lecture.adoc:1014"
+msgid "== Правила использования `Optional`"
+msgstr "== Rules for using `Optional`"
 
-#: lecture.adoc:945
+#: lecture.adoc:1016
 msgid "«Лобовое» использование `Optional` -- хуже, чем `null`:"
 msgstr "Dumb usage of `Optional` is worse than `null`:"
 
-#: lecture.adoc:961
+#: lecture.adoc:1032
 msgid ""
 "[cols=\"50a,50a\"]\n"
 "|===\n"
@@ -2226,16 +2362,17 @@ msgstr ""
 "  o.someMethod();\n"
 "----"
 
-#: lecture.adoc:963
+#: lecture.adoc:1034
+msgctxt "lecture.adoc:1034"
 msgid "|==="
 msgstr "|==="
 
-#: lecture.adoc:965
-msgctxt "lecture.adoc:965"
-msgid "== Правила использования Optional"
-msgstr "== Rules of using Optional"
+#: lecture.adoc:1036
+msgctxt "lecture.adoc:1036"
+msgid "== Правила использования `Optional`"
+msgstr "== Rules for using `Optional`"
 
-#: lecture.adoc:970
+#: lecture.adoc:1041
 msgid ""
 "* Переменная с типом `Optional` никогда не должна быть `null`.\n"
 "* Поля с типом `Optional` бесполезны: проверка на «непустоту» этого поля не "
@@ -2251,11 +2388,11 @@ msgstr ""
 "* Never put `Optional` in a collection.\n"
 "* In general, `Optional` is for return values, not method arguments."
 
-#: lecture.adoc:972
+#: lecture.adoc:1043
 msgid "== Когда стримы использовать не нужно"
 msgstr "== When streams should not be used"
 
-#: lecture.adoc:976
+#: lecture.adoc:1047
 msgid ""
 "* Стримы многим нравятся\n"
 "* Иногда люди перестают думать, и случается «стримоз»\n"
@@ -2268,12 +2405,12 @@ msgstr ""
 "dont-use-it-at-all-ea0a44a4b1ff[Use Stream API simpler (or don't use it at "
 "all)]"
 
-#: lecture.adoc:978
-msgctxt "lecture.adoc:978"
+#: lecture.adoc:1049
+msgctxt "lecture.adoc:1049"
 msgid "== Что не так?"
 msgstr "== What's wrong?"
 
-#: lecture.adoc:981
+#: lecture.adoc:1052
 msgid ""
 "[source,java]\n"
 "collection.stream().forEach(...)"
@@ -2281,7 +2418,7 @@ msgstr ""
 "[source,java]\n"
 "collection.stream().forEach(...)"
 
-#: lecture.adoc:984
+#: lecture.adoc:1055
 msgid ""
 "[.fragment]\n"
 "У класса `Collection` уже есть метод `forEach`, стрим создавать не нужно."
@@ -2290,22 +2427,24 @@ msgstr ""
 "The `Collection` class already has a `forEach` method, you do not need to "
 "create a stream."
 
-#: lecture.adoc:986
-msgctxt "lecture.adoc:986"
+#: lecture.adoc:1057
+msgctxt "lecture.adoc:1057"
 msgid "== Что не так?"
 msgstr "== What's wrong?"
 
-#: lecture.adoc:990
+#: lecture.adoc:1062
 msgid ""
 "[source,java]\n"
 "collection.stream().collect(Collectors.toList())\n"
-"collection.stream().collect(Collectors.toSet())"
+"collection.stream().collect(Collectors.toSet())\n"
+"collection.stream().toList()"
 msgstr ""
 "[source,java]\n"
 "collection.stream().collect(Collectors.toList())\n"
-"collection.stream().collect(Collectors.toSet())"
+"collection.stream().collect(Collectors.toSet())\n"
+"collection.stream().toList()"
 
-#: lecture.adoc:996
+#: lecture.adoc:1068
 msgid ""
 "[.fragment]\n"
 "[source,java]\n"
@@ -2319,12 +2458,12 @@ msgstr ""
 "new ArrayList<>(collection)\n"
 "new HashSet<>(collection)"
 
-#: lecture.adoc:998
-msgctxt "lecture.adoc:998"
+#: lecture.adoc:1070
+msgctxt "lecture.adoc:1070"
 msgid "== Что не так?"
 msgstr "== What's wrong?"
 
-#: lecture.adoc:1001
+#: lecture.adoc:1073
 msgid ""
 "[source,java]\n"
 "collection.stream().max(Comparator.naturalOrder()).get()"
@@ -2332,7 +2471,7 @@ msgstr ""
 "[source,java]\n"
 "collection.stream().max(Comparator.naturalOrder()).get()"
 
-#: lecture.adoc:1006
+#: lecture.adoc:1078
 msgid ""
 "[.fragment]\n"
 "[source,java]\n"
@@ -2344,7 +2483,7 @@ msgstr ""
 "/*Same with less garbage*/\n"
 "Collections.max(collection)"
 
-#: lecture.adoc:1010
+#: lecture.adoc:1082
 msgid ""
 "== Что хотел сказать автор?\n"
 "[source,java]\n"
@@ -2354,7 +2493,7 @@ msgstr ""
 "[source,java]\n"
 "stream.sorted(comparator).findFirst()"
 
-#: lecture.adoc:1014
+#: lecture.adoc:1086
 msgid ""
 "[.fragment]\n"
 "[source,java]\n"
@@ -2364,12 +2503,12 @@ msgstr ""
 "[source,java]\n"
 "stream.min(comparator)"
 
-#: lecture.adoc:1016
-msgctxt "lecture.adoc:1016"
+#: lecture.adoc:1088
+msgctxt "lecture.adoc:1088"
 msgid "== Как улучшить?"
 msgstr "== How to improve?"
 
-#: lecture.adoc:1019
+#: lecture.adoc:1091
 msgid ""
 "[source,java]\n"
 "stream.collect(Collectors.counting())"
@@ -2377,25 +2516,26 @@ msgstr ""
 "[source,java]\n"
 "stream.collect(Collectors.counting())"
 
-#: lecture.adoc:1025
+#: lecture.adoc:1097
 msgid ""
 "[.fragment]\n"
 "[source,java]\n"
-"/*Коллекторы counting(), maxBy(), minBy(), reducing(), mapping(), ... \n"
+"/*Коллекторы counting(), maxBy(), minBy(), reducing(), mapping(), ...\n"
 "нужны лишь как вторичные в каскадных операциях groupingBy*/\n"
 "stream.count()"
 msgstr ""
 "[.fragment]\n"
 "[source,java]\n"
-"/*counting(), maxBy(), minBy(), reducing(), mapping(), etc collectors\n"
-"are intended to be used in cascading groupingBy operations only!*/\n"
+"/*Collectors counting(), maxBy(), minBy(), reducing(), mapping(), ...\n"
+"are only needed as downstream collectors in cascading groupingBy "
+"operations*/\n"
 "stream.count()"
 
-#: lecture.adoc:1027
+#: lecture.adoc:1099
 msgid "== Что не так?!"
 msgstr "== What's wrong?!"
 
-#: lecture.adoc:1030
+#: lecture.adoc:1102
 msgid ""
 "[source,java]\n"
 "collection.stream().count()"
@@ -2403,7 +2543,7 @@ msgstr ""
 "[source,java]\n"
 "collection.stream().count()"
 
-#: lecture.adoc:1036
+#: lecture.adoc:1108
 msgid ""
 "[.fragment]\n"
 "[source,java]\n"
@@ -2415,7 +2555,7 @@ msgstr ""
 "/*Without counting the elements one after another!*/\n"
 "collection.size()"
 
-#: lecture.adoc:1041
+#: lecture.adoc:1113
 msgid ""
 "== Как улучшить?\n"
 "[source,java]\n"
@@ -2425,7 +2565,7 @@ msgstr ""
 "[source,java]\n"
 "listOfLists.stream().flatMap(List::stream).count()"
 
-#: lecture.adoc:1046
+#: lecture.adoc:1118
 msgid ""
 "[.fragment]\n"
 "[source,java]\n"
@@ -2437,12 +2577,12 @@ msgstr ""
 "/*The number of elements in each sublist is known!*/\n"
 "listOfLists.stream().mapToInt(List::size).sum()"
 
-#: lecture.adoc:1048
-msgctxt "lecture.adoc:1048"
+#: lecture.adoc:1120
+msgctxt "lecture.adoc:1120"
 msgid "== Как улучшить?"
 msgstr "== How to improve?"
 
-#: lecture.adoc:1051
+#: lecture.adoc:1123
 msgid ""
 "[source,java]\n"
 "stream.filter(condition).findFirst().isPresent()"
@@ -2450,7 +2590,7 @@ msgstr ""
 "[source,java]\n"
 "stream.filter(condition).findFirst().isPresent()"
 
-#: lecture.adoc:1056
+#: lecture.adoc:1128
 msgid ""
 "[.fragment]\n"
 "[source,java]\n"
@@ -2462,12 +2602,12 @@ msgstr ""
 "/*Why getting the element itself if we just need to check its presence?*/\n"
 "stream.anyMatch(condition)"
 
-#: lecture.adoc:1058
-msgctxt "lecture.adoc:1058"
+#: lecture.adoc:1130
+msgctxt "lecture.adoc:1130"
 msgid "== Как улучшить?"
 msgstr "== How to improve?"
 
-#: lecture.adoc:1064
+#: lecture.adoc:1136
 msgid ""
 "[source,java]\n"
 "stream.filter(condition).anyMatch(x -> true)\n"
@@ -2481,7 +2621,7 @@ msgstr ""
 "stream.map(condition).anyMatch(Boolean::booleanValue)\n"
 "stream.map(condition).anyMatch(Boolean.TRUE::equals)"
 
-#: lecture.adoc:1069
+#: lecture.adoc:1141
 msgid ""
 "[.fragment]\n"
 "[source,java]\n"
@@ -2493,12 +2633,12 @@ msgstr ""
 "/*Intricate variations on a trivial theme*/\n"
 "stream.anyMatch(condition)"
 
-#: lecture.adoc:1072
-msgctxt "lecture.adoc:1072"
+#: lecture.adoc:1144
+msgctxt "lecture.adoc:1144"
 msgid "== Как улучшить?!"
 msgstr "== How to improve?!"
 
-#: lecture.adoc:1075
+#: lecture.adoc:1147
 msgid ""
 "[source,java]\n"
 "if(stream.filter(condition).count() > 0)"
@@ -2506,26 +2646,26 @@ msgstr ""
 "[source,java]\n"
 "if(stream.filter(condition).count() > 0)"
 
-#: lecture.adoc:1081
+#: lecture.adoc:1153
 msgid ""
 "[.fragment]\n"
 "[source,java]\n"
 "/*В этом примере ещё хуже, чем в предыдущих,\n"
 "т. к. обходится весь стрим целиком! А решение то же:*/\n"
-"if(stream.anyMatch(condition)) "
+"if(stream.anyMatch(condition))"
 msgstr ""
 "[.fragment]\n"
 "[source,java]\n"
 "/*This example is even worse than the previous ones,\n"
 "because it traverses the whole stream! And the solution is the same:*/\n"
-"if(stream.anyMatch(condition)) "
+"if(stream.anyMatch(condition))"
 
-#: lecture.adoc:1083
-msgctxt "lecture.adoc:1083"
+#: lecture.adoc:1155
+msgctxt "lecture.adoc:1155"
 msgid "== Как улучшить?!"
 msgstr "== How to improve?!"
 
-#: lecture.adoc:1086
+#: lecture.adoc:1158
 msgid ""
 "[source,java]\n"
 "if(stream.count() > 2)"
@@ -2533,7 +2673,7 @@ msgstr ""
 "[source,java]\n"
 "if(stream.count() > 2)"
 
-#: lecture.adoc:1091
+#: lecture.adoc:1163
 msgid ""
 "[.fragment]\n"
 "[source,java]\n"
@@ -2545,20 +2685,224 @@ msgstr ""
 "/*We don't care how many there are if there are more than two*/\n"
 "stream.limit(3).count()"
 
-#: lecture.adoc:1093
+#: lecture.adoc:1165
 msgid "== Выводы"
 msgstr "== Conclusions"
 
-#: lecture.adoc:1095
+#: lecture.adoc:1167
 msgid ""
 "* «Декларативный» подход к использованию стримов, «описываем _что_, а не "
-"_как_» не отменяет понимания того, _как_ происходит вычисление. \n"
+"_как_» не отменяет понимания того, _как_ происходит вычисление.\n"
 "* Применять стримы надо с умом, а много где их и не надо применять."
 msgstr ""
-"* The \"declarative\" approach, \"describing _what_, not _as_\" does not "
-"devalue the understanding of _how_ the calculation occurs. \n"
-"* Streams should be used wisely, and there are many cases where they should "
-"not be used."
+"* The \"declarative\" approach to using streams, \"describing _what_, not "
+"_how_\", does not eliminate the need to understand _how_ the computation "
+"happens.\n"
+"* Streams should be used wisely, and in many places they shouldn't be used "
+"at all."
+
+#~ msgctxt "lecture.adoc:239"
+#~ msgid ""
+#~ "[.fragment]\n"
+#~ "[source,java]\n"
+#~ "----"
+#~ msgstr ""
+#~ "[.fragment]\n"
+#~ "[source,java]\n"
+#~ "----"
+
+#~ msgid ""
+#~ "== Ветвление сплитераторов\n"
+#~ "[graphviz]\n"
+#~ "----\n"
+#~ "digraph G {\n"
+#~ "graph [ dpi = 150 ];\n"
+#~ "node[shape=\"box\"]\n"
+#~ "try[shape=\"none\"; label=\"trySplit()\"]\n"
+#~ "Spliterator1 -> try ;\n"
+#~ "try -> Spliterator2;\n"
+#~ "}\n"
+#~ "----"
+#~ msgstr ""
+#~ "== Spliterator branching\n"
+#~ "[graphviz]\n"
+#~ "----\n"
+#~ "digraph G {\n"
+#~ "graph [ dpi = 150 ];\n"
+#~ "node[shape=\"box\"]\n"
+#~ "try[shape=\"none\"; label=\"trySplit()\"]\n"
+#~ "Spliterator1 -> try ;\n"
+#~ "try -> Spliterator2;\n"
+#~ "}\n"
+#~ "----"
+
+#~ msgid ""
+#~ "== Ветвление сплитераторов\n"
+#~ "[graphviz]\n"
+#~ "----\n"
+#~ "digraph G {\n"
+#~ "graph [ dpi = 150 ];\n"
+#~ "node[shape=\"box\"]\n"
+#~ "try[shape=\"none\"; label=\"trySplit()\"]\n"
+#~ "try2[shape=\"none\"; label=\"trySplit()\"]"
+#~ msgstr ""
+#~ "== Spliterator branching\n"
+#~ "[graphviz]\n"
+#~ "----\n"
+#~ "digraph G {\n"
+#~ "graph [ dpi = 150 ];\n"
+#~ "node[shape=\"box\"]\n"
+#~ "try[shape=\"none\"; label=\"trySplit()\"]\n"
+#~ "try2[shape=\"none\"; label=\"trySplit()\"]"
+
+#~ msgid ""
+#~ "Spliterator1 -> Spliterator2 ;\n"
+#~ "Spliterator1 -> try2 -> Spliterator3;\n"
+#~ "Spliterator2 -> try -> Spliterator4;\n"
+#~ "}\n"
+#~ "----"
+#~ msgstr ""
+#~ "Spliterator1 -> Spliterator2 ;\n"
+#~ "Spliterator1 -> try2 -> Spliterator3;\n"
+#~ "Spliterator2 -> try -> Spliterator4;\n"
+#~ "}\n"
+#~ "----"
+
+#~ msgid "== Характеристики сплитератора"
+#~ msgstr "== Spliterator properties"
+
+#~ msgid ""
+#~ "[cols=\"15a,85a\"]\n"
+#~ "|===\n"
+#~ "|`ORDERED` |Elements have a defined order (for example, a `List`), so the "
+#~ "`Spliterator` enforces this\n"
+#~ "order when traversing and partitioning them.\n"
+#~ "|`DISTINCT`| For each pair of elements `x` and `y`, `x.equals(y)` returns "
+#~ "`false`.\n"
+#~ "|`SORTED`| The traversed elements follow a predefined sort order.\n"
+#~ "|`SIZED`| This `Spliterator` has been created from a source with a known "
+#~ "size, so the value returned by `estimatedSize()` is precise.\n"
+#~ "|`NONNULL`| It’s guaranteed that the traversed elements won’t be null.\n"
+#~ "|`IMMUTABLE`| The source of this `Spliterator` can’t be modified. This "
+#~ "implies that no elements can be\n"
+#~ "added, removed, or modified during their traversal.\n"
+#~ "|`CONCURRENT`| The source of this `Spliterator` may be safely "
+#~ "concurrently modified by other threads\n"
+#~ "without any synchronization.\n"
+#~ "|`SUBSIZED`| Both this `Spliterator` and all further `Spliterators` "
+#~ "resulting from its split are `SIZED`.\n"
+#~ "|==="
+#~ msgstr ""
+#~ "[cols=\"15a,85a\"]\n"
+#~ "|===\n"
+#~ "|`ORDERED` |Elements have a defined order (for example, a `List`), so the "
+#~ "`Spliterator` enforces this\n"
+#~ "order when traversing and partitioning them.\n"
+#~ "|`DISTINCT`| For each pair of elements `x` and `y`, `x.equals(y)` returns "
+#~ "`false`.\n"
+#~ "|`SORTED`| The traversed elements follow a predefined sort order.\n"
+#~ "|`SIZED`| This `Spliterator` has been created from a source with a known "
+#~ "size, so the value returned by `estimatedSize()` is precise.\n"
+#~ "|`NONNULL`| It’s guaranteed that the traversed elements won’t be null.\n"
+#~ "|`IMMUTABLE`| The source of this `Spliterator` can’t be modified. This "
+#~ "implies that no elements can be\n"
+#~ "added, removed, or modified during their traversal.\n"
+#~ "|`CONCURRENT`| The source of this `Spliterator` may be safely "
+#~ "concurrently modified by other threads\n"
+#~ "without any synchronization.\n"
+#~ "|`SUBSIZED`| Both this `Spliterator` and all further `Spliterators` "
+#~ "resulting from its split are `SIZED`.\n"
+#~ "|==="
+
+#~ msgid ""
+#~ "/*А также:\n"
+#~ "  flatMapToDouble\n"
+#~ "  flatMapToInt\n"
+#~ "  flatMapToLong\n"
+#~ "  */\n"
+#~ "----"
+#~ msgstr ""
+#~ "/*And also:\n"
+#~ "  flatMapToDouble\n"
+#~ "  flatMapToInt\n"
+#~ "  flatMapToLong\n"
+#~ "  */\n"
+#~ "----"
+
+#~ msgctxt "lecture.adoc:577"
+#~ msgid "  \"0\"->\"4\"->\"5\"->\"3\"->\"9\"[style=\"invis\"]"
+#~ msgstr "  \"0\"->\"4\"->\"5\"->\"3\"->\"9\"[style=\"invis\"]"
+
+#~ msgid "== Характеристики коллектора"
+#~ msgstr "== Collector properties"
+
+#~ msgid ""
+#~ "[cols=\"20a,80a\"]\n"
+#~ "|===\n"
+#~ "|*Characteristic* | *Meaning*\n"
+#~ "|`CONCURRENT`| Indicates that this collector is_concurrent_, meaning that "
+#~ "the result container can support the accumulator function being called "
+#~ "concurrently with the same result container from multiple threads.\n"
+#~ "|`UNORDERED`| Indicates that the collection operation does not commit to "
+#~ "preserving the encounter order of input elements.  (This might be true if "
+#~ "the result container has no intrinsic order, such as a `Set`.)\n"
+#~ "|`IDENTITY_FINISH`| Indicates that the finisher function is the identity "
+#~ "function and can be elided.  If set, it must be the case that an "
+#~ "unchecked cast from A to R will succeed.\n"
+#~ "|==="
+#~ msgstr ""
+#~ "[cols=\"20a,80a\"]\n"
+#~ "|===\n"
+#~ "|*Characteristic* | *Meaning*\n"
+#~ "|`CONCURRENT`| Indicates that this collector is_concurrent_, meaning that "
+#~ "the result container can support the accumulator function being called "
+#~ "concurrently with the same result container from multiple threads.\n"
+#~ "|`UNORDERED`| Indicates that the collection operation does not commit to "
+#~ "preserving the encounter order of input elements.  (This might be true if "
+#~ "the result container has no intrinsic order, such as a `Set`.)\n"
+#~ "|`IDENTITY_FINISH`| Indicates that the finisher function is the identity "
+#~ "function and can be elided.  If set, it must be the case that an "
+#~ "unchecked cast from A to R will succeed.\n"
+#~ "|==="
+
+#~ msgctxt "lecture.adoc:774"
+#~ msgid "map[label=\"<f0>FISH|<f1>MEAT|<f2>OTHER\"];"
+#~ msgstr "map[label=\"<f0>FISH|<f1>MEAT|<f2>OTHER\"];"
+
+#~ msgctxt "lecture.adoc:828"
+#~ msgid ""
+#~ "}\n"
+#~ "----"
+#~ msgstr ""
+#~ "}\n"
+#~ "----"
+
+#~ msgid "* Цитата из книги Java 8 in Action:"
+#~ msgstr "* Quote from 'Java 8 in Action':"
+
+#~ msgctxt "lecture.adoc:965"
+#~ msgid "== Правила использования Optional"
+#~ msgstr "== Rules of using Optional"
+
+#~ msgctxt "lecture.adoc:986"
+#~ msgid "== Что не так?"
+#~ msgstr "== What's wrong?"
+
+#~ msgctxt "lecture.adoc:998"
+#~ msgid "== Что не так?"
+#~ msgstr "== What's wrong?"
+
+#~ msgctxt "lecture.adoc:1048"
+#~ msgid "== Как улучшить?"
+#~ msgstr "== How to improve?"
+
+#~ msgctxt "lecture.adoc:1058"
+#~ msgid "== Как улучшить?"
+#~ msgstr "== How to improve?"
+
+#~ msgctxt "lecture.adoc:1083"
+#~ msgid "== Как улучшить?!"
+#~ msgstr "== How to improve?!"
 
 #~ msgid ""
 #~ "//== Часть 1. Введение\n"
@@ -2582,16 +2926,6 @@ msgstr ""
 #~ msgstr ""
 #~ "[cols=\"^40a,60a\"]\n"
 #~ "|==="
-
-#~ msgctxt "lecture.adoc:240"
-#~ msgid ""
-#~ "[.fragment]\n"
-#~ "[source,java]\n"
-#~ "----"
-#~ msgstr ""
-#~ "[.fragment]\n"
-#~ "[source,java]\n"
-#~ "----"
 
 #~ msgctxt "lecture.adoc:578"
 #~ msgid "  \"0\"->\"4\"->\"5\"->\"3\"->\"9\"[style=\"invis\"]"

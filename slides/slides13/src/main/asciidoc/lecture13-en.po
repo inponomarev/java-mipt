@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: slides 13\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-12-04 14:04+0100\n"
+"POT-Creation-Date: 2026-12-09 20:04+0100\n"
 "PO-Revision-Date: 2024-12-04 14:07+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,9 +16,8 @@ msgstr ""
 
 #: lecture.adoc:26
 msgid ""
-"= Core Java. Лекция 13: Dependency Injection. Принцип работы DI-контейнера. "
-"Принцип работы DI-контейнера (окончание). Spring Framework (Spring DI, "
-"Spring AOP)\n"
+"= Core Java. Лекция 13: От Singleton к Dependency Injection.+++<br/>+++ "
+"Принцип работы DI-контейнера.+++<br/>+++Spring Framework (Spring DI)\n"
 "Иван Пономарёв, КУРС/МФТИ\n"
 ":revealjs_theme: black\n"
 ":revealjs_customtheme: white_course.css\n"
@@ -44,9 +43,9 @@ msgid ""
 ":stem: latexmath\n"
 ":zsp: &#8203;"
 msgstr ""
-"= Core Java. Lecture #13: Dependency Injection. DI containers working "
-"principle. Spring Framework (Spring DI, Spring AOP)\n"
-"Ivan Ponomarev, Synthesized.io/MIPT\n"
+"= Core Java. Lecture #13: From Singleton to Dependency Injection.+++<br/>+++ "
+"How a DI container works.+++<br/>+++Spring Framework (Spring DI)\n"
+"Ivan Ponomarev, KURS/MIPT\n"
 ":revealjs_theme: black\n"
 ":revealjs_customtheme: white_course.css\n"
 ":revealjs_slideNumber:\n"
@@ -84,51 +83,15 @@ msgid "icon:twitter[size=lg] @inponomarev"
 msgstr "icon:twitter[size=lg] @inponomarev"
 
 #: lecture.adoc:35
-msgctxt "lecture.adoc:35"
-msgid "== Проблемы GoF-cинглетона"
-msgstr "== GoF's Singleton problems"
-
-#: lecture.adoc:37
-msgid ""
-"Как автоматически тестировать компоненты, которые жёстко связаны со своими "
-"зависимостями через статические поля/методы?"
-msgstr ""
-"How do I automatically test components that are hard-coded to their "
-"dependencies through static fields/methods?"
-
-#: lecture.adoc:40
-msgid ""
-"[.fragment]\n"
-"-- Да никак!"
-msgstr ""
-"[.fragment]\n"
-"- No way you can do it!"
-
-#: lecture.adoc:42
-msgctxt "lecture.adoc:42"
-msgid "== Проблемы GoF-cинглетона"
-msgstr "== GoF's Singleton problems"
+msgid "== Наш пример про доклады и спикеров"
+msgstr "== Our case study about talks and speakers"
 
 #: lecture.adoc:46
 msgid ""
-"* Увеличивает Coupling\n"
-"* Нарушает Single Responsibility Principle\n"
-"* Невозможно нормально тестировать"
-msgstr ""
-"* Increases coupling\n"
-"* Violates the Single Responsibility Principle\n"
-"* Unable to test normally"
-
-#: lecture.adoc:49
-msgid "== Наш учебный пример про доклады и спикеров"
-msgstr "== Our case study about talks and speakers"
-
-#: lecture.adoc:60
-msgid ""
 "[plantuml]\n"
 "----\n"
 "@startuml\n"
-"skinparam dpi 180 \n"
+"skinparam dpi 180\n"
 "object ConnectionPool\n"
 "object JdbcTemplate\n"
 "object ConferenceDao\n"
@@ -139,7 +102,7 @@ msgstr ""
 "[plantuml]\n"
 "----\n"
 "@startuml\n"
-"skinparam dpi 180 \n"
+"skinparam dpi 180\n"
 "object ConnectionPool\n"
 "object JdbcTemplate\n"
 "object ConferenceDao\n"
@@ -147,7 +110,7 @@ msgstr ""
 "object TalkDao\n"
 "object Controller"
 
-#: lecture.adoc:70
+#: lecture.adoc:56
 msgid ""
 "JdbcTemplate -->ConnectionPool\n"
 "SpeakerDao --> JdbcTemplate\n"
@@ -169,18 +132,342 @@ msgstr ""
 "@enduml\n"
 "----"
 
-#: lecture.adoc:72
-msgctxt "lecture.adoc:72"
-msgid "== Фабрика"
-msgstr "== Factory"
+#: lecture.adoc:59
+msgid ""
+"[%notitle]\n"
+"== Wiring"
+msgstr ""
+"[%notitle]\n"
+"== Wiring"
 
-#: lecture.adoc:85
+#: lecture.adoc:63
+msgid ""
+"//https://i.pinimg.com/originals/ce/9b/0d/ce9b0d180e893a8c2dedf239919b9721."
+"jpg\n"
+"image::wiring.jpg[]"
+msgstr ""
+"//https://i.pinimg.com/originals/ce/9b/0d/ce9b0d180e893a8c2dedf239919b9721."
+"jpg\n"
+"image::wiring.jpg[]"
+
+#: lecture.adoc:66
+msgid "== Реальная «слоистая» архитектура серверного приложения"
+msgstr "== A real-world \"layered\" architecture of a server application"
+
+#: lecture.adoc:73
+msgid ""
+"[plantuml]\n"
+"----\n"
+"@startuml\n"
+"skinparam dpi 180\n"
+"object Controller1\n"
+"object Controller2"
+msgstr ""
+"[plantuml]\n"
+"----\n"
+"@startuml\n"
+"skinparam dpi 180\n"
+"object Controller1\n"
+"object Controller2"
+
+#: lecture.adoc:77
+msgid ""
+"object Service1\n"
+"object Service2\n"
+"object Service3"
+msgstr ""
+"object Service1\n"
+"object Service2\n"
+"object Service3"
+
+#: lecture.adoc:81
+msgid ""
+"object Dao1\n"
+"object Dao2\n"
+"object Dao3"
+msgstr ""
+"object Dao1\n"
+"object Dao2\n"
+"object Dao3"
+
+#: lecture.adoc:92
+msgid ""
+"Controller1 --> Service1\n"
+"Controller1 --> Service2\n"
+"Controller2 --> Service2\n"
+"Controller2 --> Service1\n"
+"Controller2 --> Service3\n"
+"note on link\n"
+"  «соединение\n"
+"  проводами»,\n"
+"  aka \"wiring\"\n"
+"end note"
+msgstr ""
+"Controller1 --> Service1\n"
+"Controller1 --> Service2\n"
+"Controller2 --> Service2\n"
+"Controller2 --> Service1\n"
+"Controller2 --> Service3\n"
+"note on link\n"
+"  \"connecting\n"
+"  with wires\",\n"
+"  aka \"wiring\"\n"
+"end note"
+
+#: lecture.adoc:98
+msgid ""
+"Service1 --> Dao1\n"
+"Service2 --> Dao1\n"
+"Service3 --> Dao2\n"
+"Service3 --> Dao3\n"
+"Service1 --> Dao2"
+msgstr ""
+"Service1 --> Dao1\n"
+"Service2 --> Dao1\n"
+"Service3 --> Dao2\n"
+"Service3 --> Dao3\n"
+"Service1 --> Dao2"
+
+#: lecture.adoc:101
+msgctxt "lecture.adoc:101"
+msgid ""
+"@enduml\n"
+"----"
+msgstr ""
+"@enduml\n"
+"----"
+
+#: lecture.adoc:104
+msgid ""
+"[%notitle]\n"
+"== Coupling & Cohesion"
+msgstr ""
+"[%notitle]\n"
+"== Coupling & Cohesion"
+
+#: lecture.adoc:108
+msgid ""
+"//https://i.redd.it/yb17mu4cdn8z.jpg\n"
+"image::wiring-coupling.jpg[{image-50-width}]"
+msgstr ""
+"//https://i.redd.it/yb17mu4cdn8z.jpg\n"
+"image::wiring-coupling.jpg[{image-50-width}]"
+
+#: lecture.adoc:111
+msgid ""
+"== Попытка №1, наивная. «Пусть объекты сами создают себе то, что им надо»"
+msgstr ""
+"== Attempt #1, naive. \"Let objects create whatever they need themselves\""
+
+#: lecture.adoc:119
+msgid ""
+"[source,java]\n"
+"----\n"
+"public class DataSource {\n"
+"  private ConnectionPool pool = new ConnectionPool(....);\n"
+"    //взятые откуда-то параметры подключения к БД ^^^^^^\n"
+"  ...\n"
+"}"
+msgstr ""
+"[source,java]\n"
+"----\n"
+"public class DataSource {\n"
+"  private ConnectionPool pool = new ConnectionPool(....);\n"
+"    //DB connection parameters taken from somewhere ^^^^^^\n"
+"  ...\n"
+"}"
+
+#: lecture.adoc:124
+msgid ""
+"public class SpeakerDao {\n"
+"  private DataSource ds = new DataSource();\n"
+"  ...\n"
+"}"
+msgstr ""
+"public class SpeakerDao {\n"
+"  private DataSource ds = new DataSource();\n"
+"  ...\n"
+"}"
+
+#: lecture.adoc:132
+msgid ""
+"public class TalkDao {\n"
+"  private DataSource ds = ???\n"
+"    //нам нужен один ConnectionPool на всех...\n"
+"    //не получается :-(\n"
+"  ...\n"
+"}\n"
+"----"
+msgstr ""
+"public class TalkDao {\n"
+"  private DataSource ds = ???\n"
+"    //we need one ConnectionPool shared by everyone...\n"
+"    //doesn't work :-(\n"
+"  ...\n"
+"}\n"
+"----"
+
+#: lecture.adoc:134
+msgid "== Попытка №2. Выложим ссылку на единичный объект в статическое поле"
+msgstr ""
+"== Attempt #2. Put a reference to the single object into a static field"
+
+#: lecture.adoc:146
+msgid ""
+"[source,java]\n"
+"----\n"
+"public class ConnectionPool {\n"
+"  private final static ConnectionPool instance =\n"
+"                                  new ConnectionPool(...);\n"
+"  public static ConnectionPool getInstance() {\n"
+"    return instance;\n"
+"  }\n"
+"  //конструктор сделаем приватным, чтобы ни у кого не было соблазна\n"
+"  //создать объект явно\n"
+"  private ConnectionPool(...){"
+msgstr ""
+"[source,java]\n"
+"----\n"
+"public class ConnectionPool {\n"
+"  private final static ConnectionPool instance =\n"
+"                                  new ConnectionPool(...);\n"
+"  public static ConnectionPool getInstance() {\n"
+"    return instance;\n"
+"  }\n"
+"  //let's make the constructor private so that no one is tempted\n"
+"  //to create an object explicitly\n"
+"  private ConnectionPool(...){"
+
+#: lecture.adoc:150
+msgid ""
+"  }\n"
+"}\n"
+"----"
+msgstr ""
+"  }\n"
+"}\n"
+"----"
+
+#: lecture.adoc:152
+msgid "== Попытка №2. (продолжение)"
+msgstr "== Attempt #2 (continued)"
+
+#: lecture.adoc:160
+msgid ""
+"[source,java]\n"
+"----\n"
+"public class DataSource {\n"
+"  private final static DataSource instance = ...\n"
+"  public DataSource getInstance() {\n"
+"    return instance;\n"
+"  }"
+msgstr ""
+"[source,java]\n"
+"----\n"
+"public class DataSource {\n"
+"  private final static DataSource instance = ...\n"
+"  public DataSource getInstance() {\n"
+"    return instance;\n"
+"  }"
+
+#: lecture.adoc:162
+msgid "  private ConnectionPool pool = ConnectionPool.getInstance();"
+msgstr "  private ConnectionPool pool = ConnectionPool.getInstance();"
+
+#: lecture.adoc:168
+msgid ""
+"  private DataSource() {\n"
+"    ...\n"
+"  }\n"
+"}\n"
+"----"
+msgstr ""
+"  private DataSource() {\n"
+"    ...\n"
+"  }\n"
+"}\n"
+"----"
+
+#: lecture.adoc:170
+msgid "== Мы только что изобрели дизайн-паттерн «Одиночка»!"
+msgstr "== We've just invented the Singleton design pattern!"
+
+#: lecture.adoc:175
+msgid ""
+"[cols=\"30a,70a\"]\n"
+"|===\n"
+"|image::gof.jpg[]\n"
+"|"
+msgstr ""
+"[cols=\"30a,70a\"]\n"
+"|===\n"
+"|image::gof.jpg[]\n"
+"|"
+
+#: lecture.adoc:181
+msgid ""
+"* *Erich Gamma et al.*, Design Patterns: Elements of Reusable Object-"
+"Oriented Software\n"
+"* Книга 1994 года\n"
+"* Классическая книга по дизайну ПО...\n"
+"* ...но местами уже устаревшая.\n"
+"|==="
+msgstr ""
+"* *Erich Gamma et al.*, Design Patterns: Elements of Reusable Object-"
+"Oriented Software\n"
+"* Published in 1994\n"
+"* A classic book on software design...\n"
+"* ...but outdated in places.\n"
+"|==="
+
+#: lecture.adoc:183
+msgid "== Singleton Pattern"
+msgstr "== Singleton Pattern"
+
+#: lecture.adoc:187
+msgid ""
+"* Прямое создание невозможно (инксапсулировано в приватном конструкторе).\n"
+"* Доступ к единственному экземпляру только через статический метод "
+"`getInstance()` (или `final`-переменную `INSTANCE`).\n"
+"* По сути, это -- глобальная переменная, защищённая от прямого изменения."
+msgstr ""
+"* Direct creation is impossible (encapsulated in a private constructor).\n"
+"* The single instance is accessible only via the static `getInstance()` "
+"method (or the `final` variable `INSTANCE`).\n"
+"* In essence, it's a global variable protected from direct modification."
+
+#: lecture.adoc:189
+msgid "== Проблемы GoF-cинглетона"
+msgstr "== GoF Singleton problems"
+
+#: lecture.adoc:193
+msgid ""
+"* Тестирование затруднено: синглетон нелегко подменить моком/тестовым "
+"двойником!\n"
+"* Увеличивает Coupling и нарушает Single Responsibility Principle: все "
+"клиенты должны «знать», где именно определён синглетон\n"
+"* В современном программировании синглетон вытеснен DI (dependency "
+"injection)."
+msgstr ""
+"* Testing is hard: a singleton is not easy to replace with a mock/test "
+"double!\n"
+"* Increases coupling and violates the Single Responsibility Principle: all "
+"clients must \"know\" where exactly the singleton is defined\n"
+"* In modern programming, the singleton has been superseded by DI (dependency "
+"injection)."
+
+#: lecture.adoc:195
+msgctxt "lecture.adoc:195"
+msgid "== Паттерн «Фабрика»"
+msgstr "== Factory pattern"
+
+#: lecture.adoc:208
 msgid ""
 "[source,java]\n"
 "----\n"
 "// вынесли весь \"wiring\" из классов в фабричный метод\n"
 "public static Controller makeController() {\n"
-"  DataSource dataSource = \n"
+"  DataSource dataSource =\n"
 "                new DataSource(ConnectionPool.getInstance());\n"
 "  ConferenceDao conferenceDao = new ConferenceDao(dataSource);\n"
 "  SpeakerDao speakerDao = new SpeakerDao(dataSource);\n"
@@ -191,9 +478,9 @@ msgid ""
 msgstr ""
 "[source,java]\n"
 "----\n"
-"//took all the \"wiring\" from the classes to the factory method\n"
+"// moved all the \"wiring\" out of the classes into a factory method\n"
 "public static Controller makeController() {\n"
-"  DataSource dataSource = \n"
+"  DataSource dataSource =\n"
 "                new DataSource(ConnectionPool.getInstance());\n"
 "  ConferenceDao conferenceDao = new ConferenceDao(dataSource);\n"
 "  SpeakerDao speakerDao = new SpeakerDao(dataSource);\n"
@@ -202,12 +489,12 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:87
-msgctxt "lecture.adoc:87"
-msgid "== Фабрика"
-msgstr "== Factory"
+#: lecture.adoc:210
+msgctxt "lecture.adoc:210"
+msgid "== Паттерн «Фабрика»"
+msgstr "== Factory pattern"
 
-#: lecture.adoc:91
+#: lecture.adoc:214
 msgid ""
 "* Мы отвязались от «wiring» и можем создавать компоненты по отдельности, что "
 "позволяет тестировать.\n"
@@ -221,12 +508,15 @@ msgstr ""
 "factory must \"know\" about all the components.\n"
 "* In general, this process can be automated!"
 
-#: lecture.adoc:93
-msgctxt "lecture.adoc:93"
+#: lecture.adoc:216
 msgid "== Dependency Injection"
 msgstr "== Dependency Injection"
 
-#: lecture.adoc:99
+#: lecture.adoc:218
+msgid "Та же фабрика, но действующая автоматически!"
+msgstr "The same factory, but working automatically!"
+
+#: lecture.adoc:224
 msgid ""
 "[plantuml]\n"
 "----\n"
@@ -240,77 +530,7 @@ msgstr ""
 "skinparam dpi 180\n"
 "hide footbox"
 
-#: lecture.adoc:106
-msgid ""
-"class Injector\n"
-"interface ServiceA\n"
-"interface ServiceB\n"
-"class ServiceAImpl\n"
-"class ServiceBImpl\n"
-"class Client"
-msgstr ""
-"class Injector\n"
-"interface ServiceA\n"
-"interface ServiceB\n"
-"class ServiceAImpl\n"
-"class ServiceBImpl\n"
-"class Client"
-
-#: lecture.adoc:109
-msgid ""
-"Client --> ServiceA\n"
-"Client --> ServiceB"
-msgstr ""
-"Client --> ServiceA\n"
-"Client --> ServiceB"
-
-#: lecture.adoc:112
-msgid ""
-"ServiceA <|.. ServiceAImpl\n"
-"ServiceB <|.. ServiceBImpl"
-msgstr ""
-"ServiceA <|.. ServiceAImpl\n"
-"ServiceB <|.. ServiceBImpl"
-
-#: lecture.adoc:116
-msgid ""
-"Injector .> Client: <<create>>\\n<<inject>>\n"
-"Injector ..> ServiceAImpl: <<create>>\n"
-"Injector ..> ServiceBImpl: <<create>>"
-msgstr ""
-"Injector .> Client: <<create>>\\n<<inject>>\n"
-"Injector ..> ServiceAImpl: <<create>>\n"
-"Injector ..> ServiceBImpl: <<create>>"
-
-#: lecture.adoc:119
-msgctxt "lecture.adoc:119"
-msgid ""
-"@enduml\n"
-"----"
-msgstr ""
-"@enduml\n"
-"----"
-
-#: lecture.adoc:123
-msgctxt "lecture.adoc:123"
-msgid "== Dependency Injection"
-msgstr "== Dependency Injection"
-
-#: lecture.adoc:129
-msgid ""
-"[plantuml]\n"
-"----\n"
-"@startuml\n"
-"skinparam dpi 180\n"
-"hide footbox"
-msgstr ""
-"[plantuml]\n"
-"----\n"
-"@startuml\n"
-"skinparam dpi 180\n"
-"hide footbox"
-
-#: lecture.adoc:134
+#: lecture.adoc:229
 msgid ""
 "participant Injector\n"
 "participant ServiceAImpl\n"
@@ -322,7 +542,7 @@ msgstr ""
 "participant ServiceBImpl\n"
 "participant Client"
 
-#: lecture.adoc:140
+#: lecture.adoc:235
 msgid ""
 "activate Injector\n"
 "Injector -> ServiceAImpl **: new()\n"
@@ -336,8 +556,8 @@ msgstr ""
 "Injector -> Client **: new()\n"
 "Injector -> Client: inject(ServiceAImpl, ServiceBImpl)"
 
-#: lecture.adoc:143
-msgctxt "lecture.adoc:143"
+#: lecture.adoc:238
+msgctxt "lecture.adoc:238"
 msgid ""
 "@enduml\n"
 "----"
@@ -345,27 +565,101 @@ msgstr ""
 "@enduml\n"
 "----"
 
-#: lecture.adoc:145
+#: lecture.adoc:240
 msgid "== DI Frameworks"
 msgstr "== DI Frameworks"
 
-#: lecture.adoc:150
+#: lecture.adoc:243
 msgid ""
-"* Google Guice\n"
-"* JBoss Seam Framework\n"
-"* PicoContainer\n"
-"* *Spring*"
+"[cols=\"50a,30a,20\"]\n"
+"|==="
 msgstr ""
-"* Google Guice\n"
-"* JBoss Seam Framework\n"
-"* PicoContainer\n"
-"* *Spring*"
+"[cols=\"50a,30a,20\"]\n"
+"|==="
 
-#: lecture.adoc:152
-msgid "== Построим свой DI-фреймворк «на коленке»"
-msgstr "== Let's build our own homemade DI-framework"
+#: lecture.adoc:248
+msgid ""
+"|*Spring Framework* +\n"
+"https://spring.io/projects/spring-framework[spring.io/projects/spring-"
+"framework]\n"
+"|Most popular\n"
+"|runtime"
+msgstr ""
+"|*Spring Framework* +\n"
+"https://spring.io/projects/spring-framework[spring.io/projects/spring-"
+"framework]\n"
+"|Most popular\n"
+"|runtime"
 
-#: lecture.adoc:155
+#: lecture.adoc:253
+msgid ""
+"|*Google Guice* +\n"
+"https://github.com/google/guice[github.com/google/guice]\n"
+"|Lightweight, standalone\n"
+"|runtime "
+msgstr ""
+"|*Google Guice* +\n"
+"https://github.com/google/guice[github.com/google/guice]\n"
+"|Lightweight, standalone\n"
+"|runtime "
+
+#: lecture.adoc:266
+msgid ""
+"|*Jakarta CDI* +\n"
+"https://jakarta.ee/specifications/cdi[jakarta.ee/specifications/cdi]\n"
+"|Jakarta EE standard. \n"
+"|\n"
+"2+|\n"
+"* Weld https://weld.cdi-spec.org[weld.cdi-spec.org]  | runtime\n"
+"2+|\n"
+"* Apache OpenWebBeans https://openwebbeans.apache.org[openwebbeans.apache."
+"org]\n"
+" | runtime\n"
+"2+|\n"
+"* Quarkus ArC (CDI Lite): https://quarkus.io/extensions/io.quarkus/quarkus-"
+"arc[quarkus.io/extensions/io.quarkus/quarkus-arc]\n"
+" | compile-time"
+msgstr ""
+"|*Jakarta CDI* +\n"
+"https://jakarta.ee/specifications/cdi[jakarta.ee/specifications/cdi]\n"
+"|Jakarta EE standard. \n"
+"|\n"
+"2+|\n"
+"* Weld https://weld.cdi-spec.org[weld.cdi-spec.org]  | runtime\n"
+"2+|\n"
+"* Apache OpenWebBeans https://openwebbeans.apache.org[openwebbeans.apache."
+"org]\n"
+" | runtime\n"
+"2+|\n"
+"* Quarkus ArC (CDI Lite): https://quarkus.io/extensions/io.quarkus/quarkus-"
+"arc[quarkus.io/extensions/io.quarkus/quarkus-arc]\n"
+" | compile-time"
+
+#: lecture.adoc:271
+msgid ""
+"|*Dagger* https://dagger.dev[dagger.dev]\n"
+"|Java & Android\n"
+"|compile-time"
+msgstr ""
+"|*Dagger* https://dagger.dev[dagger.dev]\n"
+"|Java & Android\n"
+"|compile-time"
+
+#: lecture.adoc:277
+msgid ""
+"|*Micronaut* https://micronaut.io[micronaut.io]\n"
+"|\n"
+"|compile-time\n"
+"|===\n"
+"== Построим свой DI-фреймворк «на коленке»"
+msgstr ""
+"|*Micronaut* https://micronaut.io[micronaut.io]\n"
+"|\n"
+"|compile-time\n"
+"|===\n"
+"== Let's build our own homemade DI framework"
+
+#: lecture.adoc:280
 msgid ""
 "* Пример на базе тренинга Евгения Борисова «Spring Ripper»\n"
 "* Позволяет понять логику и внутреннее устройство Spring Framework"
@@ -373,18 +667,16 @@ msgstr ""
 "* Example based on Evgeny Borisov's training \"Spring Ripper\"\n"
 "* Allows you to understand the logic and internals of the Spring Framework"
 
-#: lecture.adoc:157
-msgctxt "lecture.adoc:157"
+#: lecture.adoc:282
 msgid "== Лектор-робот"
 msgstr "== Robot lecturer"
 
-#: lecture.adoc:166
-msgctxt "lecture.adoc:166"
+#: lecture.adoc:291
 msgid ""
 "[plantuml]\n"
 "----\n"
 "@startuml\n"
-"skinparam dpi 150 \n"
+"skinparam dpi 150\n"
 "object RobotLecturer\n"
 "object Lecture\n"
 "object Speaker\n"
@@ -393,312 +685,13 @@ msgstr ""
 "[plantuml]\n"
 "----\n"
 "@startuml\n"
-"skinparam dpi 150 \n"
+"skinparam dpi 150\n"
 "object RobotLecturer\n"
 "object Lecture\n"
 "object Speaker\n"
 "object SlideShow"
-
-#: lecture.adoc:172
-msgid ""
-"RobotLecturer --> Lecture\n"
-"RobotLecturer --> Speaker\n"
-"RobotLecturer --> SlideShow\n"
-"@enduml\n"
-"----    "
-msgstr ""
-"RobotLecturer --> Lecture\n"
-"RobotLecturer --> Speaker\n"
-"RobotLecturer --> SlideShow\n"
-"@enduml\n"
-"----    "
-
-#: lecture.adoc:186
-msgctxt "lecture.adoc:186"
-msgid ""
-"[source,java]\n"
-"----\n"
-"public class RobotLecturer {\n"
-"    //«магическим» образом пусть тут появится то, что нужно!\n"
-"    @InjectByType\n"
-"    private Lecture lecture;\n"
-"    @InjectByType\n"
-"    private Speaker speaker;\n"
-"    @InjectByType\n"
-"    private SlideShow slideShow;\n"
-"    ...\n"
-"}\n"
-"----"
-msgstr ""
-"[source,java]\n"
-"----\n"
-"public class RobotLecturer {\n"
-"    //let what we need just magically appear here!\n"
-"    @InjectByType\n"
-"    private Lecture lecture;\n"
-"    @InjectByType\n"
-"    private Speaker speaker;\n"
-"    @InjectByType\n"
-"    private SlideShow slideShow;\n"
-"    ...\n"
-"}\n"
-"----"
-
-#: lecture.adoc:188
-msgctxt "lecture.adoc:188"
-msgid "== Режим лектора"
-msgstr "== Lecturer mode"
-
-#: lecture.adoc:200
-msgctxt "lecture.adoc:200"
-msgid ""
-"[source,java]\n"
-"----\n"
-"//Читать лекции просто\n"
-"public void lecture() {\n"
-"    lecture.getSlides().forEach(\n"
-"        slide -> {\n"
-"            slideShow.show(slide.getText());\n"
-"            speaker.speak(slide.getComment());\n"
-"        }\n"
-"    );\n"
-"}"
-msgstr ""
-"[source,java]\n"
-"----\n"
-"//It's easy to read lectures\n"
-"public void lecture() {\n"
-"    lecture.getSlides().forEach(\n"
-"        slide -> {\n"
-"            slideShow.show(slide.getText());\n"
-"            speaker.speak(slide.getComment());\n"
-"        }\n"
-"    );\n"
-"}"
-
-#: lecture.adoc:209
-msgctxt "lecture.adoc:209"
-msgid ""
-"//Main-метод\n"
-"public static void main(String[] args) \n"
-"                  throws ReflectiveOperationException {\n"
-"    RobotLecturer lecturer = \n"
-"        new ObjectFactory().createObject(RobotLecturer.class);\n"
-"    lecturer.lecture();\n"
-"}\n"
-"----"
-msgstr ""
-"//Main method\n"
-"public static void main(String[] args) \n"
-"                  throws ReflectiveOperationException {\n"
-"    RobotLecturer lecturer = \n"
-"        new ObjectFactory().createObject(RobotLecturer.class);\n"
-"    lecturer.lecture();\n"
-"}\n"
-"----"
-
-#: lecture.adoc:211
-msgctxt "lecture.adoc:211"
-msgid "== Конфигуратор объекта"
-msgstr "== Object Configurator"
-
-#: lecture.adoc:219
-msgctxt "lecture.adoc:219"
-msgid ""
-"[source,java]\n"
-"----\n"
-"@RequiredArgsConstructor\n"
-"public class InjectByTypeAnnotationObjectConfigurator \n"
-"                             implements ObjectConfigurator {\n"
-"  //передадим сюда через конструктор ObjectFactory\n"
-"  private final ObjectFactory factory;"
-msgstr ""
-"[source,java]\n"
-"----\n"
-"@RequiredArgsConstructor\n"
-"public class InjectByTypeAnnotationObjectConfigurator \n"
-"                             implements ObjectConfigurator {\n"
-"  //let's pass the ObjectFactory here as a constructor parameter\n"
-"  private final ObjectFactory factory;"
-
-#: lecture.adoc:232
-msgctxt "lecture.adoc:232"
-msgid ""
-"  @Override\n"
-"  public void configure(Object t) throws ... {\n"
-"    for (Field field : t.getClass().getDeclaredFields()) {\n"
-"      if (field.isAnnotationPresent(InjectByType.class)) {\n"
-"        field.setAccessible(true);\n"
-"        //Мы же умеем по типу создавать объект?\n"
-"        field.set(t, factory.createObject(field.getType()));\n"
-"      }\n"
-"    }\n"
-"  }\n"
-"}\n"
-"----"
-msgstr ""
-"  @Override\n"
-"  public void configure(Object t) throws ... {\n"
-"    for (Field field : t.getClass().getDeclaredFields()) {\n"
-"      if (field.isAnnotationPresent(InjectByType.class)) {\n"
-"        field.setAccessible(true);\n"
-"        //Do we know how to create an object by its type?\n"
-"        field.set(t, factory.createObject(field.getType()));\n"
-"      }\n"
-"    }\n"
-"  }\n"
-"}\n"
-"----"
-
-#: lecture.adoc:234
-msgctxt "lecture.adoc:234"
-msgid "== Как создаётся и конфигурируется объект"
-msgstr "== How an object is being created and configured"
-
-#: lecture.adoc:243
-msgctxt "lecture.adoc:243"
-msgid ""
-"[source,java]\n"
-"----\n"
-"public class ObjectFactory {\n"
-"  //Правда, тут напрашивается DI?\n"
-"  private final Reflections scanner = \n"
-"                          new Reflections(\"edu.phystech\");\n"
-"  private final List<ObjectConfigurator> configurators = \n"
-"                          new ArrayList<>();"
-msgstr ""
-"[source,java]\n"
-"----\n"
-"public class ObjectFactory {\n"
-"  //Don't we need DI here also?\n"
-"  private final Reflections scanner = \n"
-"                          new Reflections(\"edu.phystech\");\n"
-"  private final List<ObjectConfigurator> configurators = \n"
-"                          new ArrayList<>();"
-
-#: lecture.adoc:254
-msgctxt "lecture.adoc:254"
-msgid ""
-"  public <T> T createObject(Class<? extends T> type) throws ... {\n"
-"    //Находим реализацию запрошенного типа\n"
-"    type = resolveImpl(type);\n"
-"    //Создаём объект (с помощью конструктора по умолчанию, TODO)\n"
-"    T t = type.newInstance();\n"
-"    //Конфигурируем\n"
-"    configure(t);\n"
-"    ....\n"
-"  }\n"
-"----"
-msgstr ""
-"  public <T> T createObject(Class<? extends T> type) throws ... {\n"
-"    //Let's find an implementation of the requested type\n"
-"    type = resolveImpl(type);\n"
-"    //Let's create an instance (using the default constructor, TODO)\n"
-"    T t = type.newInstance();\n"
-"    //Configuring\n"
-"    configure(t);\n"
-"    ....\n"
-"  }\n"
-"----"
-
-#: lecture.adoc:256
-msgctxt "lecture.adoc:256"
-msgid "== Метод configure очень прост"
-msgstr "== The `configure` method is very simple"
-
-#: lecture.adoc:258
-msgctxt "lecture.adoc:258"
-msgid "[source,java]"
-msgstr "[source,java]"
-
-#: lecture.adoc:266
-msgctxt "lecture.adoc:266"
-msgid ""
-"----\n"
-"  private <T> void configure(T t) throws ... {\n"
-"    for (ObjectConfigurator configurator : configurators) {\n"
-"      configurator.configure(t);\n"
-"    }\n"
-"  }\n"
-"----"
-msgstr ""
-"----\n"
-"  private <T> void configure(T t) throws ... {\n"
-"    for (ObjectConfigurator configurator : configurators) {\n"
-"      configurator.configure(t);\n"
-"    }\n"
-"  }\n"
-"----"
-
-#: lecture.adoc:268
-msgctxt "lecture.adoc:268"
-msgid "== Как находится подходящая имплементация"
-msgstr "== How is the appropriate implementation found?"
-
-#: lecture.adoc:285
-msgctxt "lecture.adoc:285"
-msgid ""
-"[source,java]\n"
-"----\n"
-"private <T> Class<? extends T> resolveImpl(Class<? extends T> type){\n"
-"  if (type.isInterface()) {\n"
-"    Set<Class<? extends T>> classes = \n"
-"                         scanner.getSubTypesOf((Class<T>) type);\n"
-"    if (classes.size() != 1) {\n"
-"      throw new RuntimeException(\n"
-"         \"0 or more than one implementation found for type \" \n"
-"         + type + \" please update your config\");\n"
-"    }\n"
-"    type = classes.iterator().next();\n"
-"  }\n"
-"  return type;\n"
-"}\n"
-"----"
-msgstr ""
-"[source,java]\n"
-"----\n"
-"private <T> Class<? extends T> resolveImpl(Class<? extends T> type){\n"
-"  if (type.isInterface()) {\n"
-"    Set<Class<? extends T>> classes = \n"
-"                         scanner.getSubTypesOf((Class<T>) type);\n"
-"    if (classes.size() != 1) {\n"
-"      throw new RuntimeException(\n"
-"         \"0 or more than one implementation found for type \" \n"
-"         + type + \" please update your config\");\n"
-"    }\n"
-"    type = classes.iterator().next();\n"
-"  }\n"
-"  return type;\n"
-"}\n"
-"----"
-
-#: lecture.adoc:288
-msgctxt "lecture.adoc:288"
-msgid "== Лектор-робот"
-msgstr "== Robot lecturer"
 
 #: lecture.adoc:297
-msgctxt "lecture.adoc:297"
-msgid ""
-"[plantuml]\n"
-"----\n"
-"@startuml\n"
-"skinparam dpi 150 \n"
-"object RobotLecturer\n"
-"object Lecture\n"
-"object Speaker\n"
-"object SlideShow"
-msgstr ""
-"[plantuml]\n"
-"----\n"
-"@startuml\n"
-"skinparam dpi 150 \n"
-"object RobotLecturer\n"
-"object Lecture\n"
-"object Speaker\n"
-"object SlideShow"
-
-#: lecture.adoc:303
 msgid ""
 "RobotLecturer --> Lecture\n"
 "RobotLecturer --> Speaker\n"
@@ -712,8 +705,7 @@ msgstr ""
 "@enduml\n"
 "----"
 
-#: lecture.adoc:317
-msgctxt "lecture.adoc:317"
+#: lecture.adoc:311
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -732,7 +724,7 @@ msgstr ""
 "[source,java]\n"
 "----\n"
 "public class RobotLecturer {\n"
-"    //let what we need just magically appear here!\n"
+"    //let what we need just \"magically\" appear here!\n"
 "    @InjectByType\n"
 "    private Lecture lecture;\n"
 "    @InjectByType\n"
@@ -743,13 +735,11 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:319
-msgctxt "lecture.adoc:319"
+#: lecture.adoc:313
 msgid "== Режим лектора"
 msgstr "== Lecturer mode"
 
-#: lecture.adoc:331
-msgctxt "lecture.adoc:331"
+#: lecture.adoc:325
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -765,7 +755,7 @@ msgid ""
 msgstr ""
 "[source,java]\n"
 "----\n"
-"//It's easy to read lectures\n"
+"//Giving lectures is easy\n"
 "public void lecture() {\n"
 "    lecture.getSlides().forEach(\n"
 "        slide -> {\n"
@@ -775,39 +765,36 @@ msgstr ""
 "    );\n"
 "}"
 
-#: lecture.adoc:340
-msgctxt "lecture.adoc:340"
+#: lecture.adoc:334
 msgid ""
 "//Main-метод\n"
-"public static void main(String[] args) \n"
+"public static void main(String[] args)\n"
 "                  throws ReflectiveOperationException {\n"
-"    RobotLecturer lecturer = \n"
+"    RobotLecturer lecturer =\n"
 "        new ObjectFactory().createObject(RobotLecturer.class);\n"
 "    lecturer.lecture();\n"
 "}\n"
 "----"
 msgstr ""
 "//Main method\n"
-"public static void main(String[] args) \n"
+"public static void main(String[] args)\n"
 "                  throws ReflectiveOperationException {\n"
-"    RobotLecturer lecturer = \n"
+"    RobotLecturer lecturer =\n"
 "        new ObjectFactory().createObject(RobotLecturer.class);\n"
 "    lecturer.lecture();\n"
 "}\n"
 "----"
 
-#: lecture.adoc:342
-msgctxt "lecture.adoc:342"
+#: lecture.adoc:336
 msgid "== Конфигуратор объекта"
 msgstr "== Object Configurator"
 
-#: lecture.adoc:350
-msgctxt "lecture.adoc:350"
+#: lecture.adoc:344
 msgid ""
 "[source,java]\n"
 "----\n"
 "@RequiredArgsConstructor\n"
-"public class InjectByTypeAnnotationObjectConfigurator \n"
+"public class InjectByTypeAnnotationObjectConfigurator\n"
 "                             implements ObjectConfigurator {\n"
 "  //передадим сюда через конструктор ObjectFactory\n"
 "  private final ObjectFactory factory;"
@@ -815,13 +802,12 @@ msgstr ""
 "[source,java]\n"
 "----\n"
 "@RequiredArgsConstructor\n"
-"public class InjectByTypeAnnotationObjectConfigurator \n"
+"public class InjectByTypeAnnotationObjectConfigurator\n"
 "                             implements ObjectConfigurator {\n"
-"  //let's pass the ObjectFactory here as a constructor parameter\n"
+"  //let's pass the ObjectFactory here via the constructor\n"
 "  private final ObjectFactory factory;"
 
-#: lecture.adoc:363
-msgctxt "lecture.adoc:363"
+#: lecture.adoc:357
 msgid ""
 "  @Override\n"
 "  public void configure(Object t) throws ... {\n"
@@ -841,7 +827,7 @@ msgstr ""
 "    for (Field field : t.getClass().getDeclaredFields()) {\n"
 "      if (field.isAnnotationPresent(InjectByType.class)) {\n"
 "        field.setAccessible(true);\n"
-"        //Do we know how to create an object by its type?\n"
+"        //We do know how to create an object by its type, right?\n"
 "        field.set(t, factory.createObject(field.getType()));\n"
 "      }\n"
 "    }\n"
@@ -849,34 +835,31 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:365
-msgctxt "lecture.adoc:365"
+#: lecture.adoc:359
 msgid "== Как создаётся и конфигурируется объект"
-msgstr "== How an object is being created and configured"
+msgstr "== How an object is created and configured"
 
-#: lecture.adoc:374
-msgctxt "lecture.adoc:374"
+#: lecture.adoc:368
 msgid ""
 "[source,java]\n"
 "----\n"
 "public class ObjectFactory {\n"
 "  //Правда, тут напрашивается DI?\n"
-"  private final Reflections scanner = \n"
+"  private final Reflections scanner =\n"
 "                          new Reflections(\"edu.phystech\");\n"
-"  private final List<ObjectConfigurator> configurators = \n"
+"  private final List<ObjectConfigurator> configurators =\n"
 "                          new ArrayList<>();"
 msgstr ""
 "[source,java]\n"
 "----\n"
 "public class ObjectFactory {\n"
-"  //Don't we need DI here also?\n"
-"  private final Reflections scanner = \n"
+"  //Doesn't this call for DI too?\n"
+"  private final Reflections scanner =\n"
 "                          new Reflections(\"edu.phystech\");\n"
-"  private final List<ObjectConfigurator> configurators = \n"
+"  private final List<ObjectConfigurator> configurators =\n"
 "                          new ArrayList<>();"
 
-#: lecture.adoc:385
-msgctxt "lecture.adoc:385"
+#: lecture.adoc:379
 msgid ""
 "  public <T> T createObject(Class<? extends T> type) throws ... {\n"
 "    //Находим реализацию запрошенного типа\n"
@@ -890,28 +873,25 @@ msgid ""
 "----"
 msgstr ""
 "  public <T> T createObject(Class<? extends T> type) throws ... {\n"
-"    //Let's find an implementation of the requested type\n"
+"    //Find an implementation of the requested type\n"
 "    type = resolveImpl(type);\n"
-"    //Let's create an instance (using the default constructor, TODO)\n"
+"    //Create an instance (using the default constructor, TODO)\n"
 "    T t = type.newInstance();\n"
-"    //Configuring\n"
+"    //Configure it\n"
 "    configure(t);\n"
 "    ....\n"
 "  }\n"
 "----"
 
-#: lecture.adoc:387
-msgctxt "lecture.adoc:387"
+#: lecture.adoc:381
 msgid "== Метод configure очень прост"
 msgstr "== The `configure` method is very simple"
 
-#: lecture.adoc:389
-msgctxt "lecture.adoc:389"
+#: lecture.adoc:383
 msgid "[source,java]"
 msgstr "[source,java]"
 
-#: lecture.adoc:397
-msgctxt "lecture.adoc:397"
+#: lecture.adoc:391
 msgid ""
 "----\n"
 "  private <T> void configure(T t) throws ... {\n"
@@ -929,23 +909,21 @@ msgstr ""
 "  }\n"
 "----"
 
-#: lecture.adoc:399
-msgctxt "lecture.adoc:399"
+#: lecture.adoc:393
 msgid "== Как находится подходящая имплементация"
-msgstr "== How is the appropriate implementation found?"
+msgstr "== How the appropriate implementation is found"
 
-#: lecture.adoc:416
-msgctxt "lecture.adoc:416"
+#: lecture.adoc:410
 msgid ""
 "[source,java]\n"
 "----\n"
 "private <T> Class<? extends T> resolveImpl(Class<? extends T> type){\n"
 "  if (type.isInterface()) {\n"
-"    Set<Class<? extends T>> classes = \n"
+"    Set<Class<? extends T>> classes =\n"
 "                         scanner.getSubTypesOf((Class<T>) type);\n"
 "    if (classes.size() != 1) {\n"
 "      throw new RuntimeException(\n"
-"         \"0 or more than one implementation found for type \" \n"
+"         \"0 or more than one implementation found for type \"\n"
 "         + type + \" please update your config\");\n"
 "    }\n"
 "    type = classes.iterator().next();\n"
@@ -958,11 +936,11 @@ msgstr ""
 "----\n"
 "private <T> Class<? extends T> resolveImpl(Class<? extends T> type){\n"
 "  if (type.isInterface()) {\n"
-"    Set<Class<? extends T>> classes = \n"
+"    Set<Class<? extends T>> classes =\n"
 "                         scanner.getSubTypesOf((Class<T>) type);\n"
 "    if (classes.size() != 1) {\n"
 "      throw new RuntimeException(\n"
-"         \"0 or more than one implementation found for type \" \n"
+"         \"0 or more than one implementation found for type \"\n"
 "         + type + \" please update your config\");\n"
 "    }\n"
 "    type = classes.iterator().next();\n"
@@ -971,11 +949,11 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:418
+#: lecture.adoc:412
 msgid "== Ищем конфигураторы автоматически!"
 msgstr "== Let's look for configurators automatically!"
 
-#: lecture.adoc:437
+#: lecture.adoc:431
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -1015,11 +993,11 @@ msgstr ""
 "....//to be continued\n"
 "----"
 
-#: lecture.adoc:439
+#: lecture.adoc:433
 msgid "== Больше конфигураторов!"
 msgstr "== More configurators!"
 
-#: lecture.adoc:447
+#: lecture.adoc:441
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -1037,16 +1015,16 @@ msgstr ""
 "    int max();\n"
 "}"
 
-#: lecture.adoc:449
+#: lecture.adoc:443
 msgid "----"
 msgstr "----"
 
-#: lecture.adoc:473
+#: lecture.adoc:467
 msgid ""
 "== InjectRandomIntObjectConfigurator\n"
 "[source,java]\n"
 "----\n"
-"public class InjectRandomIntObjectConfigurator \n"
+"public class InjectRandomIntObjectConfigurator\n"
 "                                 implements ObjectConfigurator {\n"
 "  @Override\n"
 "  public void configure(Object t) throws IllegalAccessException {\n"
@@ -1069,7 +1047,7 @@ msgstr ""
 "== InjectRandomIntObjectConfigurator\n"
 "[source,java]\n"
 "----\n"
-"public class InjectRandomIntObjectConfigurator \n"
+"public class InjectRandomIntObjectConfigurator\n"
 "                                 implements ObjectConfigurator {\n"
 "  @Override\n"
 "  public void configure(Object t) throws IllegalAccessException {\n"
@@ -1089,11 +1067,12 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:475
+#: lecture.adoc:469
 msgid "== Итак, первые шаги:"
 msgstr "== So, the first steps:"
 
-#: lecture.adoc:485
+#: lecture.adoc:479
+msgctxt "lecture.adoc:479"
 msgid ""
 "[graphviz]\n"
 "----\n"
@@ -1101,9 +1080,9 @@ msgid ""
 "graph [ dpi = 180 ];\n"
 "rankdir=\"LR\";\n"
 "node[shape=box];\n"
-"Создание -> конфигуратор1;\n"
+"Creation -> configurator1;\n"
 "subgraph cluster_R {\n"
-"label = \"Конфигурация\";"
+"label = \"Configuration\";"
 msgstr ""
 "[graphviz]\n"
 "----\n"
@@ -1115,22 +1094,22 @@ msgstr ""
 "subgraph cluster_R {\n"
 "label = \"Configuration\";"
 
-#: lecture.adoc:488
-msgctxt "lecture.adoc:488"
+#: lecture.adoc:482
+msgctxt "lecture.adoc:482"
 msgid ""
-"    конфигуратор3 -> конфигуратор2 -> конфигуратор1 [dir=\"back\"];\n"
-"{rank=same конфигуратор1 конфигуратор2 конфигуратор3}"
+"    configurator3 -> configurator2 -> configurator1 [dir=\"back\"];\n"
+"{rank=same configurator1 configurator2 configurator3}"
 msgstr ""
 "    configurator3 -> configurator2 -> configurator1 [dir=\"back\"];\n"
 "{rank=same configurator1 configurator2 configurator3}"
 
-#: lecture.adoc:490
-msgctxt "lecture.adoc:490"
-msgid "} "
-msgstr "} "
+#: lecture.adoc:484
+msgctxt "lecture.adoc:484"
+msgid "}"
+msgstr "}"
 
-#: lecture.adoc:493
-msgctxt "lecture.adoc:493"
+#: lecture.adoc:487
+msgctxt "lecture.adoc:487"
 msgid ""
 "}\n"
 "----"
@@ -1138,11 +1117,11 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:495
+#: lecture.adoc:489
 msgid "== Инициализация объекта"
 msgstr "== Object Initialization"
 
-#: lecture.adoc:497
+#: lecture.adoc:491
 msgid ""
 "* Почему конструктор не годится для действий, включающих в себя "
 "инъектированные объекты?"
@@ -1150,7 +1129,7 @@ msgstr ""
 "* Why is the constructor not suitable for actions that require the injected "
 "values?"
 
-#: lecture.adoc:500
+#: lecture.adoc:494
 msgid ""
 "[.fragment]\n"
 "* Инъекция может происходить после конструктора. Поэтому нужно специальное "
@@ -1160,11 +1139,11 @@ msgstr ""
 "* Injection may occur after constructor. Therefore, you need a special "
 "action that is called after constructor _and_ injection!"
 
-#: lecture.adoc:502
+#: lecture.adoc:496
 msgid "== PostConstruct"
 msgstr "== PostConstruct"
 
-#: lecture.adoc:510
+#: lecture.adoc:504
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -1182,7 +1161,7 @@ msgstr ""
 "  @InjectRandomInt(min = 1, max = 3)\n"
 "  private int repeat;"
 
-#: lecture.adoc:520
+#: lecture.adoc:514
 msgid ""
 "  @PostConstruct\n"
 "  public void init() {\n"
@@ -1204,11 +1183,11 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:522
+#: lecture.adoc:516
 msgid "== Продолжаем дописывать createObject"
 msgstr "== Let's continue to implement `createObject`"
 
-#: lecture.adoc:533
+#: lecture.adoc:527
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -1232,7 +1211,7 @@ msgstr ""
 "  ....\n"
 "}"
 
-#: lecture.adoc:543
+#: lecture.adoc:537
 msgid ""
 "private <T> void invokeInitMethods(Class<? extends T> type, T t)\n"
 "                                                      throws ... {\n"
@@ -1254,11 +1233,12 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:545
+#: lecture.adoc:539
 msgid "== Последовательность действий"
 msgstr "== Sequence of actions"
 
-#: lecture.adoc:555
+#: lecture.adoc:549
+msgctxt "lecture.adoc:549"
 msgid ""
 "[graphviz]\n"
 "----\n"
@@ -1266,9 +1246,9 @@ msgid ""
 "graph [ dpi = 180 ];\n"
 "rankdir=\"LR\";\n"
 "node[shape=box];\n"
-"Создание -> конфигуратор1;\n"
+"Creation -> configurator1;\n"
 "subgraph cluster_R {\n"
-"label = \"Конфигурация\";"
+"label = \"Configuration\";"
 msgstr ""
 "[graphviz]\n"
 "----\n"
@@ -1276,31 +1256,31 @@ msgstr ""
 "graph [ dpi = 180 ];\n"
 "rankdir=\"LR\";\n"
 "node[shape=box];\n"
-"Instantiation -> configurator1;\n"
+"Creation -> configurator1;\n"
 "subgraph cluster_R {\n"
 "label = \"Configuration\";"
 
-#: lecture.adoc:558
-msgctxt "lecture.adoc:558"
+#: lecture.adoc:552
+msgctxt "lecture.adoc:552"
 msgid ""
-"    конфигуратор3 -> конфигуратор2 -> конфигуратор1 [dir=\"back\"];\n"
-"{rank=same конфигуратор1 конфигуратор2 конфигуратор3}"
+"    configurator3 -> configurator2 -> configurator1 [dir=\"back\"];\n"
+"{rank=same configurator1 configurator2 configurator3}"
 msgstr ""
 "    configurator3 -> configurator2 -> configurator1 [dir=\"back\"];\n"
 "{rank=same configurator1 configurator2 configurator3}"
 
-#: lecture.adoc:560
-msgctxt "lecture.adoc:560"
-msgid "} "
-msgstr "} "
+#: lecture.adoc:554
+msgctxt "lecture.adoc:554"
+msgid "}"
+msgstr "}"
 
-#: lecture.adoc:562
-msgctxt "lecture.adoc:562"
-msgid "конфигуратор3 -> postConstruct"
+#: lecture.adoc:556
+msgctxt "lecture.adoc:556"
+msgid "configurator3 -> postConstruct"
 msgstr "configurator3 -> postConstruct"
 
-#: lecture.adoc:565
-msgctxt "lecture.adoc:565"
+#: lecture.adoc:559
+msgctxt "lecture.adoc:559"
 msgid ""
 "}\n"
 "----"
@@ -1308,11 +1288,11 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:567
+#: lecture.adoc:561
 msgid "== Когда нужно модифицировать действие метода"
 msgstr "== Sometimes we need to modify the action of the method"
 
-#: lecture.adoc:574
+#: lecture.adoc:568
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -1328,7 +1308,7 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:581
+#: lecture.adoc:575
 msgid ""
 "[source,text]\n"
 "----\n"
@@ -1344,11 +1324,11 @@ msgstr ""
 "Time: 107100ns]]]\n"
 "----"
 
-#: lecture.adoc:583
+#: lecture.adoc:577
 msgid "== Прокси-объект"
 msgstr "== Proxy object"
 
-#: lecture.adoc:590
+#: lecture.adoc:584
 msgid ""
 "[graphviz]\n"
 "----\n"
@@ -1364,11 +1344,11 @@ msgstr ""
 "  compound=true;\n"
 "  rankdir=\"LR\";"
 
-#: lecture.adoc:592
+#: lecture.adoc:586
 msgid "  splines=\"line\";"
 msgstr "  splines=\"line\";"
 
-#: lecture.adoc:596
+#: lecture.adoc:590
 msgid ""
 "  caller [shape=\"rectangle\", style=rounded];\n"
 "  caller -> inv[lhead=cluster0;label=\"       \"];\n"
@@ -1378,11 +1358,11 @@ msgstr ""
 "  caller -> inv[lhead=cluster0;label=\"       \"];\n"
 "  caller -> inv[arrowhead=none];"
 
-#: lecture.adoc:599
+#: lecture.adoc:593
 msgid "  subgraph cluster0 {"
 msgstr "  subgraph cluster0 {"
 
-#: lecture.adoc:602
+#: lecture.adoc:596
 msgid ""
 "    inv[style=invis,shape=point];\n"
 "    target[shape=\"rectangle\", style=\"rounded\";]"
@@ -1390,7 +1370,7 @@ msgstr ""
 "    inv[style=invis,shape=point];\n"
 "    target[shape=\"rectangle\", style=\"rounded\";]"
 
-#: lecture.adoc:605
+#: lecture.adoc:599
 msgid ""
 "    label=\"proxy\";\n"
 "    style=\"dashed,rounded\";"
@@ -1398,7 +1378,7 @@ msgstr ""
 "    label=\"proxy\";\n"
 "    style=\"dashed,rounded\";"
 
-#: lecture.adoc:610
+#: lecture.adoc:604
 msgid ""
 "    inv -> target[style=dashed;];\n"
 "  }\n"
@@ -1410,15 +1390,15 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:612
+#: lecture.adoc:606
 msgid "== BenchmarkProxyConfigurator"
 msgstr "== BenchmarkProxyConfigurator"
 
-#: lecture.adoc:634
+#: lecture.adoc:628
 msgid ""
 "[source,java]\n"
 "----\n"
-"public class BenchmarkProxyConfigurator \n"
+"public class BenchmarkProxyConfigurator\n"
 "                                     implements ProxyConfigurator {\n"
 "  @Override\n"
 "  public <T> T wrapWithPoxy(T t, Class<? extends T> type) {\n"
@@ -1427,7 +1407,7 @@ msgid ""
 "             method.isAnnotationPresent(Benchmark.class)).isEmpty();\n"
 "    if (isProxyNeeded) {\n"
 "      return (T) Proxy.newProxyInstance(type.getClassLoader(),\n"
-"          type.getInterfaces(), \n"
+"          type.getInterfaces(),\n"
 "          (proxy, method, args) -> {\n"
 "            Method classMethod = type.getMethod(method.getName(),\n"
 "                                method.getParameterTypes());\n"
@@ -1440,7 +1420,7 @@ msgid ""
 msgstr ""
 "[source,java]\n"
 "----\n"
-"public class BenchmarkProxyConfigurator \n"
+"public class BenchmarkProxyConfigurator\n"
 "                                     implements ProxyConfigurator {\n"
 "  @Override\n"
 "  public <T> T wrapWithPoxy(T t, Class<? extends T> type) {\n"
@@ -1449,7 +1429,7 @@ msgstr ""
 "             method.isAnnotationPresent(Benchmark.class)).isEmpty();\n"
 "    if (isProxyNeeded) {\n"
 "      return (T) Proxy.newProxyInstance(type.getClassLoader(),\n"
-"          type.getInterfaces(), \n"
+"          type.getInterfaces(),\n"
 "          (proxy, method, args) -> {\n"
 "            Method classMethod = type.getMethod(method.getName(),\n"
 "                                method.getParameterTypes());\n"
@@ -1460,15 +1440,15 @@ msgstr ""
 "}}\n"
 "----"
 
-#: lecture.adoc:636
+#: lecture.adoc:630
 msgid "== Proxied method invocation"
 msgstr "== Proxied method invocation"
 
-#: lecture.adoc:654
+#: lecture.adoc:648
 msgid ""
 "[source,java]\n"
 "----\n"
-"private Object invoke(Object t, Class type, Method method, \n"
+"private Object invoke(Object t, Class type, Method method,\n"
 "            Object[] args, Method classMethod) throws ... {\n"
 "  if (classMethod.isAnnotationPresent(Benchmark.class)\n"
 "        || type.isAnnotationPresent(Benchmark.class)) {\n"
@@ -1486,7 +1466,7 @@ msgid ""
 msgstr ""
 "[source,java]\n"
 "----\n"
-"private Object invoke(Object t, Class type, Method method, \n"
+"private Object invoke(Object t, Class type, Method method,\n"
 "            Object[] args, Method classMethod) throws ... {\n"
 "  if (classMethod.isAnnotationPresent(Benchmark.class)\n"
 "        || type.isAnnotationPresent(Benchmark.class)) {\n"
@@ -1502,11 +1482,12 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:656
+#: lecture.adoc:650
 msgid "== {zsp}Последовательность действий (окончательная картина){zsp}"
 msgstr "== Sequence of actions (final picture)"
 
-#: lecture.adoc:667
+#: lecture.adoc:661
+msgctxt "lecture.adoc:661"
 msgid ""
 "[graphviz]\n"
 "----\n"
@@ -1514,9 +1495,9 @@ msgid ""
 "graph [ dpi = 180 ];\n"
 "rankdir=\"LR\";\n"
 "node[shape=box];\n"
-"Создание -> конфигуратор1;\n"
+"Creation -> configurator1;\n"
 "subgraph cluster_R {\n"
-"label = \"Конфигурация\";"
+"label = \"Configuration\";"
 msgstr ""
 "[graphviz]\n"
 "----\n"
@@ -1524,61 +1505,61 @@ msgstr ""
 "graph [ dpi = 180 ];\n"
 "rankdir=\"LR\";\n"
 "node[shape=box];\n"
-"Create -> configurator1;\n"
+"Creation -> configurator1;\n"
 "subgraph cluster_R {\n"
 "label = \"Configuration\";"
 
-#: lecture.adoc:670
-msgctxt "lecture.adoc:670"
+#: lecture.adoc:664
+msgctxt "lecture.adoc:664"
 msgid ""
-"    конфигуратор3 -> конфигуратор2 -> конфигуратор1 [dir=\"back\"];\n"
-"{rank=same конфигуратор1 конфигуратор2 конфигуратор3}"
+"    configurator3 -> configurator2 -> configurator1 [dir=\"back\"];\n"
+"{rank=same configurator1 configurator2 configurator3}"
 msgstr ""
 "    configurator3 -> configurator2 -> configurator1 [dir=\"back\"];\n"
 "{rank=same configurator1 configurator2 configurator3}"
 
-#: lecture.adoc:672
-msgctxt "lecture.adoc:672"
-msgid "} "
-msgstr "} "
+#: lecture.adoc:666
+msgctxt "lecture.adoc:666"
+msgid "}"
+msgstr "}"
 
-#: lecture.adoc:674
-msgctxt "lecture.adoc:674"
-msgid "конфигуратор3 -> postConstruct"
+#: lecture.adoc:668
+msgctxt "lecture.adoc:668"
+msgid "configurator3 -> postConstruct"
 msgstr "configurator3 -> postConstruct"
 
-#: lecture.adoc:677
+#: lecture.adoc:671
 msgid ""
 "subgraph cluster_S {\n"
-"label = \"Проксирование\";"
+"label = \"Proxying\";"
 msgstr ""
 "subgraph cluster_S {\n"
 "label = \"Proxying\";"
 
+#: lecture.adoc:674
+msgid ""
+"    proxyConfigurator2 -> proxyConfigurator1  [dir=\"back\"];\n"
+"{rank=same proxyConfigurator2 proxyConfigurator1}"
+msgstr ""
+"    proxyConfigurator2 -> proxyConfigurator1  [dir=\"back\"];\n"
+"{rank=same proxyConfigurator2 proxyConfigurator1}"
+
+#: lecture.adoc:676
+msgctxt "lecture.adoc:676"
+msgid "}"
+msgstr "}"
+
 #: lecture.adoc:680
 msgid ""
-"    проксиконфигуратор2 -> проксиконфигуратор1  [dir=\"back\"];\n"
-"{rank=same проксиконфигуратор2 проксиконфигуратор1}"
-msgstr ""
-"    proxyconfigurator2 -> proxyconfigurator1  [dir=\"back\"];\n"
-"{rank=same proxyconfigurator2 proxyconfigurator1}"
-
-#: lecture.adoc:682
-msgctxt "lecture.adoc:682"
-msgid "} "
-msgstr "} "
-
-#: lecture.adoc:686
-msgid ""
-"postConstruct -> проксиконфигуратор1\n"
+"postConstruct -> proxyConfigurator1\n"
 "}\n"
 "----"
 msgstr ""
-"postConstruct -> proxyconfigurator1\n"
+"postConstruct -> proxyConfigurator1\n"
 "}\n"
 "----"
 
-#: lecture.adoc:694
+#: lecture.adoc:688
 msgid ""
 "== Промежуточные выводы\n"
 "* DI-контейнер реализует следующие этапы «настройки» объектов:\n"
@@ -1598,7 +1579,7 @@ msgstr ""
 "* DI pattern repeats itself: many DI container parts are convenient to "
 "configure via DI!"
 
-#: lecture.adoc:700
+#: lecture.adoc:694
 msgid ""
 "[%notitle]\n"
 "== Spring Framework"
@@ -1606,23 +1587,23 @@ msgstr ""
 "[%notitle]\n"
 "== Spring Framework"
 
-#: lecture.adoc:704
+#: lecture.adoc:698
 msgid "image::springframework.png[{image-80-width}]"
 msgstr "image::springframework.png[{image-80-width}]"
 
-#: lecture.adoc:706
+#: lecture.adoc:700
 msgid ""
 "_\"Perhaps one of the hardest parts of explaining Spring is classifying "
-"exactly what it is\"_ -- Pro Spring 5, 5th ed., p. 1 "
+"exactly what it is\"_ -- Pro Spring 5, 5th ed., p. 1"
 msgstr ""
 "_\"Perhaps one of the hardest parts of explaining Spring is classifying "
-"exactly what it is\"_ -- Pro Spring 5, 5th ed., p. 1 "
+"exactly what it is\"_ -- Pro Spring 5, 5th ed., p. 1"
 
-#: lecture.adoc:708
+#: lecture.adoc:702
 msgid "== Spring Framework"
 msgstr "== Spring Framework"
 
-#: lecture.adoc:714
+#: lecture.adoc:708
 msgid ""
 "* DI\n"
 "* AOP\n"
@@ -1636,12 +1617,12 @@ msgstr ""
 "* Integration with a huge number of technologies\n"
 "* Very mature (and continuing to actively develop)"
 
-#: lecture.adoc:716
-msgctxt "lecture.adoc:716"
+#: lecture.adoc:710
+msgctxt "lecture.adoc:710"
 msgid "== Переписываем наш пример с «самодельного» фреймворка на Spring"
-msgstr "== Rewrite our example from a \"homemade\" framework to Spring"
+msgstr "== Rewriting our example from a \"homemade\" framework to Spring"
 
-#: lecture.adoc:728
+#: lecture.adoc:722
 msgid ""
 "Было:\n"
 "[source,java]\n"
@@ -1667,12 +1648,12 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:730
-msgctxt "lecture.adoc:730"
+#: lecture.adoc:724
+msgctxt "lecture.adoc:724"
 msgid "== Переписываем наш пример с «самодельного» фреймворка на Spring"
-msgstr "== Rewrite our example from a \"homemade\" framework to Spring"
+msgstr "== Rewriting our example from a \"homemade\" framework to Spring"
 
-#: lecture.adoc:744
+#: lecture.adoc:738
 msgid ""
 "Стало:\n"
 "[source,java]\n"
@@ -1680,7 +1661,7 @@ msgid ""
 "@ComponentScan(\"edu.phystech.robotlecturer\")\n"
 "public class Main {\n"
 "  public static void main(String[] args) {\n"
-"    ApplicationContext ctx = \n"
+"    ApplicationContext ctx =\n"
 "      new AnnotationConfigApplicationContext(Main.class);\n"
 "    RobotLecturer lecturer = ctx.getBean(RobotLecturer.class);\n"
 "    lecturer.lecture();\n"
@@ -1694,7 +1675,7 @@ msgstr ""
 "@ComponentScan(\"edu.phystech.robotlecturer\")\n"
 "public class Main {\n"
 "  public static void main(String[] args) {\n"
-"    ApplicationContext ctx = \n"
+"    ApplicationContext ctx =\n"
 "      new AnnotationConfigApplicationContext(Main.class);\n"
 "    RobotLecturer lecturer = ctx.getBean(RobotLecturer.class);\n"
 "    lecturer.lecture();\n"
@@ -1702,63 +1683,63 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:746
+#: lecture.adoc:740
 msgid "== Spring Beans"
 msgstr "== Spring Beans"
 
-#: lecture.adoc:754
+#: lecture.adoc:748
 msgid ""
-"* В нашем примере -- \n"
-"** `RobotLecturer`, \n"
-"** `FirstLecture`, \n"
-"** `SpeakerImpl`, \n"
+"* В нашем примере --\n"
+"** `RobotLecturer`,\n"
+"** `FirstLecture`,\n"
+"** `SpeakerImpl`,\n"
 "** `SlideShowImpl`.\n"
 "* _Spring beans_ -- это переиспользуемые программные компоненты.\n"
 "* Годится любой класс, как наш, так и из сторонней библиотеки."
 msgstr ""
-"* In our example -- \n"
-"** `RobotLecturer`, \n"
-"** `FirstLecture`, \n"
-"** `SpeakerImpl`, \n"
+"* In our example --\n"
+"** `RobotLecturer`,\n"
+"** `FirstLecture`,\n"
+"** `SpeakerImpl`,\n"
 "** `SlideShowImpl`.\n"
 "* _Spring beans_ are reusable software components.\n"
-"* Any class, both ours and those from a third-party library, is suitable."
+"* Any class will do, whether our own or from a third-party library."
 
-#: lecture.adoc:756
+#: lecture.adoc:750
 msgid "== Способы конфигурации Spring"
 msgstr "== Spring configuration methods"
 
-#: lecture.adoc:763
+#: lecture.adoc:757
 msgid ""
 "* Разновидности конфигураций Spring:\n"
 "** Annotation-based\n"
 "** XML-based\n"
 "** Groovy-based\n"
 "* Мы будем рассматривать только annotation-based, как наиболее употребимую в "
-"настоящее время и практичную. \n"
+"настоящее время и практичную.\n"
 "* В огромном количестве тьюториалов (и проектов) ещё встречается XML-"
 "конфигурация."
 msgstr ""
-"* Varieties of Spring configurations:\n"
+"* Kinds of Spring configuration:\n"
 "** Annotation-based\n"
 "** XML-based\n"
 "** Groovy-based\n"
-"* We will consider only annotation-based, as the most currently used and "
-"practical. \n"
-"* A huge number of tutorials (and projects) still have XML configuration."
+"* We will consider only annotation-based, as the most widely used and "
+"practical one today.\n"
+"* A huge number of tutorials (and projects) still use XML configuration."
 
-#: lecture.adoc:765
+#: lecture.adoc:759
 msgid "== Как определять бины"
 msgstr "== How to define beans"
 
-#: lecture.adoc:773
+#: lecture.adoc:767
 msgid ""
 "* Classpath Scanning: ищем проаннотированные классы в заданных пакетах.\n"
 "** @Component\n"
 "*** @Service\n"
 "*** @Controller\n"
 "*** @Repository\n"
-"* Фабричные методы \n"
+"* Фабричные методы\n"
 "** @Configuration -> @Bean"
 msgstr ""
 "* Classpath Scanning: looks for annotated classes in the given packages.\n"
@@ -1766,14 +1747,14 @@ msgstr ""
 "*** @Service\n"
 "*** @Controller\n"
 "*** @Repository\n"
-"* Factory methods \n"
+"* Factory methods\n"
 "** @Configuration -> @Bean"
 
-#: lecture.adoc:775
+#: lecture.adoc:769
 msgid "== Classpath scanning"
 msgstr "== Classpath scanning"
 
-#: lecture.adoc:780
+#: lecture.adoc:774
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -1785,52 +1766,52 @@ msgstr ""
 "@ComponentScan(\"edu.phystech.robotlecturer\")\n"
 "----"
 
-#: lecture.adoc:782
+#: lecture.adoc:776
 msgid "Атрибуты аннотации:"
 msgstr "Annotation attributes:"
 
-#: lecture.adoc:787
+#: lecture.adoc:781
 msgid ""
 "* `String[] basePackages` -- базовые пакеты для сканирования в поисках "
 "аннотированных компонент.\n"
 "* `Class<?>[] basePackageClasses` -- как типобезопасная альтернатива, можно "
 "указать классы. Пакеты каждого из указанных классов будут просканированы.\n"
-"* Плюсы: удобно. \n"
+"* Плюсы: удобно.\n"
 "* Минусы: классы должны быть проаннторированы как `@Component`, `@Service` и "
 "т. п., что не всегда возможно для сторонних библиотек."
 msgstr ""
-"* `String[] basePackages` -- base packages for scanning for annotated "
+"* `String[] basePackages` -- base packages to scan for annotated "
 "components.\n"
 "* `Class<?>[] basePackageClasses` -- as a type-safe alternative, you can "
-"specify classes. Packages for each of these classes will be scanned.\n"
-"* Pros: convenient. \n"
+"specify classes. The package of each specified class will be scanned.\n"
+"* Pros: convenient.\n"
 "* Cons: classes must be annotated with `@Component`, `@Service` etc., which "
-"is not always possible for third-party code."
+"is not always possible for third-party libraries."
 
-#: lecture.adoc:789
+#: lecture.adoc:783
 msgid "== `@Configuration` class"
 msgstr "== `@Configuration` class"
 
-#: lecture.adoc:791
+#: lecture.adoc:785
 msgid ""
 "* Класс конфигурации должен быть либо явно указан через конструктор "
 "`AnnotationConfigApplicationContext`, либо доступен через сканирование "
-"пакетов (тогда нужно аннотировать класс как `@Configuration`). "
+"пакетов (тогда нужно аннотировать класс как `@Configuration`)."
 msgstr ""
-"* The configuration class must either be explicitly specified through the "
-"'AnnotationConfigApplicationContext' constructor or accessible through "
-"package scanning (in which case the class should be annotated as "
-"'@Configuration'). "
+"* The configuration class must either be explicitly passed to the "
+"`AnnotationConfigApplicationContext` constructor or be discoverable via "
+"package scanning (in which case the class must be annotated with "
+"`@Configuration`)."
 
-#: lecture.adoc:793
+#: lecture.adoc:787
 msgid "* Чтобы прописывать в классе бины, надо пользоваться `@Bean`."
 msgstr "* In order to define beans, you need to use `@Bean` annotation."
 
-#: lecture.adoc:795
+#: lecture.adoc:789
 msgid "== `@Configuration` class -- пример"
 msgstr "== `@Configuration` class example"
 
-#: lecture.adoc:800
+#: lecture.adoc:794
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -1842,13 +1823,13 @@ msgstr ""
 "@Configuration\n"
 "public class AppConfig{"
 
-#: lecture.adoc:808
+#: lecture.adoc:802
 msgid ""
 "  @Bean\n"
 "  @Scope(BeanDefinition.SCOPE_PROTOTYPE)\n"
 "  public Color randomColor(){\n"
 "    ThreadLocalRandom random = ThreadLocalRandom.current();\n"
-"    return new Color(random.nextInt(256), \n"
+"    return new Color(random.nextInt(256),\n"
 "                random.nextInt(256), random.nextInt(256));\n"
 "  }"
 msgstr ""
@@ -1856,11 +1837,11 @@ msgstr ""
 "  @Scope(BeanDefinition.SCOPE_PROTOTYPE)\n"
 "  public Color randomColor(){\n"
 "    ThreadLocalRandom random = ThreadLocalRandom.current();\n"
-"    return new Color(random.nextInt(256), \n"
+"    return new Color(random.nextInt(256),\n"
 "                random.nextInt(256), random.nextInt(256));\n"
 "  }"
 
-#: lecture.adoc:812
+#: lecture.adoc:806
 msgid ""
 "  ...\n"
 "}\n"
@@ -1870,11 +1851,11 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:816
+#: lecture.adoc:810
 msgid "== Bean scope"
 msgstr "== Bean scope"
 
-#: lecture.adoc:820
+#: lecture.adoc:814
 msgid ""
 "* `SCOPE_SINGLETON` -- по умолчанию. Создаётся один при первом запросе и "
 "всюду впрыскивается единственный экземпляр.\n"
@@ -1886,11 +1867,11 @@ msgstr ""
 "* `SCOPE_PROTOTYPE` -- a new instance is created with each request.\n"
 "* There are many others, and you can create your own."
 
-#: lecture.adoc:822
+#: lecture.adoc:816
 msgid "== @Lazy"
 msgstr "== @Lazy"
 
-#: lecture.adoc:824
+#: lecture.adoc:818
 msgid ""
 "* По умолчанию все синглетоны создаются при поднятии контейнера (чтобы fail "
 "fast, и чтобы избежать задержек при работе приложения)."
@@ -1898,7 +1879,7 @@ msgstr ""
 "* By default, all singletons are created when the container is started (to "
 "fail fast, and to avoid delays when the application is running)."
 
-#: lecture.adoc:826
+#: lecture.adoc:820
 msgid ""
 "* Для конкретного бина это поведение можно изменить при помощи аннотации "
 "`@Lazy` (см. документацию)."
@@ -1906,18 +1887,18 @@ msgstr ""
 "* For a specific bean, this behavior can be changed using the `@Lazy` "
 "annotation (see documentation)."
 
-#: lecture.adoc:828
+#: lecture.adoc:822
 msgid ""
 "* Ленивая инициализация -- не такая хорошая идея, как кажется на первый "
 "взгляд."
 msgstr ""
 "* Lazy initialization is not as good an idea as it seems at first glance."
 
-#: lecture.adoc:830
+#: lecture.adoc:824
 msgid "== Bean name"
 msgstr "== Bean name"
 
-#: lecture.adoc:834
+#: lecture.adoc:828
 msgid ""
 "* Каждый бин получает имя (id).\n"
 "* По умолчанию, имя вычисляется из имени класса (`SpeakerImpl` -> "
@@ -1933,11 +1914,11 @@ msgstr ""
 "parameter for `@Component` and other annotations (for example: "
 "`@Service(\"bestSpeaker\")`)."
 
-#: lecture.adoc:837
+#: lecture.adoc:831
 msgid "== Виды injection («впрыскивания»)"
 msgstr "== Types of injection"
 
-#: lecture.adoc:842
+#: lecture.adoc:836
 msgid ""
 "* Constructor\n"
 "* Setter\n"
@@ -1949,11 +1930,11 @@ msgstr ""
 "* Field\n"
 "* Lookup method"
 
-#: lecture.adoc:844
+#: lecture.adoc:838
 msgid "== Constructor injection"
 msgstr "== Constructor injection"
 
-#: lecture.adoc:855
+#: lecture.adoc:849
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -1977,21 +1958,21 @@ msgstr ""
 "    private final SlideShow slideShow;\n"
 "----"
 
-#: lecture.adoc:859
+#: lecture.adoc:853
 msgid ""
-"* Внешне может быть незаметен (особенно с Lombok). \n"
-"* Хорош для создания иммутабельных объектов. \n"
+"* Внешне может быть незаметен (особенно с Lombok).\n"
+"* Хорош для создания иммутабельных объектов.\n"
 "* Много параметров конструктора? -- А точно столько надо?"
 msgstr ""
-"* Can be invisible at the first glance (especially with Lombok). \n"
-"* Good for creating immutable objects. \n"
-"* A lot of parameters in constructor? -- Do you really need that many?"
+"* Can be inconspicuous (especially with Lombok).\n"
+"* Good for creating immutable objects.\n"
+"* Too many constructor parameters? -- Do you really need that many?"
 
-#: lecture.adoc:862
+#: lecture.adoc:856
 msgid "== Setter injection"
 msgstr "== Setter injection"
 
-#: lecture.adoc:871
+#: lecture.adoc:865
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -2011,7 +1992,7 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:873
+#: lecture.adoc:867
 msgid ""
 "* Хорош в ситуации, когда компонента сама себе способна предоставить "
 "зависимость \"по умолчанию\"."
@@ -2019,11 +2000,11 @@ msgstr ""
 "* Good in a situation where the component itself is able to provide a "
 "\"default\" dependency."
 
-#: lecture.adoc:875
+#: lecture.adoc:869
 msgid "== Field injection"
 msgstr "== Field injection"
 
-#: lecture.adoc:889
+#: lecture.adoc:883
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -2051,28 +2032,28 @@ msgstr ""
 "    private SlideShow slideShow;\n"
 "----"
 
-#: lecture.adoc:892
+#: lecture.adoc:886
 msgid ""
 "* Не плодит в классе сеттеры и конструкторы, но в целом сильно связывает код "
-"и считается не очень удачной практикой. \n"
+"и считается не очень удачной практикой.\n"
 "* Хотя, в классах тестов -- это ровно то, что нужно."
 msgstr ""
-"* Does not multiply setters and constructors in the class, but in general it "
-"strongly binds the code and is considered to be not a very good practice. \n"
-"* Although, in test classes this is exactly what is needed."
+"* Does not clutter the class with setters and constructors, but in general "
+"it tightly couples the code and is considered not a very good practice.\n"
+"* However, in test classes this is exactly what is needed."
 
-#: lecture.adoc:895
-msgctxt "lecture.adoc:895"
+#: lecture.adoc:889
+msgctxt "lecture.adoc:889"
 msgid "== Lookup method injection"
 msgstr "== Lookup method injection"
 
-#: lecture.adoc:897
+#: lecture.adoc:891
 msgid "Проблема бинов с разным жизненным циклом: `SCOPE_PROTOTYPE` не спасает."
 msgstr ""
 "The problem of beans with different life cycles: `SCOPE_PROTOTYPE` won't "
 "work."
 
-#: lecture.adoc:903
+#: lecture.adoc:897
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -2085,23 +2066,23 @@ msgstr ""
 "@Component\n"
 "@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)\n"
 "public class Bar {...}"
+
+#: lecture.adoc:902
+msgid ""
+"@Component\n"
+"public class Foo {\n"
+"    @Autowired\n"
+"    private Bar bar;"
+msgstr ""
+"@Component\n"
+"public class Foo {\n"
+"    @Autowired\n"
+"    private Bar bar;"
 
 #: lecture.adoc:908
 msgid ""
-"@Component\n"
-"public class Foo {\n"
-"    @Autowired\n"
-"    private Bar bar;"
-msgstr ""
-"@Component\n"
-"public class Foo {\n"
-"    @Autowired\n"
-"    private Bar bar;"
-
-#: lecture.adoc:914
-msgid ""
 "    public  void bar(){\n"
-"        //заинжектированный экземпляр bar всегда один и тот же \n"
+"        //заинжектированный экземпляр bar всегда один и тот же\n"
 "    }\n"
 "}\n"
 "----"
@@ -2112,12 +2093,12 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:916
-msgctxt "lecture.adoc:916"
+#: lecture.adoc:910
+msgctxt "lecture.adoc:910"
 msgid "== Lookup method injection"
 msgstr "== Lookup method injection"
 
-#: lecture.adoc:923
+#: lecture.adoc:917
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -2133,23 +2114,23 @@ msgstr ""
 "    @Lookup\n"
 "    abstract Bar getBar();"
 
-#: lecture.adoc:930
+#: lecture.adoc:924
 msgid ""
 "    public  void bar(){\n"
 "        Bar b = getBar();\n"
-"        //теперь в b будет всякий раз новое (ну или одно и то же, \n"
+"        //теперь в b будет всякий раз новое (ну или одно и то же,\n"
 "        //если убрать SCOPE_PROTOTYPE, хотя где тогда смысл?)\n"
 "    }\n"
 "}"
 msgstr ""
 "    public  void bar(){\n"
 "        Bar b = getBar();\n"
-"        //now in b there will be a new object each time (well, or the same \n"
-"        //if you remove the SCOPE_PROTOTYPE, although where is the point?)\n"
+"        //now b will be a new instance each time (or the same one\n"
+"        //if you remove SCOPE_PROTOTYPE, but then what's the point?)\n"
 "    }\n"
 "}"
 
-#: lecture.adoc:936
+#: lecture.adoc:930
 msgid ""
 "Foo foo = ctx.getBean(Foo.class);\n"
 "foo.bar(); foo.bar(); ...\n"
@@ -2165,11 +2146,11 @@ msgstr ""
 "- What? do we instantiate an abstract class?! - No, we're instantiating the "
 "wrapper, actually."
 
-#: lecture.adoc:938
+#: lecture.adoc:932
 msgid "== Lookup-метод может и не быть абстрактным"
 msgstr "== Lookup method may be not abstract"
 
-#: lecture.adoc:955
+#: lecture.adoc:949
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -2205,11 +2186,11 @@ msgstr ""
 "}\n"
 "----"
 
-#: lecture.adoc:957
+#: lecture.adoc:951
 msgid "== Другой способ: `ObjectFactory` injection"
 msgstr "== Another approach: `ObjectFactory` injection"
 
-#: lecture.adoc:964
+#: lecture.adoc:958
 msgid ""
 "[source,java]\n"
 "----\n"
@@ -2225,7 +2206,7 @@ msgstr ""
 "    @Autowired\n"
 "    private ObjectFactory<Bar> barFactory;"
 
-#: lecture.adoc:970
+#: lecture.adoc:964
 msgid ""
 "    public  void bar(){\n"
 "        Bar bar = barFactory.getObject();\n"
@@ -2240,6 +2221,455 @@ msgstr ""
 "    }\n"
 "}\n"
 "----"
+
+#~ msgid ""
+#~ "Как автоматически тестировать компоненты, которые жёстко связаны со "
+#~ "своими зависимостями через статические поля/методы?"
+#~ msgstr ""
+#~ "How do I automatically test components that are hard-coded to their "
+#~ "dependencies through static fields/methods?"
+
+#~ msgid ""
+#~ "[.fragment]\n"
+#~ "-- Да никак!"
+#~ msgstr ""
+#~ "[.fragment]\n"
+#~ "- No way you can do it!"
+
+#~ msgctxt "lecture.adoc:42"
+#~ msgid "== Проблемы GoF-cинглетона"
+#~ msgstr "== GoF's Singleton problems"
+
+#~ msgid ""
+#~ "* Увеличивает Coupling\n"
+#~ "* Нарушает Single Responsibility Principle\n"
+#~ "* Невозможно нормально тестировать"
+#~ msgstr ""
+#~ "* Increases coupling\n"
+#~ "* Violates the Single Responsibility Principle\n"
+#~ "* Unable to test normally"
+
+#~ msgctxt "lecture.adoc:87"
+#~ msgid "== Фабрика"
+#~ msgstr "== Factory"
+
+#~ msgid ""
+#~ "class Injector\n"
+#~ "interface ServiceA\n"
+#~ "interface ServiceB\n"
+#~ "class ServiceAImpl\n"
+#~ "class ServiceBImpl\n"
+#~ "class Client"
+#~ msgstr ""
+#~ "class Injector\n"
+#~ "interface ServiceA\n"
+#~ "interface ServiceB\n"
+#~ "class ServiceAImpl\n"
+#~ "class ServiceBImpl\n"
+#~ "class Client"
+
+#~ msgid ""
+#~ "Client --> ServiceA\n"
+#~ "Client --> ServiceB"
+#~ msgstr ""
+#~ "Client --> ServiceA\n"
+#~ "Client --> ServiceB"
+
+#~ msgid ""
+#~ "ServiceA <|.. ServiceAImpl\n"
+#~ "ServiceB <|.. ServiceBImpl"
+#~ msgstr ""
+#~ "ServiceA <|.. ServiceAImpl\n"
+#~ "ServiceB <|.. ServiceBImpl"
+
+#~ msgid ""
+#~ "Injector .> Client: <<create>>\\n<<inject>>\n"
+#~ "Injector ..> ServiceAImpl: <<create>>\n"
+#~ "Injector ..> ServiceBImpl: <<create>>"
+#~ msgstr ""
+#~ "Injector .> Client: <<create>>\\n<<inject>>\n"
+#~ "Injector ..> ServiceAImpl: <<create>>\n"
+#~ "Injector ..> ServiceBImpl: <<create>>"
+
+#~ msgctxt "lecture.adoc:123"
+#~ msgid "== Dependency Injection"
+#~ msgstr "== Dependency Injection"
+
+#~ msgctxt "lecture.adoc:143"
+#~ msgid ""
+#~ "@enduml\n"
+#~ "----"
+#~ msgstr ""
+#~ "@enduml\n"
+#~ "----"
+
+#~ msgid ""
+#~ "* Google Guice\n"
+#~ "* JBoss Seam Framework\n"
+#~ "* PicoContainer\n"
+#~ "* *Spring*"
+#~ msgstr ""
+#~ "* Google Guice\n"
+#~ "* JBoss Seam Framework\n"
+#~ "* PicoContainer\n"
+#~ "* *Spring*"
+
+#~ msgid ""
+#~ "RobotLecturer --> Lecture\n"
+#~ "RobotLecturer --> Speaker\n"
+#~ "RobotLecturer --> SlideShow\n"
+#~ "@enduml\n"
+#~ "----    "
+#~ msgstr ""
+#~ "RobotLecturer --> Lecture\n"
+#~ "RobotLecturer --> Speaker\n"
+#~ "RobotLecturer --> SlideShow\n"
+#~ "@enduml\n"
+#~ "----    "
+
+#~ msgctxt "lecture.adoc:288"
+#~ msgid "== Лектор-робот"
+#~ msgstr "== Robot lecturer"
+
+#~ msgctxt "lecture.adoc:297"
+#~ msgid ""
+#~ "[plantuml]\n"
+#~ "----\n"
+#~ "@startuml\n"
+#~ "skinparam dpi 150 \n"
+#~ "object RobotLecturer\n"
+#~ "object Lecture\n"
+#~ "object Speaker\n"
+#~ "object SlideShow"
+#~ msgstr ""
+#~ "[plantuml]\n"
+#~ "----\n"
+#~ "@startuml\n"
+#~ "skinparam dpi 150 \n"
+#~ "object RobotLecturer\n"
+#~ "object Lecture\n"
+#~ "object Speaker\n"
+#~ "object SlideShow"
+
+#~ msgctxt "lecture.adoc:317"
+#~ msgid ""
+#~ "[source,java]\n"
+#~ "----\n"
+#~ "public class RobotLecturer {\n"
+#~ "    //«магическим» образом пусть тут появится то, что нужно!\n"
+#~ "    @InjectByType\n"
+#~ "    private Lecture lecture;\n"
+#~ "    @InjectByType\n"
+#~ "    private Speaker speaker;\n"
+#~ "    @InjectByType\n"
+#~ "    private SlideShow slideShow;\n"
+#~ "    ...\n"
+#~ "}\n"
+#~ "----"
+#~ msgstr ""
+#~ "[source,java]\n"
+#~ "----\n"
+#~ "public class RobotLecturer {\n"
+#~ "    //let what we need just magically appear here!\n"
+#~ "    @InjectByType\n"
+#~ "    private Lecture lecture;\n"
+#~ "    @InjectByType\n"
+#~ "    private Speaker speaker;\n"
+#~ "    @InjectByType\n"
+#~ "    private SlideShow slideShow;\n"
+#~ "    ...\n"
+#~ "}\n"
+#~ "----"
+
+#~ msgctxt "lecture.adoc:319"
+#~ msgid "== Режим лектора"
+#~ msgstr "== Lecturer mode"
+
+#~ msgctxt "lecture.adoc:331"
+#~ msgid ""
+#~ "[source,java]\n"
+#~ "----\n"
+#~ "//Читать лекции просто\n"
+#~ "public void lecture() {\n"
+#~ "    lecture.getSlides().forEach(\n"
+#~ "        slide -> {\n"
+#~ "            slideShow.show(slide.getText());\n"
+#~ "            speaker.speak(slide.getComment());\n"
+#~ "        }\n"
+#~ "    );\n"
+#~ "}"
+#~ msgstr ""
+#~ "[source,java]\n"
+#~ "----\n"
+#~ "//It's easy to read lectures\n"
+#~ "public void lecture() {\n"
+#~ "    lecture.getSlides().forEach(\n"
+#~ "        slide -> {\n"
+#~ "            slideShow.show(slide.getText());\n"
+#~ "            speaker.speak(slide.getComment());\n"
+#~ "        }\n"
+#~ "    );\n"
+#~ "}"
+
+#~ msgctxt "lecture.adoc:340"
+#~ msgid ""
+#~ "//Main-метод\n"
+#~ "public static void main(String[] args) \n"
+#~ "                  throws ReflectiveOperationException {\n"
+#~ "    RobotLecturer lecturer = \n"
+#~ "        new ObjectFactory().createObject(RobotLecturer.class);\n"
+#~ "    lecturer.lecture();\n"
+#~ "}\n"
+#~ "----"
+#~ msgstr ""
+#~ "//Main method\n"
+#~ "public static void main(String[] args) \n"
+#~ "                  throws ReflectiveOperationException {\n"
+#~ "    RobotLecturer lecturer = \n"
+#~ "        new ObjectFactory().createObject(RobotLecturer.class);\n"
+#~ "    lecturer.lecture();\n"
+#~ "}\n"
+#~ "----"
+
+#~ msgctxt "lecture.adoc:342"
+#~ msgid "== Конфигуратор объекта"
+#~ msgstr "== Object Configurator"
+
+#~ msgctxt "lecture.adoc:350"
+#~ msgid ""
+#~ "[source,java]\n"
+#~ "----\n"
+#~ "@RequiredArgsConstructor\n"
+#~ "public class InjectByTypeAnnotationObjectConfigurator \n"
+#~ "                             implements ObjectConfigurator {\n"
+#~ "  //передадим сюда через конструктор ObjectFactory\n"
+#~ "  private final ObjectFactory factory;"
+#~ msgstr ""
+#~ "[source,java]\n"
+#~ "----\n"
+#~ "@RequiredArgsConstructor\n"
+#~ "public class InjectByTypeAnnotationObjectConfigurator \n"
+#~ "                             implements ObjectConfigurator {\n"
+#~ "  //let's pass the ObjectFactory here as a constructor parameter\n"
+#~ "  private final ObjectFactory factory;"
+
+#~ msgctxt "lecture.adoc:363"
+#~ msgid ""
+#~ "  @Override\n"
+#~ "  public void configure(Object t) throws ... {\n"
+#~ "    for (Field field : t.getClass().getDeclaredFields()) {\n"
+#~ "      if (field.isAnnotationPresent(InjectByType.class)) {\n"
+#~ "        field.setAccessible(true);\n"
+#~ "        //Мы же умеем по типу создавать объект?\n"
+#~ "        field.set(t, factory.createObject(field.getType()));\n"
+#~ "      }\n"
+#~ "    }\n"
+#~ "  }\n"
+#~ "}\n"
+#~ "----"
+#~ msgstr ""
+#~ "  @Override\n"
+#~ "  public void configure(Object t) throws ... {\n"
+#~ "    for (Field field : t.getClass().getDeclaredFields()) {\n"
+#~ "      if (field.isAnnotationPresent(InjectByType.class)) {\n"
+#~ "        field.setAccessible(true);\n"
+#~ "        //Do we know how to create an object by its type?\n"
+#~ "        field.set(t, factory.createObject(field.getType()));\n"
+#~ "      }\n"
+#~ "    }\n"
+#~ "  }\n"
+#~ "}\n"
+#~ "----"
+
+#~ msgctxt "lecture.adoc:365"
+#~ msgid "== Как создаётся и конфигурируется объект"
+#~ msgstr "== How an object is being created and configured"
+
+#~ msgctxt "lecture.adoc:374"
+#~ msgid ""
+#~ "[source,java]\n"
+#~ "----\n"
+#~ "public class ObjectFactory {\n"
+#~ "  //Правда, тут напрашивается DI?\n"
+#~ "  private final Reflections scanner = \n"
+#~ "                          new Reflections(\"edu.phystech\");\n"
+#~ "  private final List<ObjectConfigurator> configurators = \n"
+#~ "                          new ArrayList<>();"
+#~ msgstr ""
+#~ "[source,java]\n"
+#~ "----\n"
+#~ "public class ObjectFactory {\n"
+#~ "  //Don't we need DI here also?\n"
+#~ "  private final Reflections scanner = \n"
+#~ "                          new Reflections(\"edu.phystech\");\n"
+#~ "  private final List<ObjectConfigurator> configurators = \n"
+#~ "                          new ArrayList<>();"
+
+#~ msgctxt "lecture.adoc:385"
+#~ msgid ""
+#~ "  public <T> T createObject(Class<? extends T> type) throws ... {\n"
+#~ "    //Находим реализацию запрошенного типа\n"
+#~ "    type = resolveImpl(type);\n"
+#~ "    //Создаём объект (с помощью конструктора по умолчанию, TODO)\n"
+#~ "    T t = type.newInstance();\n"
+#~ "    //Конфигурируем\n"
+#~ "    configure(t);\n"
+#~ "    ....\n"
+#~ "  }\n"
+#~ "----"
+#~ msgstr ""
+#~ "  public <T> T createObject(Class<? extends T> type) throws ... {\n"
+#~ "    //Let's find an implementation of the requested type\n"
+#~ "    type = resolveImpl(type);\n"
+#~ "    //Let's create an instance (using the default constructor, TODO)\n"
+#~ "    T t = type.newInstance();\n"
+#~ "    //Configuring\n"
+#~ "    configure(t);\n"
+#~ "    ....\n"
+#~ "  }\n"
+#~ "----"
+
+#~ msgctxt "lecture.adoc:387"
+#~ msgid "== Метод configure очень прост"
+#~ msgstr "== The `configure` method is very simple"
+
+#~ msgctxt "lecture.adoc:389"
+#~ msgid "[source,java]"
+#~ msgstr "[source,java]"
+
+#~ msgctxt "lecture.adoc:397"
+#~ msgid ""
+#~ "----\n"
+#~ "  private <T> void configure(T t) throws ... {\n"
+#~ "    for (ObjectConfigurator configurator : configurators) {\n"
+#~ "      configurator.configure(t);\n"
+#~ "    }\n"
+#~ "  }\n"
+#~ "----"
+#~ msgstr ""
+#~ "----\n"
+#~ "  private <T> void configure(T t) throws ... {\n"
+#~ "    for (ObjectConfigurator configurator : configurators) {\n"
+#~ "      configurator.configure(t);\n"
+#~ "    }\n"
+#~ "  }\n"
+#~ "----"
+
+#~ msgctxt "lecture.adoc:399"
+#~ msgid "== Как находится подходящая имплементация"
+#~ msgstr "== How is the appropriate implementation found?"
+
+#~ msgctxt "lecture.adoc:416"
+#~ msgid ""
+#~ "[source,java]\n"
+#~ "----\n"
+#~ "private <T> Class<? extends T> resolveImpl(Class<? extends T> type){\n"
+#~ "  if (type.isInterface()) {\n"
+#~ "    Set<Class<? extends T>> classes = \n"
+#~ "                         scanner.getSubTypesOf((Class<T>) type);\n"
+#~ "    if (classes.size() != 1) {\n"
+#~ "      throw new RuntimeException(\n"
+#~ "         \"0 or more than one implementation found for type \" \n"
+#~ "         + type + \" please update your config\");\n"
+#~ "    }\n"
+#~ "    type = classes.iterator().next();\n"
+#~ "  }\n"
+#~ "  return type;\n"
+#~ "}\n"
+#~ "----"
+#~ msgstr ""
+#~ "[source,java]\n"
+#~ "----\n"
+#~ "private <T> Class<? extends T> resolveImpl(Class<? extends T> type){\n"
+#~ "  if (type.isInterface()) {\n"
+#~ "    Set<Class<? extends T>> classes = \n"
+#~ "                         scanner.getSubTypesOf((Class<T>) type);\n"
+#~ "    if (classes.size() != 1) {\n"
+#~ "      throw new RuntimeException(\n"
+#~ "         \"0 or more than one implementation found for type \" \n"
+#~ "         + type + \" please update your config\");\n"
+#~ "    }\n"
+#~ "    type = classes.iterator().next();\n"
+#~ "  }\n"
+#~ "  return type;\n"
+#~ "}\n"
+#~ "----"
+
+#~ msgctxt "lecture.adoc:488"
+#~ msgid ""
+#~ "    конфигуратор3 -> конфигуратор2 -> конфигуратор1 [dir=\"back\"];\n"
+#~ "{rank=same конфигуратор1 конфигуратор2 конфигуратор3}"
+#~ msgstr ""
+#~ "    configurator3 -> configurator2 -> configurator1 [dir=\"back\"];\n"
+#~ "{rank=same configurator1 configurator2 configurator3}"
+
+#~ msgctxt "lecture.adoc:558"
+#~ msgid ""
+#~ "    конфигуратор3 -> конфигуратор2 -> конфигуратор1 [dir=\"back\"];\n"
+#~ "{rank=same конфигуратор1 конфигуратор2 конфигуратор3}"
+#~ msgstr ""
+#~ "    configurator3 -> configurator2 -> configurator1 [dir=\"back\"];\n"
+#~ "{rank=same configurator1 configurator2 configurator3}"
+
+#~ msgctxt "lecture.adoc:560"
+#~ msgid "} "
+#~ msgstr "} "
+
+#~ msgctxt "lecture.adoc:562"
+#~ msgid "конфигуратор3 -> postConstruct"
+#~ msgstr "configurator3 -> postConstruct"
+
+#~ msgctxt "lecture.adoc:565"
+#~ msgid ""
+#~ "}\n"
+#~ "----"
+#~ msgstr ""
+#~ "}\n"
+#~ "----"
+
+#~ msgctxt "lecture.adoc:670"
+#~ msgid ""
+#~ "    конфигуратор3 -> конфигуратор2 -> конфигуратор1 [dir=\"back\"];\n"
+#~ "{rank=same конфигуратор1 конфигуратор2 конфигуратор3}"
+#~ msgstr ""
+#~ "    configurator3 -> configurator2 -> configurator1 [dir=\"back\"];\n"
+#~ "{rank=same configurator1 configurator2 configurator3}"
+
+#~ msgctxt "lecture.adoc:672"
+#~ msgid "} "
+#~ msgstr "} "
+
+#~ msgctxt "lecture.adoc:674"
+#~ msgid "конфигуратор3 -> postConstruct"
+#~ msgstr "configurator3 -> postConstruct"
+
+#~ msgid ""
+#~ "    проксиконфигуратор2 -> проксиконфигуратор1  [dir=\"back\"];\n"
+#~ "{rank=same проксиконфигуратор2 проксиконфигуратор1}"
+#~ msgstr ""
+#~ "    proxyconfigurator2 -> proxyconfigurator1  [dir=\"back\"];\n"
+#~ "{rank=same proxyconfigurator2 proxyconfigurator1}"
+
+#~ msgctxt "lecture.adoc:682"
+#~ msgid "} "
+#~ msgstr "} "
+
+#~ msgid ""
+#~ "postConstruct -> проксиконфигуратор1\n"
+#~ "}\n"
+#~ "----"
+#~ msgstr ""
+#~ "postConstruct -> proxyconfigurator1\n"
+#~ "}\n"
+#~ "----"
+
+#~ msgctxt "lecture.adoc:730"
+#~ msgid "== Переписываем наш пример с «самодельного» фреймворка на Spring"
+#~ msgstr "== Rewrite our example from a \"homemade\" framework to Spring"
+
+#~ msgctxt "lecture.adoc:916"
+#~ msgid "== Lookup method injection"
+#~ msgstr "== Lookup method injection"
 
 #~ msgctxt "lecture.adoc:669"
 #~ msgid ""
