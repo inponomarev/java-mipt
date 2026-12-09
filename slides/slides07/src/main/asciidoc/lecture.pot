@@ -91,7 +91,7 @@ msgstr ""
 
 #: lecture.adoc:52
 msgid ""
-"[plantuml, colintf, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -191,7 +191,7 @@ msgstr ""
 
 #: lecture.adoc:114
 msgid ""
-"[plantuml,intf-coll,png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -279,7 +279,7 @@ msgstr ""
 #: lecture.adoc:180
 msgid ""
 "== Iterable: интерфейс, умеющий участвовать в for loop\n"
-"[plantuml,iterable,png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -336,7 +336,7 @@ msgid ""
 "----\n"
 "|===\n"
 "== ListIterator: расширение для List\n"
-"[plantuml,listiter,png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -385,7 +385,7 @@ msgstr ""
 
 #: lecture.adoc:253
 msgid ""
-"[plantuml,intf-map,png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -538,7 +538,7 @@ msgstr ""
 
 #: lecture.adoc:353
 msgid ""
-"[graphviz, \"arraylist-inside.png\"]\n"
+"[graphviz]\n"
 "-----\n"
 "digraph Java {\n"
 "graph [ dpi = 180 ];\n"
@@ -580,7 +580,7 @@ msgstr ""
 
 #: lecture.adoc:387
 msgid ""
-"[graphviz, \"linkedlist-inside.png\"]\n"
+"[graphviz]\n"
 "-----\n"
 "digraph Java {\n"
 "    rankdir=\"LR\";\n"
@@ -637,7 +637,7 @@ msgstr ""
 
 #: lecture.adoc:418
 msgid ""
-"[graphviz, \"arraydeque-inside.png\"]\n"
+"[graphviz]\n"
 "-----\n"
 "digraph Java {\n"
 "graph [ dpi = 180 ];\n"
@@ -673,7 +673,7 @@ msgstr ""
 
 #: lecture.adoc:439
 msgid ""
-"[graphviz, \"priority-inside.png\"]\n"
+"[graphviz]\n"
 "-----\n"
 "digraph Java {\n"
 "graph [ dpi = 180 ];\n"
@@ -724,7 +724,7 @@ msgstr ""
 
 #: lecture.adoc:473
 msgid ""
-"[graphviz, \"hm-nocollisions.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph Java {\n"
 "n1735600054[label=\"HashMap|{entrySet: null|size: 3|threshold: 12|loadFactor:"
@@ -763,7 +763,7 @@ msgstr ""
 
 #: lecture.adoc:506
 msgid ""
-"[graphviz, \"hm-collisions.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph Java {\n"
 "n1735600054[label=\"HashMap\\|{entrySet: null\\|size: 3\\|threshold: 12\\"
@@ -817,7 +817,7 @@ msgstr ""
 
 #: lecture.adoc:550
 msgid ""
-"[graphviz, \"hm-lhm.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph Java {\n"
 "n1735600054[label=\"LinkedHashMap\\|{size: 3\\|threshold: 12\\|loadFactor: 0."
@@ -887,7 +887,7 @@ msgstr ""
 
 #: lecture.adoc:578
 msgid ""
-"[graphviz, \"tm.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph Java {\n"
 "graph [ dpi = 100 ];\n"

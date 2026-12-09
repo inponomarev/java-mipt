@@ -262,7 +262,7 @@ msgstr ""
 
 #: lecture.adoc:189
 msgid ""
-"[graphviz, \"casting.png\"]\n"
+"[graphviz]\n"
 "-----\n"
 "digraph G {\n"
 " graph [ dpi = 200 ]; \n"
@@ -895,7 +895,7 @@ msgstr ""
 
 #: lecture.adoc:575
 msgid ""
-"[plantuml, if, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 200 "
@@ -946,7 +946,7 @@ msgstr ""
 
 #: lecture.adoc:607
 msgid ""
-"[plantuml, ifblock, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 200 "
@@ -1005,7 +1005,7 @@ msgstr ""
 
 #: lecture.adoc:644
 msgid ""
-"[plantuml, ifelseblock, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 200 "
@@ -1064,7 +1064,7 @@ msgstr ""
 
 #: lecture.adoc:682
 msgid ""
-"[plantuml, sign, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 200 "
@@ -1133,7 +1133,7 @@ msgstr ""
 
 #: lecture.adoc:726
 msgid ""
-"[plantuml, elif, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 200 "
@@ -1210,7 +1210,7 @@ msgstr ""
 
 #: lecture.adoc:780
 msgid ""
-"[plantuml, swibr, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 200 "
@@ -1475,7 +1475,7 @@ msgstr ""
 
 #: lecture.adoc:980
 msgid ""
-"[graphviz, \"twodim.png\"]\n"
+"[graphviz]\n"
 "-----\n"
 "digraph G {\n"
 " graph [ dpi = 140 ];\n"
@@ -1536,7 +1536,7 @@ msgstr ""
 #: lecture.adoc:1029
 msgid ""
 "^.^a|\n"
-"[graphviz, \"triangle.png\"]\n"
+"[graphviz]\n"
 "-----\n"
 "digraph G {\n"
 " graph [ dpi = 140 ];\n"
@@ -1595,7 +1595,7 @@ msgstr ""
 
 #: lecture.adoc:1062
 msgid ""
-"[plantuml, while, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 170 "
@@ -1679,7 +1679,7 @@ msgstr ""
 
 #: lecture.adoc:1114
 msgid ""
-"[plantuml, dowhile, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 120 "

@@ -33,7 +33,7 @@ icon:twitter[size=lg] @inponomarev
 
 == Наш пример про доклады и спикеров
 
-[plantuml, objects, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 180
@@ -64,7 +64,7 @@ image::wiring.jpg[]
 
 == Реальная «слоистая» архитектура серверного приложения
 
-[plantuml, layers, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 180
@@ -216,7 +216,7 @@ public static Controller makeController() {
 
 Та же фабрика, но действующая автоматически!
 
-[plantuml, di-seq, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 180
@@ -280,7 +280,7 @@ https://jakarta.ee/specifications/cdi[jakarta.ee/specifications/cdi]
 
 == Лектор-робот
 
-[plantuml, robotlecturer, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 150
@@ -575,7 +575,7 @@ Time: 107100ns]]]
 
 == Прокси-объект
 
-[graphviz,"proxy.png"]
+[graphviz]
 ----
 digraph G {
   graph [ dpi = 150 ];

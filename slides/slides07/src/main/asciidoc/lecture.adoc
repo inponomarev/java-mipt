@@ -53,7 +53,7 @@ include::x-post.adoc[]
 
 == Коллекции: Разделение интерфейсов и реализаций
 
-[plantuml, colintf, png]
+[plantuml]
 ----
 @startuml
 
@@ -115,7 +115,7 @@ NavigableMap <|.. ConcurrentSkipListMap
 
 == Интерфейсы коллекций: потомки `Collection`
 
-[plantuml,intf-coll,png]
+[plantuml]
 ----
 @startuml
 
@@ -181,7 +181,7 @@ Queue <|.. Deque
 ----
 
 == `Iterable`: интерфейс, умеющий участвовать в for loop
-[plantuml,iterable,png]
+[plantuml]
 ----
 @startuml
 
@@ -224,7 +224,7 @@ while (i.hasNext()) {
 ----
 |===
 == `ListIterator`: расширение для `List`
-[plantuml,listiter,png]
+[plantuml]
 ----
 @startuml
 
@@ -254,7 +254,7 @@ Iterator <|. ListIterator
 
 == Интерфейсы коллекций: потомки `Map`
 
-[plantuml,intf-map,png]
+[plantuml]
 ----
 @startuml
 

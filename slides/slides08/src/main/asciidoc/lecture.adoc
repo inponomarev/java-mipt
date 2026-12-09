@@ -549,7 +549,7 @@ image::doctor.jpg[{image-30-width}]
 
 == Структура приложения
 
-[plantuml, app, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 180
@@ -588,7 +588,7 @@ jdbc:derby://localhost:1527/corejava;create=true
 
 == Создание Connection, Statement, получение и итерация по ResultSet
 
-[plantuml, sequence, png]
+[plantuml]
 ----
 skinparam dpi 150
 hide footbox
@@ -647,7 +647,7 @@ Connection conn = DriverManager.getConnection(connString);
 
 == Connection Pool
 
-[plantuml, pool, png]
+[plantuml]
 ----
 skinparam dpi 150
 hide footbox
@@ -698,7 +698,7 @@ try (Connection conn = connectionPool.getConnection()) {
 
 == Разновидности Statement
 
-[plantuml, iostreams, png]
+[plantuml]
 ----
 @startuml
 
@@ -802,7 +802,7 @@ image::sqlinjection.jpeg[]
 * Бывает, что один доклад делают несколько докладчиков одновременно.
 
 == ER model
-[plantuml, systemtables, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 180
@@ -841,7 +841,7 @@ talkspeakers --> talk: talkid
 
 == Наш учебный пример про доклады и спикеров
 
-[plantuml, objects, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 180
@@ -864,7 +864,7 @@ Controller --> ConferenceDao
 
 == Реальная «слоистая» архитектура серверного приложения
 
-[plantuml, layers, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 180

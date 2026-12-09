@@ -280,7 +280,7 @@ msgstr ""
 
 #: lecture.adoc:180
 msgid ""
-"[graphviz, \"life1.png\"]\n"
+"[graphviz]\n"
 "-----\n"
 "digraph G {\n"
 " graph [ dpi = 200 ]; \n"
@@ -303,7 +303,7 @@ msgstr ""
 
 #: lecture.adoc:197
 msgid ""
-"[graphviz, \"life2.png\"]\n"
+"[graphviz]\n"
 "-----\n"
 "digraph G {\n"
 " graph [ dpi = 200 ]; \n"
@@ -328,7 +328,7 @@ msgstr ""
 
 #: lecture.adoc:213
 msgid ""
-"[graphviz, \"life3.png\"]\n"
+"[graphviz]\n"
 "-----\n"
 "digraph G {\n"
 " graph [ dpi = 200 ]; \n"
@@ -359,7 +359,7 @@ msgstr ""
 
 #: lecture.adoc:239
 msgid ""
-"[graphviz, \"life4.png\"]\n"
+"[graphviz]\n"
 "-----\n"
 "digraph G {\n"
 " graph [ dpi = 200 ]; \n"
@@ -384,7 +384,7 @@ msgstr ""
 
 #: lecture.adoc:259
 msgid ""
-"[graphviz, \"life5.png\"]\n"
+"[graphviz]\n"
 "-----\n"
 "digraph G {\n"
 " graph [ dpi = 200 ]; \n"
@@ -437,7 +437,7 @@ msgstr ""
 
 #: lecture.adoc:297
 msgid ""
-"[plantuml, employeemanager, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 200 \n"
@@ -502,7 +502,7 @@ msgstr ""
 
 #: lecture.adoc:337
 msgid ""
-"[plantuml, columnclasses, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 200 \n"
@@ -520,7 +520,7 @@ msgstr ""
 
 #: lecture.adoc:348
 msgid ""
-"[plantuml, employeemanagerex, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 200 \n"
@@ -604,7 +604,7 @@ msgstr ""
 
 #: lecture.adoc:402
 msgid ""
-"[plantuml, overriding, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -1018,7 +1018,7 @@ msgstr ""
 
 #: lecture.adoc:658
 msgid ""
-"[plantuml, abstractsample, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 120 \n"
@@ -1166,7 +1166,7 @@ msgstr ""
 
 #: lecture.adoc:771
 msgid ""
-"[plantuml, instanceof, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 150 \n"
@@ -1340,7 +1340,7 @@ msgstr ""
 
 #: lecture.adoc:889
 msgid ""
-"[plantuml, inner, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 200 \n"

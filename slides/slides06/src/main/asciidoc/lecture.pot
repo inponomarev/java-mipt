@@ -247,7 +247,7 @@ msgstr ""
 
 #: lecture.adoc:156
 msgid ""
-"[plantuml, intersections, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 150 "
@@ -590,7 +590,7 @@ msgstr ""
 
 #: lecture.adoc:416
 msgid ""
-"[plantuml, rawtype, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -1004,7 +1004,7 @@ msgstr ""
 
 #: lecture.adoc:674
 msgid ""
-"[plantuml, manemp, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -1058,7 +1058,7 @@ msgstr ""
 
 #: lecture.adoc:698
 msgid ""
-"[plantuml, covariance, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -1111,7 +1111,7 @@ msgid ""
 "e[0] = lowlyEmployee;\n"
 "----\n"
 "a|\n"
-"[plantuml, invariance, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -1165,7 +1165,7 @@ msgstr ""
 
 #: lecture.adoc:760
 msgid ""
-"[plantuml, realpicture, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -1240,7 +1240,7 @@ msgstr ""
 
 #: lecture.adoc:800
 msgid ""
-"[plantuml, manempperson, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -1355,7 +1355,7 @@ msgstr ""
 
 #: lecture.adoc:861
 msgid ""
-"[plantuml, wildext, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -1455,7 +1455,7 @@ msgstr ""
 
 #: lecture.adoc:916
 msgid ""
-"[plantuml, wildsup, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""

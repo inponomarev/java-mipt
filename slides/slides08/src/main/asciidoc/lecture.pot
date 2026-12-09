@@ -88,7 +88,7 @@ msgstr ""
 
 #: lecture.adoc:63
 msgid ""
-"[plantuml, app, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 180\n"
@@ -156,7 +156,7 @@ msgstr ""
 
 #: lecture.adoc:94
 msgid ""
-"[plantuml, sequence, png]\n"
+"[plantuml]\n"
 "----\n"
 "skinparam dpi 150\n"
 "hide footbox\n"
@@ -258,7 +258,7 @@ msgstr ""
 
 #: lecture.adoc:164
 msgid ""
-"[plantuml, pool, png]\n"
+"[plantuml]\n"
 "----\n"
 "skinparam dpi 150\n"
 "hide footbox\n"
@@ -336,7 +336,7 @@ msgstr ""
 
 #: lecture.adoc:201
 msgid ""
-"[plantuml, iostreams, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -508,7 +508,7 @@ msgstr ""
 #: lecture.adoc:306
 msgid ""
 "== ER model\n"
-"[plantuml, systemtables, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 180"
@@ -576,7 +576,7 @@ msgstr ""
 
 #: lecture.adoc:351
 msgid ""
-"[plantuml, objects, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 180 \n"
@@ -607,7 +607,7 @@ msgstr ""
 
 #: lecture.adoc:370
 msgid ""
-"[plantuml, layers, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 180 \n"

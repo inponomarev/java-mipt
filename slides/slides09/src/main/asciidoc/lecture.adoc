@@ -538,7 +538,7 @@ List<Foo> list = myStream.toList();
 [cols="40a,60a"]
 |===
 |
-[graphviz, "reduce1.png"]
+[graphviz]
 ----
 digraph G {
   graph [ dpi = 140 ];
@@ -595,7 +595,7 @@ T reduce(T identity,
 
 == Parallel reduce
 
-[graphviz, "reduce-par.png"]
+[graphviz]
 ----
 digraph G {
   graph [ dpi = 150 ];
@@ -651,7 +651,7 @@ digraph G {
 [cols="40a,60a"]
 |===
 |
-[graphviz, "reduce2.png"]
+[graphviz]
 ----
 digraph G {
   graph [ dpi = 140 ];
@@ -793,7 +793,7 @@ static String join(CharSequence delimiter,
 
 == Группировки
 
-[graphviz, "groupby.png"]
+[graphviz]
 ----
 digraph G {
 graph [ dpi = 150 ];
@@ -817,7 +817,7 @@ Map<Dish.Type, List<Dish>> dishesByType =
 ----
 
 == Downstream Collectors
-[graphviz, "groupbyby.png"]
+[graphviz]
 ----
 digraph G {
 graph [ dpi = 150 ];
@@ -862,7 +862,7 @@ Map<Dish.Type, Map<Dish.CaloricLevel, List<Dish>>>
 
 == Но мы можем не только группировать в цепочке!
 
-[graphviz, "groupbyandcount.png"]
+[graphviz]
 ----
 digraph G {
 graph [ dpi = 150 ];

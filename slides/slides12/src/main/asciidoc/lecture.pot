@@ -339,7 +339,7 @@ msgstr ""
 
 #: lecture.adoc:226
 msgid ""
-"[graphviz,\"retention.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph G {\n"
 "graph [ dpi = 180 ];\n"
@@ -573,7 +573,7 @@ msgstr ""
 
 #: lecture.adoc:361
 msgid ""
-"[plantuml, metaclass, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -698,7 +698,7 @@ msgstr ""
 
 #: lecture.adoc:432
 msgid ""
-"[plantuml, accessible, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -759,7 +759,7 @@ msgstr ""
 
 #: lecture.adoc:466
 msgid ""
-"[plantuml, annotated, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -1004,7 +1004,7 @@ msgstr ""
 
 #: lecture.adoc:636
 msgid ""
-"[plantuml, objects, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 180 \n"
@@ -1048,7 +1048,7 @@ msgstr ""
 
 #: lecture.adoc:663
 msgid ""
-"[plantuml, layers, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 180 \n"

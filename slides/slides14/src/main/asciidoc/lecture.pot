@@ -59,7 +59,7 @@ msgstr ""
 
 #: lecture.adoc:55
 msgid ""
-"[graphviz,beanlifecycle.png]\n"
+"[graphviz]\n"
 "----\n"
 "digraph G {\n"
 "graph [ dpi = 180 ];\n"
@@ -97,7 +97,7 @@ msgstr ""
 
 #: lecture.adoc:74
 msgid ""
-"[plantuml,manyimplementatons.png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 180\n"
@@ -294,7 +294,7 @@ msgstr ""
 
 #: lecture.adoc:196
 msgid ""
-"[graphviz,\"postconstruct.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph G {\n"
 "graph [ dpi = 180 ];\n"
@@ -349,7 +349,7 @@ msgstr ""
 
 #: lecture.adoc:231
 msgid ""
-"[graphviz,\"predestroy.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph G {\n"
 "graph [ dpi = 180 ];\n"
@@ -528,7 +528,7 @@ msgstr ""
 
 #: lecture.adoc:325
 msgid ""
-"[graphviz,\"proxy.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph G {\n"
 "  graph [ dpi = 200 ];\n"
@@ -787,7 +787,7 @@ msgstr ""
 
 #: lecture.adoc:489
 msgid ""
-"[graphviz,\"fullpicture.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph G {\n"
 "graph [ dpi = 180 ];\n"
@@ -923,7 +923,7 @@ msgstr ""
 
 #: lecture.adoc:575
 msgid ""
-"[graphviz,\"bpp.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph G {\n"
 "graph [ dpi = 160 ];\n"

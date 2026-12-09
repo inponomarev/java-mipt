@@ -369,7 +369,7 @@ msgstr ""
 
 #: lecture.adoc:274
 msgid ""
-"[plantuml, blockingqueue, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -1873,7 +1873,7 @@ msgstr ""
 
 #: lecture.adoc:1624
 msgid ""
-"[plantuml, taskexecfuture, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 150\n"
