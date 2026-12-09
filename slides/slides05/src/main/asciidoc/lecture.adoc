@@ -101,7 +101,7 @@ String name3
 ----
 ^.^a|
 
-[graphviz, "stringpool.png"]
+[graphviz]
 ----
 digraph G {
   node [shape="rectangle"]
@@ -151,7 +151,7 @@ String name3 =
 ----
 ^.^a|
 
-[graphviz, "stringpool-intern1.png"]
+[graphviz]
 ----
 digraph G {
   node [shape="rectangle"]
@@ -190,7 +190,7 @@ name3 = name3.intern();
 ----
 ^.^a|
 
-[graphviz, "stringpool-intern2.png"]
+[graphviz]
 ----
 digraph G {
   node [shape="rectangle"]
@@ -397,7 +397,7 @@ System.out.println(sb.toString()); //1xxxx23
 
 == Конечный автомат!
 
-[graphviz,dfa]
+[graphviz]
 ----
 digraph G {
   graph [ dpi = 140 ];
@@ -438,7 +438,7 @@ List<String> parse(String line) {
 
 [transition="none"]
 == Начали читать поле
-[graphviz,start]
+[graphviz]
 ----
 digraph G {
   graph [ dpi = 140 ];
@@ -471,7 +471,7 @@ case START -> {
 
 [transition="none"]
 == Закавыченное значение
-[graphviz,quoted_body]
+[graphviz]
 ----
 digraph G {
   graph [ dpi = 140 ];
@@ -501,7 +501,7 @@ case QUOTED_BODY -> {
 
 [transition="none"]
 == Встретилась кавычка
-[graphviz,quote_read]
+[graphviz]
 ----
 digraph G {
   graph [ dpi = 140 ];
@@ -534,7 +534,7 @@ case QUOTE_READ -> {
 
 [transition="none"]
 == Незакавыченное значение
-[graphviz,unquoted_body]
+[graphviz]
 ----
 digraph G {
   graph [ dpi = 140 ];
@@ -601,7 +601,7 @@ Integer five3
   = new Integer(5);
 ----
 ^.^a|
-[graphviz, "ipool.png"]
+[graphviz]
 -----
 digraph G {
   node [shape="rectangle"]
@@ -725,7 +725,7 @@ IBM2741 terminal, 1965 (источник: https://en.wikipedia.org/wiki/IBM_2741
 
 == Базовые потоки ввода/вывода
 
-[plantuml, iostreams, png]
+[plantuml]
 ----
 @startuml
 
@@ -756,7 +756,7 @@ Closeable <|.. OutputStream
 
 == Комбинирование потоков
 
-[plantuml, combining, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 140

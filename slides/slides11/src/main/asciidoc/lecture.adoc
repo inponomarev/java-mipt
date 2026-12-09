@@ -269,7 +269,7 @@ digraph Java {
 
 == Блокирующие очереди: средство реализации producer-consumer pattern
 
-[plantuml, blockingqueue, png]
+[plantuml]
 ----
 @startuml
 
@@ -1617,7 +1617,7 @@ public interface Future<V> {
 
 == `Task`, `Executor`, `Future`
 
-[plantuml, taskexecfuture, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 150

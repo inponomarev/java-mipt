@@ -103,7 +103,7 @@ N = 7, E = 21
 ++++
 
 ^.^|
-[graphviz,"k4.png"]
+[graphviz]
 ----
 graph K4 {
     graph [ dpi = 180 ];
@@ -117,7 +117,7 @@ graph K4 {
 
 ^.^|
 
-[graphviz,"k5.png"]
+[graphviz]
 ----
 graph K5 {
     graph [ dpi = 180 ];
@@ -132,7 +132,7 @@ graph K5 {
 
 ^.^|
 
-[graphviz,"k6.png"]
+[graphviz]
 ----
 graph K6 {
     graph [ dpi = 180 ];
@@ -148,7 +148,7 @@ graph K6 {
 
 ^.^|
 
-[graphviz,"k7.png"]
+[graphviz]
 ----
 graph K7 {
     graph [ dpi = 180 ];
@@ -207,7 +207,7 @@ image::hydra2.jpg[{image-90-width}]
 [[first_example]]
 == Многопоточность в Java (с самой первой версии!)
 
-[plantuml, runthr, png]
+[plantuml]
 ----
 @startuml
 
@@ -518,7 +518,7 @@ void dumbMoneyTransfer(
  
 
 == Несинхронизированное выполнение
-[plantuml, nonsync, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 180
@@ -540,7 +540,7 @@ deactivate Bank
 ----
 
 == Синхронизированное выполнение
-[plantuml, sync, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 180
@@ -735,7 +735,7 @@ void moneyTransfer(int from, int to, int amount) {
 * В общем, это низкоуровневый и сложный механизм. Его понимание пригодится на собеседованиях, но скорее всего, вам не надо будет им пользоваться.
 
 == Теперь нам понятен смысл всех возможных состояний треда
-[graphviz,"threadstates.png"]
+[graphviz]
 ----
 digraph G {
 graph [ dpi = 150 ];
@@ -775,7 +775,7 @@ image::hydra2.jpg[{image-90-width}]
 
 == Deadlock: простой пример
 
-[plantuml, deadlock, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 180

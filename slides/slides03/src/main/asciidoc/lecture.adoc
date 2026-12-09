@@ -1156,7 +1156,7 @@ digraph G {
 
 == Наследование
 
-[plantuml, employeemanager, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 200
@@ -1203,7 +1203,7 @@ for (Employee e : staff)
 
 == {zsp}Наследование: единственный родительский класс{zsp}
 
-[plantuml, columnclasses, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 200
@@ -1216,7 +1216,7 @@ Manager  <|-- Executive
 
 == Тип ссылки и тип объекта
 
-[plantuml, employeemanagerex, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 200
@@ -1275,7 +1275,7 @@ class Manager extends Employee {
 
 == Ковариантность возвращаемых типов
 
-[plantuml, overriding, png]
+[plantuml]
 ----
 @startuml
 
@@ -1559,7 +1559,7 @@ Outer.Inner in = new Outer().new Inner();
 
 Каждый экземпляр `Inner` имеет неявную ссылку на `Outer`.
 
-[plantuml, inner, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 200
@@ -1706,7 +1706,7 @@ button.onMouseClick(new EventListener(){
 
 == Абстрактные классы и методы
 
-[plantuml, abstractsample, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 120

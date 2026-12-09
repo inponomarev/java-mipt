@@ -258,7 +258,7 @@ decimal digits)
 
 == Приводимость числовых типов
 
-[graphviz, "casting.png"]
+[graphviz]
 -----
 digraph G {
  graph [ dpi = 200 ];
@@ -906,7 +906,7 @@ int[][] magicSquare =
 ----
 ^.^a|
 
-[graphviz, "twodim.png"]
+[graphviz]
 -----
 digraph G {
  graph [ dpi = 140 ];
@@ -952,7 +952,7 @@ for (int n = 0; n < ROWNUM; n++)
 ----
 
 ^.^a|
-[graphviz, "triangle.png"]
+[graphviz]
 -----
 digraph G {
  graph [ dpi = 140 ];
@@ -989,7 +989,7 @@ if (yourSales >= target)
 ----
 |
 
-[plantuml, if, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 200
@@ -1021,7 +1021,7 @@ if (yourSales >= target)
 ----
 |
 
-[plantuml, ifblock, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 200
@@ -1058,7 +1058,7 @@ if (yourSales >= target) {
 ----
 |
 
-[plantuml, ifelseblock, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 200
@@ -1097,7 +1097,7 @@ else
 ----
 |
 
-[plantuml, sign, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 200
@@ -1141,7 +1141,7 @@ if (sales >= 2 * target) {
 ----
 |
 
-[plantuml, elif, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 200
@@ -1194,7 +1194,7 @@ switch (choice)
 
 |
 
-[plantuml, swibr, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 200
@@ -1321,7 +1321,7 @@ System.out.println(
 ----
 |
 
-[plantuml, while, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 170
@@ -1362,7 +1362,7 @@ do {
 ----
 |
 
-[plantuml, dowhile, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 120

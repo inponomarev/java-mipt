@@ -17,8 +17,20 @@ rocksdb/
 *.iml
 *.ipr
 
-#auto-generated images
-slides/src/main/asciidoc/*.png
+### Lecture slides: generated images ###
+# slidesNN/src/main/asciidoc/images holds only hand-made images, all committed.
+# Diagram blocks in lecture.adoc carry no explicit target name, so asciidoctor-diagram
+# names their output after a content hash: diag-<type>-md5-<hash>.<ext>
+# (IDE previews write these next to the sources; the Maven build writes to target/).
+slides/slides*/src/main/asciidoc/images/diag-*
+# asciidoctor-diagram cache
+.asciidoctor/
+# gnuplot/LaTeX intermediates of the plots in slides10 (usl.plot, amdahl.plot)
+slides/slides*/src/main/asciidoc/*.tex
+slides/slides*/src/main/asciidoc/*.aux
+slides/slides*/src/main/asciidoc/*.eps
+slides/slides*/src/main/asciidoc/*.pdf
+
 /old/
 /*.mp4
 /*.bat

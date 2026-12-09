@@ -149,7 +149,7 @@ public <T extends Person> String getRandomPersonName(List<T> items) {
 
 == Intersection types
 
-[plantuml, intersections, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 150 
@@ -410,7 +410,7 @@ _Понимание дженериков в Джаве -- это не про т�
 
 == Стирание типов -> невозможность определить параметр типа в Runtime
 
-[plantuml, rawtype, png]
+[plantuml]
 ----
 @startuml
 
@@ -668,7 +668,7 @@ class Manager
 
 == Ковариантность массивов vs инвариантность дженериков
 
-[plantuml, manemp, png]
+[plantuml]
 ----
 @startuml
 
@@ -692,7 +692,7 @@ Employee <|- Manager
 
 a|
 
-[plantuml, covariance, png]
+[plantuml]
 ----
 @startuml
 
@@ -722,7 +722,7 @@ Employee[] e = managers;
 e[0] = lowlyEmployee;
 ----
 a|
-[plantuml, invariance, png]
+[plantuml]
 ----
 @startuml
 
@@ -754,7 +754,7 @@ List<Employee> e = managers;
 
 == Реальная картина 
 
-[plantuml, realpicture, png]
+[plantuml]
 ----
 @startuml
 
@@ -794,7 +794,7 @@ Note.."ArrayList"
 
 == Как быть, если хочется такого?
 
-[plantuml, manempperson, png]
+[plantuml]
 ----
 @startuml
 
@@ -855,7 +855,7 @@ employees.addAllFrom(managers); managers.addAllTo(employees);
 
 == Java Covariant Wildcard Types
 
-[plantuml, wildext, png]
+[plantuml]
 ----
 @startuml
 
@@ -910,7 +910,7 @@ list.add(null);
 
 == В обратную сторону (контравариантные типы)
 
-[plantuml, wildsup, png]
+[plantuml]
 ----
 @startuml
 

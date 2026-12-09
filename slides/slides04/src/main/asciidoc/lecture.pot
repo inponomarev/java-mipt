@@ -167,7 +167,7 @@ msgstr ""
 
 #: lecture.adoc:95
 msgid ""
-"[plantuml, exceptionclasses, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -343,7 +343,7 @@ msgstr ""
 #: lecture.adoc:201
 msgctxt "lecture.adoc:201"
 msgid ""
-"[plantuml, iomultiple, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -389,7 +389,7 @@ msgstr ""
 #: lecture.adoc:228
 msgctxt "lecture.adoc:228"
 msgid ""
-"[plantuml, iomultiple, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -485,7 +485,7 @@ msgstr ""
 
 #: lecture.adoc:288
 msgid ""
-"[plantuml, overriding, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -735,7 +735,7 @@ msgstr ""
 
 #: lecture.adoc:445
 msgid ""
-"[plantuml, closeable, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml"
 msgstr ""
@@ -1137,7 +1137,7 @@ msgstr ""
 
 #: lecture.adoc:656
 msgid ""
-"[graphviz, \"stringpool.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph G {\n"
 "  node [shape=\"rectangle\"]\n"
@@ -1212,7 +1212,7 @@ msgstr ""
 
 #: lecture.adoc:706
 msgid ""
-"[graphviz, \"stringpool-intern1.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph G {\n"
 "  node [shape=\"rectangle\"]\n"
@@ -1273,7 +1273,7 @@ msgstr ""
 
 #: lecture.adoc:745
 msgid ""
-"[graphviz, \"stringpool-intern2.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph G {\n"
 "  node [shape=\"rectangle\"]\n"

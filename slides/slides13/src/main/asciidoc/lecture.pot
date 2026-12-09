@@ -91,7 +91,7 @@ msgstr ""
 
 #: lecture.adoc:60
 msgid ""
-"[plantuml, objects, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 180 \n"
@@ -158,7 +158,7 @@ msgstr ""
 
 #: lecture.adoc:99
 msgid ""
-"[plantuml, di-class, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 180\n"
@@ -209,7 +209,7 @@ msgstr ""
 
 #: lecture.adoc:129
 msgid ""
-"[plantuml, di-seq, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 180\n"
@@ -270,7 +270,7 @@ msgstr ""
 #: lecture.adoc:166
 msgctxt "lecture.adoc:166"
 msgid ""
-"[plantuml, robotlecturer, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 150 \n"
@@ -464,7 +464,7 @@ msgstr ""
 #: lecture.adoc:297
 msgctxt "lecture.adoc:297"
 msgid ""
-"[plantuml, robotlecturer, png]\n"
+"[plantuml]\n"
 "----\n"
 "@startuml\n"
 "skinparam dpi 150 \n"
@@ -727,7 +727,7 @@ msgstr ""
 
 #: lecture.adoc:485
 msgid ""
-"[graphviz,\"init1.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph G {\n"
 "graph [ dpi = 180 ];\n"
@@ -839,7 +839,7 @@ msgstr ""
 
 #: lecture.adoc:555
 msgid ""
-"[graphviz,\"init2.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph G {\n"
 "graph [ dpi = 180 ];\n"
@@ -904,7 +904,7 @@ msgstr ""
 
 #: lecture.adoc:590
 msgid ""
-"[graphviz,\"proxy.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph G {\n"
 "  graph [ dpi = 150 ];\n"
@@ -1007,7 +1007,7 @@ msgstr ""
 
 #: lecture.adoc:667
 msgid ""
-"[graphviz,\"init3.png\"]\n"
+"[graphviz]\n"
 "----\n"
 "digraph G {\n"
 "graph [ dpi = 180 ];\n"

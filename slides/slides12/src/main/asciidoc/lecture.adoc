@@ -549,7 +549,7 @@ image::resource.png[{image-100-width}]
 
 == Анализ возможностей класса и взаимодействие с элементами класса
 
-[plantuml, metaclass, png]
+[plantuml]
 ----
 @startuml
 
@@ -620,7 +620,7 @@ Class .. Class
 
 == Доступ к элементам
 
-[plantuml, accessible, png]
+[plantuml]
 ----
 @startuml
 
@@ -654,7 +654,7 @@ AccessibleObject     <|-- Field
 
 == Анализ аннотаций в runtime
 
-[plantuml, annotated, png]
+[plantuml]
 ----
 @startuml
 

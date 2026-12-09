@@ -32,7 +32,7 @@ icon:twitter[size=lg] @inponomarev
 
 == Жизненный цикл бина (напоминание)
 
-[graphviz,beanlifecycle.png]
+[graphviz]
 ----
 digraph G {
 graph [ dpi = 180 ];
@@ -62,7 +62,7 @@ postConstruct2 -> proxyconfigurer1;
 
 == Разруливание неоднозначностей
 
-[plantuml,manyimplementatons.png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 180
@@ -186,7 +186,7 @@ public class Foo {
 == Инициализация
 
 
-[graphviz,"postconstruct.png"]
+[graphviz]
 ----
 digraph G {
 graph [ dpi = 180 ];
@@ -221,7 +221,7 @@ configurer2 -> postConstruct1;
 
 == Финализация
 
-[graphviz,"predestroy.png"]
+[graphviz]
 ----
 digraph G {
 graph [ dpi = 180 ];
@@ -318,7 +318,7 @@ proxyconfigurer2 -> preDestroy1;
 
 == Прокси-объект: реализация
 
-[graphviz,"proxy.png"]
+[graphviz]
 ----
 digraph G {
   graph [ dpi = 200 ];
@@ -481,7 +481,7 @@ public class MyService {
 ----
 == В чем причина?
 
-[graphviz,"fullpicture.png"]
+[graphviz]
 ----
 digraph G {
 graph [ dpi = 180 ];
@@ -566,7 +566,7 @@ public interface BeanPostProcessor {
 
 == BeanPostProcessor
 
-[graphviz,"bpp.png"]
+[graphviz]
 ----
 digraph G {
 graph [ dpi = 160 ];

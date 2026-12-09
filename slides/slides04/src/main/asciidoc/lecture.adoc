@@ -254,7 +254,7 @@ System.out.println(d1 == d2); // true
 
 == Оператор instanceof
 
-[plantuml, instanceof, png]
+[plantuml]
 ----
 @startuml
 skinparam dpi 150
@@ -576,7 +576,7 @@ record Point(int x, int y) {
 
 == Иерархия классов исключений
 
-[plantuml, exceptionclasses, png]
+[plantuml]
 ----
 @startuml
 
@@ -682,7 +682,7 @@ try {
 
 == Как поймать несколько типов исключений
 
-[plantuml, iomultiple, png]
+[plantuml]
 ----
 @startuml
 
@@ -709,7 +709,7 @@ try {
 
 == try-multicatch
 
-[plantuml, iomultiple, png]
+[plantuml]
 ----
 @startuml
 
@@ -769,7 +769,7 @@ try {
 == Переопределение методов с исключениями
 
 
-[plantuml, overriding, png]
+[plantuml]
 ----
 @startuml
 
@@ -926,7 +926,7 @@ try (Scanner in = new Scanner(
 
 == Интерфейсы Closeable и AutoCloseable
 
-[plantuml, closeable, png]
+[plantuml]
 ----
 @startuml
 
