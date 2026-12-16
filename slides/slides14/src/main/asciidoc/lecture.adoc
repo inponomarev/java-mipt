@@ -52,10 +52,10 @@ subgraph cluster_2{
 configurer3 -> postConstruct1;
 subgraph cluster_3 {
   label = "Wrapping";
-  
+
   proxyconfigurer2 -> proxyconfigurer1  [dir="back"];
   {rank=same proxyconfigurer2 proxyconfigurer1}
-} 
+}
 postConstruct2 -> proxyconfigurer1;
 }
 ----
@@ -103,7 +103,7 @@ public class Foo {
     //Не работает... :-(
     @Autowired
     private Bar bar;
-    
+
     //Работает!! :-)
     @Autowired
     private Bar bar1;
@@ -150,16 +150,16 @@ public class Foo {
 
 @Component
 public class Foo {
-    
+
     @Autowired
     private List<Bar> bar;
-    
+
     //ИЛИ
-    
+
     @Autowired
     private Map<String,Bar> bar;
 
----- 
+----
 
 == Впрыскивать можно не только бины, но и что-то попроще
 
@@ -176,7 +176,7 @@ public class Config {
 public class Foo {
     @Value("${url}")
     String url;
-    
+
     @Value("${password}")
     String password;
 ----
@@ -213,7 +213,7 @@ configurer2 -> postConstruct1;
 
 Конструктор не годится в качестве инициализирующего метода!
 
-== Инициализация 
+== Инициализация
 
 * `@PostConstruct` -- стандартная Java-аннотация, может быть установлена над методом инициализации.
 * Если навесить аннотацию в классе нельзя, то `@Bean(initMethod= "init")`
@@ -245,10 +245,10 @@ configurer2 -> postConstruct1;
 
 subgraph cluster_3 {
   label = "Wrapping";
-  
+
   proxyconfigurer2 -> proxyconfigurer1  [dir="back"];
   {rank=same proxyconfigurer2 proxyconfigurer1}
-} 
+}
 postConstruct2 -> proxyconfigurer1;
 
 subgraph cluster_4 {
@@ -257,7 +257,7 @@ subgraph cluster_4 {
   label = "PreDestroy";
   preDestroy2 -> preDestroy1  [dir="back"];
   {rank=same preDestroy1 preDestroy2}
-} 
+}
 
 proxyconfigurer2 -> preDestroy1;
 
@@ -296,7 +296,7 @@ proxyconfigurer2 -> preDestroy1;
 * *Joinpoint* -- место в коде, в выполнение которого мы  «вмешиваемся» (и начинаем выполнять что-то своё). В теории может соответствовать вызовам методов, инициализации классов и инстанцированию объектов, но в Spring AOP -- это всегда _вызов метода_.
 
 
-* *Advice* -- код, который «впрыскивается» и выполняется в joinpoint. 
+* *Advice* -- код, который «впрыскивается» и выполняется в joinpoint.
 
 
 * *Pointcut* -- тем или иным способом определённое множество joinpoint-ов. Например, «все методы, начинающиеся со слова get». Или: «все методы, аннотированные аннотацией `@Benchmarked`». Связывая pointcut-ы c advice-ами, мы определяем, что именно и когда будет работать.
@@ -324,22 +324,22 @@ digraph G {
   graph [ dpi = 200 ];
   compound=true;
   rankdir="LR";
-  
+
   splines="line";
-  
+
   caller [shape="rectangle", style=rounded];
   caller -> inv[lhead=cluster0;label="       "];
   caller -> inv[arrowhead=none];
-  
-  
+
+
   subgraph cluster0 {
-    
+
     inv[style=invis, shape=point];
     target[shape="rectangle", style="rounded";]
-    
+
     label="proxy";
     style="dashed,rounded";
-    
+
     inv -> target[style=dashed;];
   }
 }
@@ -359,7 +359,7 @@ digraph G {
 @EnableAspectJAutoProxy
 public class AppConfig{
   ...
-  
+
 }
 ----
 
@@ -373,7 +373,7 @@ public class AppConfig{
 public class BenchmarkAspect {
   @Around("@annotation(Benchmark)")
     //pointcut expression ^^^
-  public Object execEntryPoint(ProceedingJoinPoint joinPoint) 
+  public Object execEntryPoint(ProceedingJoinPoint joinPoint)
                                     throws Throwable {
     System.out.printf("[[[BENCHMARK method %s%n",
                    joinPoint.getSignature().getName());
@@ -409,7 +409,7 @@ public class BenchmarkAspect {
 public class BenchmarkAspect {
   @Around("@annotation(Benchmark)")
     //pointcut expression ^^^
-  public Object execEntryPoint(ProceedingJoinPoint joinPoint) 
+  public Object execEntryPoint(ProceedingJoinPoint joinPoint)
                                     throws Throwable {
     System.out.printf("[[[BENCHMARK method %s%n",
                    joinPoint.getSignature().getName());
@@ -451,7 +451,7 @@ public void afterFoo(Double retVal) {
 }
 
 @AfterThrowing(
-    pointcut= "execution(* aop.example.application..*.*(..))", 
+    pointcut= "execution(* aop.example.application..*.*(..))",
     throwing = "ex")
 public void dbException(DatabaseRuntimeException ex){
   System.out.println(ex);
@@ -555,7 +555,7 @@ public interface BeanPostProcessor {
     Object bean, String beanName) throws BeansException {
 		return bean;
   }
-  
+
   //возвращаем обёртку над бином
   default Object postProcessAfterInitialization(
     Object bean, String beanName) throws BeansException {
@@ -597,7 +597,7 @@ subgraph cluster_3 {
   color="#ffffcc";
   proxyconfigurer2 -> proxyconfigurer1  [dir="back"];
   {rank=same proxyconfigurer2 proxyconfigurer1}
-} 
+}
 postConstruct2 -> proxyconfigurer1;
 
 subgraph cluster_4 {
@@ -605,7 +605,7 @@ subgraph cluster_4 {
   label = "PreDestroy";
   preDestroy2 -> preDestroy1  [dir="back"];
   {rank=same preDestroy1 preDestroy2}
-} 
+}
 
 proxyconfigurer2 -> preDestroy1;
 
@@ -626,7 +626,7 @@ proxyconfigurer2 -> preDestroy1;
         int value = ThreadLocalRandom.current()
                         .nextInt(ann.min(), ann.max() + 1);
         f.setAccessible(true);
-        try { f.set(bean, value); } 
+        try { f.set(bean, value); }
         catch (IllegalAccessException e) {
           throw new NotWritablePropertyException(
                                 bean.getClass(), f.getName()); }
@@ -664,7 +664,7 @@ image::spring-boot-logo.jpg[]
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
     <!-- ...to spring-boot-dependencies, 3356 LOC -->
-    <version>2.2.1.RELEASE</version>
+    <version>4.2.0</version>
 </parent>
 ----
 
@@ -724,7 +724,7 @@ public class HelloController {
 
 == Как Spring Boot Starter поднимает свои бины?
 
-* Spring Boot сканирует файловую систему ClassPath на наличие файлов `spring.factories`.
+* Spring Boot читает файлы `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`.
 
 image::spring-factories.png[{image-100-width}]
 
@@ -748,6 +748,7 @@ image::spring-factories.png[{image-100-width}]
 ** Multiline Strings (Java 13+)
 ** Records (Java 14+)
 ** Pattern matching (Java 17+)
+** Value types (Java 28+)
 
 == Проект Loom (delivered in 25 LTS )
 
@@ -756,7 +757,7 @@ image::spring-factories.png[{image-100-width}]
 
 == Проект Valhalla
 
-* Value/inline classes (классы-значения), которые ведут себя как объекты, но могут храниться без отдельной аллокации и ссылки, с плоским размещением в массивах и полях. 
+* Value/inline classes (классы-значения), которые ведут себя как объекты, но могут храниться без отдельной аллокации и ссылки, с плоским размещением в массивах и полях.
 * Specialized generics: возможность избегать autoboxing/unboxing (`List<int>`).
 
 
@@ -804,7 +805,7 @@ image::urma.jpg[]
 == Становитесь частью community!
 * [line-through]#JUGs: Москва, Санкт-Петербург, Новосибирск.# +
 Будете на Кипре -- посетите JUG.CY
-* Conferences: JPoint, Joker, SnowOne.
+* Conferences: [line-through]#JPoint, Joker,# SnowOne.
 
 
 == Добро пожаловать во вселенную Java :-)
