@@ -1,5 +1,5 @@
 = Core Java. Лекция 8: Lambdas, method references. JDBC API
-Иван Пономарёв, КУРС/МФТИ
+Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css
 :revealjs_slideNumber:
