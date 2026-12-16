@@ -1,5 +1,5 @@
 = Core Java. Лекция 2: Примитивные типы. Управление выполнением. Операторы. Массивы.
-Иван Пономарёв, КУРС/МФТИ
+Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css
 :revealjs_slideNumber:

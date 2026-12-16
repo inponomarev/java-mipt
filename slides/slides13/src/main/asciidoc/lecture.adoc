@@ -1,5 +1,5 @@
 = Core Java. Лекция 13: От Singleton к Dependency Injection.+++<br/>+++ Принцип работы DI-контейнера.+++<br/>+++Spring Framework (Spring DI)
-Иван Пономарёв, КУРС/МФТИ
+Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css
 :revealjs_slideNumber:
