@@ -1,4 +1,4 @@
-= Core Java. Лекция 14: Spring AOP (окончание). Spring Boot
+= Core Java. Лекция 14: Spring Framework: разрешение неоднозначностей, AOP. Spring Boot. Финал
 Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css

@@ -1,4 +1,4 @@
-= Core Java. Лекция 11: Java Concurrency (окончание).
+= Core Java. Лекция 11: Java Concurrency, часть 2: от executors до виртуальных тредов
 Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css

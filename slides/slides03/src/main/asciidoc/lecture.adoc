@@ -1,4 +1,4 @@
-= Core Java. Лекция 3: Classes. Interfaces. Records. Enums
+= Core Java. Лекция 3: Классы и объекты. Наследование
 Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css

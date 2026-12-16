@@ -1,4 +1,4 @@
-= Core Java. Лекция 1: Обзор истории, возможностей и особенностей экосистемы Java
+= Core Java. Лекция 1: Java: история, платформа, экосистема
 Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css

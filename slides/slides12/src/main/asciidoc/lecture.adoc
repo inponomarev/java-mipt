@@ -1,4 +1,4 @@
-= Core Java. Лекция 12: Annotations. Reflection API. Метапрограммирование
+= Core Java. Лекция 12: Аннотации. Reflection API. Метапрограммирование
 Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css

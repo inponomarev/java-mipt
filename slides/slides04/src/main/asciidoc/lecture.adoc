@@ -1,4 +1,4 @@
-= Core Java. Лекция 4: Интерфейсы, enums, records. Оператор instanceof и Pattern Matching. Класс Object. Исключения
+= Core Java. Лекция 4: Интерфейсы, enums, records. Pattern matching. Класс Object. Исключения
 Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css

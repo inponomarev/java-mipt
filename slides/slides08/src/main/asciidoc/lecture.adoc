@@ -1,4 +1,4 @@
-= Core Java. Лекция 8: Lambdas, method references. JDBC API
+= Core Java. Лекция 8: Лямбды и функциональные интерфейсы. JDBC
 Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css

@@ -1,4 +1,4 @@
-= Core Java. Лекция 5: Строки. Регулярные выражения. Wrapper classes. IO classes. DateTime API
+= Core Java. Лекция 5: Строки и регулярные выражения. Wrapper-типы. Ввод-вывод. DateTime API
 Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css

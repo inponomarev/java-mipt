@@ -1,4 +1,4 @@
-= Core Java. Лекция 9: Streams API, Optionals
+= Core Java. Лекция 9: Streams API. Optional
 Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css

@@ -1,4 +1,4 @@
-= Core Java. Лекция 10: Java Concurrency
+= Core Java. Лекция 10: Java Concurrency, часть 1: синхронизация и deadlocks
 Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css

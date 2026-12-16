@@ -1,4 +1,4 @@
-= Core Java. Лекция 2: Примитивные типы. Управление выполнением. Операторы. Массивы.
+= Core Java. Лекция 2: Maven. Типы и операторы. Массивы. Управление выполнением
 Иван Пономарёв
 :revealjs_theme: black
 :revealjs_customtheme: white_course.css
